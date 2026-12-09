@@ -1,0 +1,79 @@
+SYNTHÈSE DES VALEURS CALCULÉES PAR PORTION — MON ASSIETTE, MON DIABÈTE
+======================================================================================================================
+Toutes les valeurs sont des ESTIMATIONS calculées à partir des tables FAO/INFOODS (2010) et d'études africaines évaluées par des pairs. Voir NOTE_qualite_donnees.md.
+
+  # plat                                portion   kcal  gluc. dont disp.  prot.   lip.  fibres   Na mg  sel g  %OMS  %É lip
+----------------------------------------------------------------------------------------------------------------
+  1 Koko — bouillie de maïs fermenté,      538 g    237   43.9       43.1    6.4    4.2     0.8      50   0.12    2 %     16 %
+  2 Bouillie de soja non sucrée (soja      250 g    124   11.4        6.5   10.4    5.2     4.9      70   0.17    3 %     38 %
+  3 Pâte de maïs blanche et sauce gom      475 g    450   71.3       67.6   20.0   10.2     3.7     270   0.68   14 %     20 %
+  4 Amiwo — pâte rouge de maïs à l'hu      362 g    432   62.4       59.5   13.2   15.1     2.9     240   0.61   12 %     31 %
+  5 Akassa et sauce crincrin à l'afit      462 g    309   37.3       34.9   16.1   11.1     2.4     290   0.73   15 %     32 %
+  6 Riz au gras béninois enrichi en l      525 g    631   96.7       89.1   31.4   14.9     7.6     410   1.03   21 %     21 %
+  7 Gari soaki amélioré — gari mouill      300 g    357   55.6       53.5   14.6    9.9     2.1     100   0.26    5 %     25 %
+  8 Ablo — gâteau vapeur de riz et de      156 g    195   43.4       42.2    4.0    0.8     1.2     380   0.97   19 %      4 %
+  9 Igname bouillie et sauce tomate à      438 g    404   70.6       60.7   11.4   10.9     9.9     290   0.74   15 %     24 %
+ 10 Foufou d'igname (télibo) et sauce      588 g    762   99.5       84.1   28.4   31.5    15.3     280   0.71   14 %     37 %
+ 11 Patate douce à chair jaune et sau      445 g    368   64.6       55.9   12.8    8.4     8.7     280   0.71   14 %     21 %
+ 12 Plantain mûr bouilli et poisson b      388 g    535   89.7       83.5   30.9    7.4     6.1     480   1.22   24 %     12 %
+ 13 Niébé en sauce tomate (haricots à      375 g    353   57.4       47.4   18.3    7.9    10.0     220   0.56   11 %     20 %
+ 14 Sauce arachide au poulet, version      475 g    425   21.8       16.2   29.1   26.2     5.6     270   0.70   14 %     55 %
+ 15 Sauce gombo séché au poisson fumé      300 g    159    8.7        6.9   11.4    9.0     1.8     110   0.27    5 %     51 %
+ 16 Sauce gboma (amarante) à l'huile       225 g    180   15.3        9.5   11.6    9.2     5.8     200   0.52   10 %     46 %
+ 17 Sauce de feuilles de manioc (préc      375 g    331   34.8       27.8   23.4   12.5     7.0     200   0.51   10 %     34 %
+ 18 Sauce tomate-oignon-piment de bas      200 g    108   11.5        8.7    3.1    6.1     2.8     310   0.78   16 %     51 %
+ 19 Sauce egusi aux feuilles vertes (      450 g    388   13.9        9.6   34.4   22.6     4.3     290   0.73   15 %     52 %
+ 20 Poisson braisé, sauce piment-toma      375 g    300   22.5       18.6   36.8    7.9     3.8     510   1.30   26 %     24 %
+ 21 Sauce claire au poisson frais          350 g    171    8.8        6.7   21.4    6.1     2.1     360   0.91   18 %     32 %
+ 22 Poulet en sauce tomate (version a      550 g    350   16.9       11.9   36.7   16.2     5.0     450   1.15   23 %     42 %
+ 23 Wagashi grillé aux légumes (froma      300 g    273   15.0       11.5   12.2   19.1     3.5     220   0.56   11 %     63 %
+ 24 Assiette de légumes locaux vapeur      312 g    164   22.0       14.5    6.8    7.0     7.5     230   0.59   12 %     38 %
+ 25 Attiéké, poisson braisé et sauce       348 g    480   78.1       74.6   27.5    8.2     3.5     370   0.94   19 %     15 %
+ 26 Omelette aux légumes et petite po      350 g    369   39.3       36.7   18.1   16.1     2.6     360   0.93   19 %     39 %
+ 27 Fruits de saison en portions repè  — tableau de portions alternatives —
+       option : Mangue mûre (pulpe)        100 g     62   15.3               0.6    0.2     2.0       5
+       option : Papaye mûre                150 g     57   14.4               0.8    0.1     2.9       4
+       option : Ananas                     150 g     84   20.2               0.6    0.5     2.1       3
+       option : Orange                     100 g     45   10.6               0.8    0.3     1.7       3
+       option : Banane                      75 g     75   18.1               1.0    0.2     1.4       2
+       option : Goyave                     100 g     58   15.1               1.0    0.4     5.0       3
+       option : Pastèque                   200 g     60   13.4               1.0    0.4     0.6       4
+ 28 Arachides grillées (collation pro       50 g    289   12.3        9.2   12.1   22.5     3.1     100   0.25    5 %     70 %
+ 29 Banane rôtie à la cannelle (desse      110 g    113   27.3       25.1    1.5    0.4     2.2       0   0.01    0 %      3 %
+ 30 Bissap peu sucré (infusion d'osei      215 g     19    4.8        4.8    0.0    0.0     0.1       0   0.00    0 %      0 %
+
+REPÈRES UTILISÉS POUR LA RELECTURE (niveau A)
+----------------------------------------------------------------------------------------------------------------
+  Fibres : ≥ 14 g/1 000 kcal (ADA 2025) ; ≥ 25 g/jour (OMS).
+  Lipides : 15 à 30 % de l'énergie (OMS) — un repas à plus de 40 % est signalé.
+  Glucides : 45 à 75 % de l'énergie sur la journée (OMS) ; aucun ratio imposé par repas (ADA 2025).
+  Sel : < 5 g/jour soit < 2 000 mg de sodium (OMS).
+  Sucres libres : < 50 g/jour, idéalement < 25 g (OMS).
+  Protéines : 15 g = 1 portion du Guide alimentaire du Bénin.
+
+CONTRÔLE AUTOMATIQUE — 0 alerte(s) à corriger, 20 note(s) attendue(s)
+----------------------------------------------------------------------------------------------------------------
+  aucune
+
+VALEURS ÉLEVÉES ATTENDUES ET JUSTIFIÉES DANS LES FICHES
+----------------------------------------------------------------------------------------------------------------
+  • pate_mais_gombo: sodium NON CHIFFRÉ pour ['Afitin (graines de néré fermentées)'] — la valeur affichée (270 mg) est un minimum
+  • amiwo: sodium NON CHIFFRÉ pour ['Poisson fumé (ou crevettes séchées)', 'Afitin'] — la valeur affichée (240 mg) est un minimum
+  • akassa_crincrin: sodium NON CHIFFRÉ pour ['Feuilles de crincrin fraîches (Corchorus olitorius)', 'Afitin (néré fermenté)', 'Poisson fumé'] — la valeur affichée (290 mg) est un minimum
+  • gari_soaki: sodium NON CHIFFRÉ pour ['Gari (semoule de manioc fermentée grillée)', 'Poisson fumé émietté ou thon au naturel'] — la valeur affichée (100 mg) est un minimum
+  • foufou_igname_sauce_graine: sodium NON CHIFFRÉ pour ['Amandes de palme (noix de palme) ou crème de noix de palme', 'Feuilles vertes (gboma ou crincrin)'] — la valeur affichée (280 mg) est un minimum
+  • patate_douce_feuilles: sodium NON CHIFFRÉ pour ['Feuilles vertes (gboma/amarante ou crincrin)', 'Afitin', 'Poisson fumé émietté'] — la valeur affichée (280 mg) est un minimum
+  • niebe_sauce_tomate: sodium NON CHIFFRÉ pour ['Afitin'] — la valeur affichée (220 mg) est un minimum
+  • sauce_arachide_poulet: 55 % de l'énergie sous forme de lipides (seuil 45 %) — ATTENDU : l'arachide est un oléagineux à 45 % de lipides ; la fiche affiche la portion maîtrisée (40 g/personne) et avertit explicitement le lecteur (rubrique « Mon assiette » et précautions).
+  • sauce_gombo_sec: sodium NON CHIFFRÉ pour ['Poisson fumé', 'Afitin'] — la valeur affichée (110 mg) est un minimum
+  • sauce_gboma: sodium NON CHIFFRÉ pour ['Feuilles de gboma (amarante) fraîches', 'Afitin', 'Poisson fumé ou crevettes séchées'] — la valeur affichée (200 mg) est un minimum
+  • sauce_feuilles_manioc: sodium NON CHIFFRÉ pour ['Feuilles de manioc jeunes et fraîches', 'Poisson fumé ou viande', 'Afitin'] — la valeur affichée (200 mg) est un minimum
+  • sauce_tomate_base: sodium NON CHIFFRÉ pour ['Afitin'] — la valeur affichée (310 mg) est un minimum
+  • sauce_egusi: sodium NON CHIFFRÉ pour ['Feuilles vertes (gboma, crincrin ou feuilles de citrouille)', 'Poisson fumé (condiment)'] — la valeur affichée (290 mg) est un minimum
+  • sauce_claire_poisson: sodium NON CHIFFRÉ pour ['Afitin'] — la valeur affichée (360 mg) est un minimum
+  • wagashi_legumes: 63 % de l'énergie sous forme de lipides (seuil 45 %) — ATTENDU : le wagashi est un fromage frais à 21 % de lipides (Dairy 2024) ; la fiche le signale et le fait griller à sec, sans huile absorbée.
+  • wagashi_legumes: sodium NON CHIFFRÉ pour ['Wagashi frais'] — la valeur affichée (220 mg) est un minimum
+  • legumes_vapeur_afitin: sodium NON CHIFFRÉ pour ['Feuilles vertes (gboma ou crincrin)', 'Afitin'] — la valeur affichée (230 mg) est un minimum
+  • attieke_poisson: sodium NON CHIFFRÉ pour ['Attiéké frais'] — la valeur affichée (370 mg) est un minimum
+  • omelette_legumes: sodium NON CHIFFRÉ pour ['Feuilles vertes (gboma) ou chou émincé'] — la valeur affichée (360 mg) est un minimum
+  • arachides_grillees: 70 % de l'énergie sous forme de lipides (seuil 70 %) — ATTENDU : l'arachide est un oléagineux : 70 % de son énergie vient des lipides. C'est pourquoi la portion est fixée à 50 g (repère officiel béninois) et non à volonté.

@@ -1,0 +1,37 @@
+id,plat,portions,portion_g,energie_kcal,glucides_tot_g,glucides_dispo_g,proteines_g,lipides_g,fibres_g,sodium_mg,sel_equivalent_g,sel_pct_repere_oms,ingredients_non_chiffres,sodium_non_chiffre
+koko_peu_sucre,"Koko — bouillie de maïs fermenté, peu sucrée",4,537.5,237,43.9,43.1,6.4,4.2,0.8,50,0.12,2,,
+bouillie_soja,Bouillie de soja non sucrée (soja koko),6,250.0,124,11.4,6.5,10.4,5.2,4.9,70,0.17,3,,
+pate_mais_gombo,Pâte de maïs blanche et sauce gombo frais,4,475.0,450,71.3,67.6,20.0,10.2,3.7,270,0.68,14,,Afitin (graines de néré fermentées)
+amiwo,"Amiwo — pâte rouge de maïs à l'huile de palme, version allégée",4,362.5,432,62.4,59.5,13.2,15.1,2.9,240,0.61,12,,Poisson fumé (ou crevettes séchées) ; Afitin
+akassa_crincrin,Akassa et sauce crincrin à l'afitin,4,462.5,309,37.3,34.9,16.1,11.1,2.4,290,0.73,15,,Feuilles de crincrin fraîches (Corchorus olitorius) ; Afitin (néré fermenté) ; Poisson fumé
+riz_gras_legumes,Riz au gras béninois enrichi en légumes,4,525.0,631,96.7,89.1,31.4,14.9,7.6,410,1.03,21,,
+gari_soaki,Gari soaki amélioré — gari mouillé au poisson et aux légumes,4,300.0,357,55.6,53.5,14.6,9.9,2.1,100,0.26,5,,Gari (semoule de manioc fermentée grillée) ; Poisson fumé émietté ou thon au naturel
+ablo,"Ablo — gâteau vapeur de riz et de maïs, peu sucré",8,156.2,195,43.4,42.2,4.0,0.8,1.2,380,0.97,19,,
+igname_bouillie_sauce_oeuf,Igname bouillie et sauce tomate à l'œuf,4,437.5,404,70.6,60.7,11.4,10.9,9.9,290,0.74,15,,
+foufou_igname_sauce_graine,Foufou d'igname (télibo) et sauce graine légère,4,587.5,762,99.5,84.1,28.4,31.5,15.3,280,0.71,14,,Amandes de palme (noix de palme) ou crème de noix de palme ; Feuilles vertes (gboma ou crincrin)
+patate_douce_feuilles,Patate douce à chair jaune et sauce aux feuilles vertes,4,445.0,368,64.6,55.9,12.8,8.4,8.7,280,0.71,14,,Feuilles vertes (gboma/amarante ou crincrin) ; Afitin ; Poisson fumé émietté
+plantain_poisson_braise,Plantain mûr bouilli et poisson braisé,4,387.5,535,89.7,83.5,30.9,7.4,6.1,480,1.22,24,,
+niebe_sauce_tomate,Niébé en sauce tomate (haricots à la béninoise),4,375.0,353,57.4,47.4,18.3,7.9,10.0,220,0.56,11,,Afitin
+sauce_arachide_poulet,"Sauce arachide au poulet, version maîtrisée",4,475.0,425,21.8,16.2,29.1,26.2,5.6,270,0.7,14,,
+sauce_gombo_sec,Sauce gombo séché au poisson fumé (févi kpla),4,300.0,159,8.7,6.9,11.4,9.0,1.8,110,0.27,5,,Poisson fumé ; Afitin
+sauce_gboma,Sauce gboma (amarante) à l'huile rouge,4,225.0,180,15.3,9.5,11.6,9.2,5.8,200,0.52,10,,Feuilles de gboma (amarante) fraîches ; Afitin ; Poisson fumé ou crevettes séchées
+sauce_feuilles_manioc,Sauce de feuilles de manioc (précuisson obligatoire),4,375.0,331,34.8,27.8,23.4,12.5,7.0,200,0.51,10,,Feuilles de manioc jeunes et fraîches ; Poisson fumé ou viande ; Afitin
+sauce_tomate_base,Sauce tomate-oignon-piment de base (le fond de la cuisine béninoise),4,200.0,108,11.5,8.7,3.1,6.1,2.8,310,0.78,16,,Afitin
+sauce_egusi,Sauce egusi aux feuilles vertes (graine de melon),4,450.0,388,13.9,9.6,34.4,22.6,4.3,290,0.73,15,,"Feuilles vertes (gboma, crincrin ou feuilles de citrouille) ; Poisson fumé (condiment)"
+poisson_braise_crudites,"Poisson braisé, sauce piment-tomate et crudités",4,375.0,300,22.5,18.6,36.8,7.9,3.8,510,1.3,26,,
+sauce_claire_poisson,Sauce claire au poisson frais,4,350.0,171,8.8,6.7,21.4,6.1,2.1,360,0.91,18,,Afitin
+poulet_sauce_tomate,Poulet en sauce tomate (version allégée du « poulet DG »),4,550.0,350,16.9,11.9,36.7,16.2,5.0,450,1.15,23,,
+wagashi_legumes,Wagashi grillé aux légumes (fromage peulh),4,300.0,273,15.0,11.5,12.2,19.1,3.5,220,0.56,11,,Wagashi frais
+legumes_vapeur_afitin,Assiette de légumes locaux vapeur à l'afitin et à l'huile rouge,4,312.5,164,22.0,14.5,6.8,7.0,7.5,230,0.59,12,,Feuilles vertes (gboma ou crincrin) ; Afitin
+attieke_poisson,"Attiéké, poisson braisé et sauce oignon-tomate",4,347.5,480,78.1,74.6,27.5,8.2,3.5,370,0.94,19,,Attiéké frais
+omelette_legumes,Omelette aux légumes et petite portion de pâte,2,350.0,369,39.3,36.7,18.1,16.1,2.6,360,0.93,19,,Feuilles vertes (gboma) ou chou émincé
+fruits_portions#Mangue mûre (pulpe),Fruits de saison en portions repères — option : Mangue mûre (pulpe),1,100.0,62,15.3,,0.6,0.2,2.0,5,,,Mangue mûre crue,
+fruits_portions#Papaye mûre,Fruits de saison en portions repères — option : Papaye mûre,1,150.0,57,14.4,,0.8,0.1,2.9,4,,,Papaye mûre crue,
+fruits_portions#Ananas,Fruits de saison en portions repères — option : Ananas,1,150.0,84,20.2,,0.6,0.5,2.1,3,,,Ananas pulpe cru,
+fruits_portions#Orange,Fruits de saison en portions repères — option : Orange,1,100.0,45,10.6,,0.8,0.3,1.7,3,,,Orange crue,
+fruits_portions#Banane,Fruits de saison en portions repères — option : Banane,1,75.0,75,18.1,,1.0,0.2,1.4,2,,,Banane fruit cru,
+fruits_portions#Goyave,Fruits de saison en portions repères — option : Goyave,1,100.0,58,15.1,,1.0,0.4,5.0,3,,,Goyave crue,
+fruits_portions#Pastèque,Fruits de saison en portions repères — option : Pastèque,1,200.0,60,13.4,,1.0,0.4,0.6,4,,,Pastèque crue,
+arachides_grillees,Arachides grillées (collation protéinée),4,50.0,289,12.3,9.2,12.1,22.5,3.1,100,0.25,5,,
+banane_rotie,Banane rôtie à la cannelle (dessert sans sucre ajouté),4,110.0,113,27.3,25.1,1.5,0.4,2.2,0,0.01,0,,
+bissap_peu_sucre,Bissap peu sucré (infusion d'oseille de Guinée),8,215.0,19,4.8,4.8,0.0,0.0,0.1,0,0.0,0,,
