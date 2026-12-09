@@ -934,3 +934,255 @@ def double_page_method(c, numero, blocs):
             y -= 12
             y = paragraphe(c, corps, x, y, w, fonte=F["serif"], taille=8.6, inter=11.6) - 6
         pied_page(c, True, numero + page)
+
+
+# ------------------------------------------------------------------ pages de texte flux
+def _mesure_bloc(c, b, w):
+    """Hauteur d'un bloc de texte, pour la pagination (aucun dessin)."""
+    k = b[0]
+    if k == "p":
+        return hauteur_texte(b[1], F["serif"], CORPS, w, INTERLIGNE) + 4
+    if k == "p_it":
+        return hauteur_texte(b[1], F["sans_it"], CORPS, w, INTERLIGNE) + 4
+    if k == "h2":
+        return 26
+    if k == "h3":
+        return 18
+    if k in ("ul", "ol"):
+        return sum(hauteur_texte(it, F["serif"], CORPS_PETIT, w - 14, CORPS_PETIT * 1.32)
+                   + 3 for it in b[1]) + 6
+    if k == "encadre":
+        tx = b[2]
+        h = 16
+        h += sum(hauteur_texte(t, F["serif"], 8.6, w - 14, 11.4) + 2
+                 for t in (tx if isinstance(tx, list) else [tx]))
+        return h + 8
+    if k == "tableau":
+        lignes, rel = b[2], b[3]
+        cols = [w * r for r in rel]
+        h = 16
+        for lig in lignes:
+            nl = max(len(couper(str(cell), F["sans"], 7.4, cols[j] - 4))
+                     for j, cell in enumerate(lig))
+            h += nl * 9.6 + 4
+        return h + 6
+    if k == "reteniens":
+        return 24 + sum(hauteur_texte(it, F["serif"], 8.8, w - 26, 11.8) + 3
+                        for it in b[1]) + 8
+    if k == "demain":
+        return 24 + hauteur_texte(b[1], F["serif"], 8.8, w - 12, 11.8) + 8
+    if k == "citation":
+        return hauteur_texte(b[1], F["serif_bd"], 12, w - 16, 15) + 12
+    if k == "chiffres":
+        return 42
+    if k == "espace":
+        return b[1]
+    if k == "assiette":
+        rayon = b[4] if len(b) > 4 else 26 * mm
+        n_leg = len([g for g in b[1] if b[1][g] > 0])
+        return 2 * rayon + 2 + 23 + 9.5 * n_leg + 6
+    return 0
+
+
+def _dessine_bloc(c, b, x, y, w, couleur):
+    """Dessine un bloc dont le haut est à la ligne y ; renvoie la nouvelle ligne."""
+    k = b[0]
+    if k == "p":
+        return paragraphe(c, b[1], x, y, w, fonte=F["serif"], taille=CORPS,
+                          inter=INTERLIGNE, couleur=BRUN) - 4
+    if k == "p_it":
+        return paragraphe(c, b[1], x, y, w, fonte=F["sans_it"], taille=CORPS,
+                          inter=INTERLIGNE, couleur=BRUN_60) - 4
+    if k == "h2":
+        y -= 6
+        c.setFont(F["sans_bd"], 13.0)
+        c.setFillColor(couleur)
+        c.drawString(x, y, b[1])
+        return y - 16
+    if k == "h3":
+        c.setFont(F["sans_bd"], 9.6)
+        c.setFillColor(BRUN)
+        c.drawString(x, y, b[1].upper())
+        return y - 12.5
+    if k == "ul":
+        y = liste_puces(c, b[1], x, y, w, taille=CORPS_PETIT, retrait_puce=12,
+                        couleur=BRUN, couleur_puce=couleur)
+        return y - 6
+    if k == "ol":
+        y = liste_numeros(c, b[1], x, y, w, taille=CORPS_PETIT)
+        return y - 6
+    if k == "encadre":
+        ti, tx = b[1], b[2]
+        col = b[3] if len(b) > 3 else couleur
+        h = _mesure_bloc(c, b, w)
+        c.setFillColor(IVOIRE_FONCE)
+        c.setStrokeColor(col)
+        c.setLineWidth(0.8)
+        c.roundRect(x, y - h, w, h, 2.5, stroke=1, fill=1)
+        c.setFillColor(col)
+        c.rect(x + 0.4, y - 12.5, w - 0.8, 12.1, stroke=0, fill=1)
+        c.setFont(F["sans_bd"], 7.6)
+        c.setFillColor(BLANC)
+        c.drawString(x + 5, y - 9, ti.upper())
+        yy = y - 20
+        for t in (tx if isinstance(tx, list) else [tx]):
+            yy = paragraphe(c, t, x + 7, yy, w - 14, fonte=F["serif"], taille=8.6,
+                            inter=11.4, couleur=BRUN, align="left") - 2
+        return y - h - 8
+    if k == "tableau":
+        entetes, lignes, rel = b[1], b[2], b[3]
+        cols = [w * r for r in rel]
+        c.setFont(F["sans_bd"], 7.4)
+        c.setFillColor(BRUN_60)
+        xx = x
+        for j, htxt in enumerate(entetes):
+            c.drawString(xx + 2, y, htxt.upper())
+            xx += cols[j]
+        c.setStrokeColor(SABLE_FONCE)
+        c.setLineWidth(0.6)
+        c.line(x, y - 4, x + w, y - 4)
+        yy = y - 14
+        for lig in lignes:
+            nl = max(len(couper(str(cell), F["sans"], 7.4, cols[j] - 4))
+                     for j, cell in enumerate(lig))
+            xx = x
+            for j, cell in enumerate(lig):
+                c.setFont(F["sans_bd"] if j == 0 else F["sans"], 7.4)
+                c.setFillColor(BRUN if j == 0 else BRUN_60)
+                for i, l in enumerate(couper(str(cell), F["sans"], 7.4, cols[j] - 4)):
+                    c.drawString(xx + 2, yy - i * 9.6, l)
+                xx += cols[j]
+            yy -= nl * 9.6 + 4
+        c.line(x, yy + 6, x + w, yy + 6)
+        return yy - 8
+    if k == "reteniens":
+        h = _mesure_bloc(c, b, w)
+        c.setFillColor(IVOIRE_FONCE)
+        c.setStrokeColor(VERT_OLIVE)
+        c.setLineWidth(0.9)
+        c.roundRect(x, y - h, w, h, 2.5, stroke=1, fill=1)
+        c.setFont(F["sans_bd"], 8.6)
+        c.setFillColor(VERT_OLIVE)
+        c.drawString(x + 6, y - 10, "CE QUE JE RETIENS")
+        liste_puces(c, b[1], x + 6, y - 22, w - 12, taille=8.8, retrait_puce=10,
+                    couleur=BRUN, couleur_puce=VERT_OLIVE)
+        return y - h - 8
+    if k == "demain":
+        h = _mesure_bloc(c, b, w)
+        c.setFillColor(IVOIRE_FONCE)
+        c.setStrokeColor(ROUGE_BRIQUE)
+        c.setLineWidth(0.9)
+        c.roundRect(x, y - h, w, h, 2.5, stroke=1, fill=1)
+        c.setFont(F["sans_bd"], 8.6)
+        c.setFillColor(ROUGE_BRIQUE)
+        c.drawString(x + 6, y - 10, "CE QUE JE FAIS D\xc8S DEMAIN")
+        paragraphe(c, b[1], x + 6, y - 21, w - 12, fonte=F["serif"], taille=8.8,
+                   inter=11.8, couleur=BRUN, align="left")
+        return y - h - 8
+    if k == "citation":
+        lignes = couper(b[1], F["serif_bd"], 12, w - 16)
+        c.setStrokeColor(couleur)
+        c.setLineWidth(2.2)
+        c.line(x + 1, y + 3, x + 1, y - (len(lignes) - 1) * 15 - 9)
+        c.setFont(F["serif_bd"], 12)
+        c.setFillColor(BRUN)
+        for l in lignes:
+            c.drawString(x + 8, y, l)
+            y -= 15
+        return y - 8
+    if k == "chiffres":
+        n = len(b[1])
+        cw = w / n
+        for i, (val, lab, col) in enumerate(b[1]):
+            xx = x + i * cw
+            c.setFont(F["mono_bd"], 15)
+            c.setFillColor(col)
+            c.drawString(xx, y - 8, val)
+            for j, l in enumerate(couper(lab, F["sans"], 6.6, cw - 6)):
+                c.setFont(F["sans"], 6.6)
+                c.setFillColor(BRUN_60)
+                c.drawString(xx, y - 17 - j * 7.6, l)
+        return y - 42
+    if k == "espace":
+        return y - b[1]
+    if k == "assiette":
+        grp, titre, bol = b[1], b[2], b[3]
+        rayon = b[4] if len(b) > 4 else 26 * mm
+        assiette.dessiner_assiette(c, x + w / 2, y - rayon, rayon, grp, titre=titre,
+                                   bol=bol)
+        return y - 2 * rayon - 40
+    return y
+
+
+def _entete_flux(c, running, couleur):
+    W, H = PAGE
+    fond_page(c)
+    c.setFont(F["sans"], 6.8)
+    c.setFillColor(BRUN_35)
+    c.drawString(MARGE_EXT, H - MARGE_HAUT + 4, running.upper())
+    c.setStrokeColor(couleur)
+    c.setLineWidth(0.7)
+    c.line(MARGE_EXT, H - MARGE_HAUT + 1, W - MARGE_INT, H - MARGE_HAUT + 1)
+    return H - MARGE_HAUT - 12
+
+
+def flux_texte(c, blocs, running, numero, couleur=ROUGE_BRIQUE):
+    """Flux de blocs avec pagination automatique. Renvoie le numéro de page suivant."""
+    W, H = PAGE
+    w = W - MARGE_EXT - MARGE_INT
+    y = _entete_flux(c, running, couleur)
+    y_min = MARGE_BAS + 8
+    for b in blocs:
+        h = _mesure_bloc(c, b, w)
+        if y - h < y_min:
+            pied_page(c, True, numero)
+            c.showPage()
+            numero += 1
+            y = _entete_flux(c, running, couleur)
+        y = _dessine_bloc(c, b, MARGE_EXT, y, w, couleur)
+    pied_page(c, True, numero)
+    c.showPage()
+    return numero + 1
+
+
+def page_chapitre(c, num, titre, chapeau, couleur, running):
+    """Ouverture de chapitre ; renvoie la ligne de départ du flux."""
+    W, H = PAGE
+    y = _entete_flux(c, running, couleur)
+    y -= 14
+    c.setFont(F["mono_bd"], 46)
+    c.setFillColor(couleur)
+    c.drawString(MARGE_EXT, y, f"{num:02d}")
+    w = W - MARGE_EXT - MARGE_INT
+    yy = y - 6
+    c.setFont(F["sans_bd"], 21)
+    c.setFillColor(BRUN)
+    for l in couper(titre, F["sans_bd"], 21, w - 26 * mm):
+        c.drawString(MARGE_EXT + 26 * mm, yy, l)
+        yy -= 23
+    yy -= 4
+    c.setFont(F["sans_it"], 10)
+    c.setFillColor(BRUN_60)
+    for l in couper(chapeau, F["sans_it"], 10, w):
+        c.drawString(MARGE_EXT, yy, l)
+        yy -= 13.5
+    return yy - 10
+
+
+def flux_apres_chapitre(c, blocs, running, numero, couleur, num_chap, titre, chapeau):
+    """Page d'ouverture de chapitre puis flux ; renvoie le numéro de page suivant."""
+    W, H = PAGE
+    w = W - MARGE_EXT - MARGE_INT
+    y = page_chapitre(c, num_chap, titre, chapeau, couleur, running)
+    y_min = MARGE_BAS + 8
+    for b in blocs:
+        h = _mesure_bloc(c, b, w)
+        if y - h < y_min:
+            pied_page(c, True, numero)
+            c.showPage()
+            numero += 1
+            y = _entete_flux(c, running, couleur)
+        y = _dessine_bloc(c, b, MARGE_EXT, y, w, couleur)
+    pied_page(c, True, numero)
+    c.showPage()
+    return numero + 1
