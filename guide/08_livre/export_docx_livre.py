@@ -25,13 +25,16 @@ from export_docx import BRIQUE, BRUN, OLIVE, ecrire_fiche, puces, titre  # noqa:
 
 from docx import Document  # noqa: E402
 from docx.enum.text import WD_ALIGN_PARAGRAPH  # noqa: E402
-from docx.shared import Pt  # noqa: E402
+from docx.shared import Pt, Mm
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn  # noqa: E402
 
 INDIGO_DOCX = None  # couleurs limitées à la charte DOCX existante (brique/brun/olive)
 
 
 def para(doc, txt, italique=False, gras=False, retrait=0):
     p = doc.add_paragraph(txt)
+    p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     if retrait:
         p.paragraph_format.left_indent = Pt(retrait)
     for r in p.runs:
@@ -114,7 +117,7 @@ def blocs(doc, liste):
                 (("feculent", "Féculent"), ("legume", "Légumes"),
                  ("proteine", "Protéine"), ("matiere_grasse", "Matière grasse"),
                  ("fruit", "Fruit")) if grp.get(c))
-            para(doc, f"[Assiette dessinée dans le PDF] {t} : {detail}"
+            para(doc, f"{t} : {detail}"
                       + (" · présenté en bol." if bol else "."), italique=True)
         elif k == "espace":
             pass
@@ -133,21 +136,38 @@ def partie(doc, pid, titre_partie, sections, cle_num="num"):
 def main():
     doc = Document()
     style = doc.styles["Normal"]
-    style.font.name = "DejaVu Serif"
-    style.font.size = Pt(10)
+    style.font.name = "Times New Roman"
+    style.font.size = Pt(12)
+    style.paragraph_format.line_spacing = 1.5
+    style.paragraph_format.space_after = Pt(6)
+    style.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    for name in ("Title", "Subtitle", "Heading 1", "Heading 2", "Heading 3", "Heading 4", "List Bullet", "List Number"):
+        doc.styles[name].font.name = "Times New Roman"
+    for name in ("Heading 1", "Heading 2", "Heading 3", "Heading 4"):
+        doc.styles[name].paragraph_format.keep_with_next = True
 
+    sec = doc.sections[0]
+    sec.page_width, sec.page_height = Mm(210), Mm(297)
+    sec.top_margin, sec.bottom_margin = Mm(20), Mm(20)
+    sec.left_margin, sec.right_margin = Mm(24), Mm(20)
+    footer = sec.footer.paragraphs[0]
+    footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    fld = OxmlElement("w:fldSimple")
+    fld.set(qn("w:instr"), "PAGE")
+    footer._p.append(fld)
     titre(doc, "MON ASSIETTE, MON DIABÈTE", 0)
     para(doc, "Le guide alimentaire africain pour vivre avec le diabète sans "
               "renoncer à sa culture", italique=True)
-    para(doc, "Version éditable du livre complet (compagnon du PDF). Les assiettes "
-              "dessinées et les doubles pages du PDF sont ici rendues en texte.")
     para(doc, "Outil d'éducation alimentaire : ce livre ne remplace ni un diagnostic, "
               "ni une prescription, ni le suivi de votre équipe soignante.")
 
+    doc.add_page_break()
+    titre(doc, "Sommaire", 1)
+    for pid, lib in [("I", "Comprendre le diabète et son alimentation"), ("II", "Redécouvrir nos aliments locaux"), ("III", "Le grand répertoire des recettes"), ("IV", "Bien manger au quotidien"), ("V", "Boîte à outils")]:
+        para(doc, f"Partie {pid} — {lib}")
+    doc.add_page_break()
     titre(doc, "Introduction · On peut rester de chez soi et bien manger", 1)
     blocs(doc, liminaires.INTRO)
-    titre(doc, "Comment utiliser ce livre", 1)
-    blocs(doc, liminaires.USAGE)
 
     partie(doc, "I", "Comprendre le diabète et son alimentation", partie1.CHAPITRES)
     partie(doc, "II", "Redécouvrir nos aliments locaux", partie2.SECTIONS)
@@ -155,9 +175,6 @@ def main():
     # ---- Partie III : corps complet des fiches, niveaux décalés d'un cran
     doc.add_page_break()
     titre(doc, "PARTIE III — LE GRAND RÉPERTOIRE DES RECETTES", 1)
-    para(doc, "Chaque fiche tient en une double page dans le PDF ; voici son contenu "
-              "intégral en version linéaire, y compris la zone « ce que m'apporte ma "
-              "portion » avec les valeurs calculées.", italique=True)
     for rec, rr in build_livre.RECETTES_RES:
         ecrire_fiche(doc, rec, rr, d=1)
 
@@ -165,6 +182,16 @@ def main():
     partie(doc, "V", "Boîte à outils", partie5.SECTIONS)
 
     sortie = os.path.join(RACINE, "output", "MON_ASSIETTE_MON_DIABETE_livre.docx")
+    for paragraph in doc.paragraphs:
+        paragraph.paragraph_format.widow_control = True
+    for table in doc.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                for paragraph in cell.paragraphs:
+                    paragraph.paragraph_format.line_spacing = 1.15
+                    for run in paragraph.runs:
+                        run.font.name = "Times New Roman"
+                        run.font.size = Pt(10)
     doc.save(sortie)
     print("DOCX écrit :", sortie)
     return sortie

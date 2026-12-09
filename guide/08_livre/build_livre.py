@@ -176,9 +176,7 @@ def page_sommaire(c, num, folios):
 
     groupes = []
     groupes.append([("Introduction · On peut rester de chez soi et bien manger",
-                     folios.get("intro"), False, BRUN_60, 0),
-                    ("Comment utiliser ce livre", folios.get("usage"), False,
-                     BRUN_60, 0)])
+                     folios.get("intro"), False, BRUN_60, 0)])
     for cle, (pid, titre, coul) in zip(("p1", "p2", "p3", "p4", "p5"), PARTIES):
         lignes = [(f"PARTIE {pid} — {titre.upper()}", folios.get(cle), True, coul, 0)]
         if cle == "p1":
@@ -329,10 +327,6 @@ def construire(folios_in):
     n = layout.flux_texte(c, liminaires.INTRO,
                           "Mon assiette, mon diabète · Introduction", n,
                           couleur=ROUGE_BRIQUE)
-    folios_out["usage"] = n
-    n = layout.flux_texte(c, liminaires.USAGE,
-                          "Mon assiette, mon diabète · Mode d'emploi", n,
-                          couleur=ROUGE_BRIQUE)
 
     # ---- Partie I
     folios_out["p1"] = n
@@ -377,13 +371,11 @@ def construire(folios_in):
         "vient, ce que les sources en disent, et votre assiette dessinée à l'échelle. À "
         "droite, la recette : les ingrédients en mesures ménagères, les gestes, la "
         "technique qui change tout, et la zone « ce que m'apporte ma portion » avec les "
-        "valeurs calculées. Les six dernières fiches sont plus courtes : dîners rapides, "
-        "collations, dessert et boisson.")
+        "valeurs calculées. Dîners rapides, "
+        "collations, dessert et boisson complètent les plats familiaux.")
     c.showPage()
     n += 1
     for rec, res in RECETTES_RES:
-        if rec["num"] > 24:
-            break
         folios_out[f'p3_c{rec["num"]}'] = n
         layout.page_gauche(c, rec, res, n)
         c.showPage()
@@ -391,24 +383,6 @@ def construire(folios_in):
         layout.page_droite(c, rec, res, n)
         c.showPage()
         n += 1
-    layout.page_section(
-        c, 3, "Partie III (suite)", "Petites fiches",
-        "Dîners rapides, collations, dessert et boisson : une page, l'essentiel.",
-        INDIGO,
-        "Ces six fiches répondent à des questions simples : que manger le soir quand on "
-        "est seul et fatigué, quoi prendre entre les repas sans faire monter sa glycémie, "
-        "comment finir un repas sur une note sucrée sans sucre ajouté, et par quoi "
-        "remplacer le soda. Même méthode, même rigueur, format court.")
-    c.showPage()
-    n += 1
-    for rec, res in RECETTES_RES:
-        if rec["num"] <= 24:
-            continue
-        folios_out[f'p3_c{rec["num"]}'] = n
-        layout.petite_fiche(c, rec, res, n)
-        c.showPage()
-        n += 1
-
     # ---- Partie IV
     folios_out["p4"] = n
     layout.page_section(c, 4, "Partie IV", "Au quotidien",

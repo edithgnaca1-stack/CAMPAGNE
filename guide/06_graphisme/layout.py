@@ -105,7 +105,7 @@ def paragraphe(c, txt, x, y, w, fonte=None, taille=CORPS, inter=None, couleur=BR
                align="just", retrait=0):
     """Écrit un paragraphe ; renvoie la ligne de base de la ligne suivante."""
     fonte = fonte or F["serif"]
-    inter = inter or taille * 1.35
+    inter = inter or taille * 1.5
     c.setFont(fonte, taille)
     c.setFillColor(couleur)
     lignes = couper(txt, fonte, taille, w - retrait)
@@ -134,7 +134,7 @@ def tronquer_phrases(txt, fonte, taille, w, inter, dispo):
 
 
 def hauteur_texte(txt, fonte, taille, w, inter=None):
-    inter = inter or taille * 1.35
+    inter = inter or taille * 1.5
     return len(couper(txt, fonte, taille, w)) * inter
 
 

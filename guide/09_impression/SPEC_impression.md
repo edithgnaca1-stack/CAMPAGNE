@@ -3,14 +3,14 @@
 ## Fichiers livrés
 | Fichier | Usage |
 |---|---|
-| `output/MON_ASSIETTE_MON_DIABETE_livre.pdf` | intérieur rogné, 190 × 240 mm, 127 pages |
+| `output/MON_ASSIETTE_MON_DIABETE_livre.pdf` | intérieur rogné, 190 × 240 mm, 128 pages |
 | `output/MON_ASSIETTE_MON_DIABETE_livre_fond_perdu.pdf` | intérieur avec fond perdu 5 mm, traits de coupe et /TrimBox |
 | `output/MON_ASSIETTE_MON_DIABETE_couverture_dos.pdf` | étendue extérieure : 4e | dos | 1re, dos 6.2 mm (offset 90 g) |
 | `output/MON_ASSIETTE_MON_DIABETE_livre.docx` | version éditable (relecture, corrections) |
 
 ## Format et pagination
 - Format fini : **190 × 240 mm**, portrait ; fond perdu **5 mm** tous bords.
-- Bloc intérieur : 127 pages, dont 1re de couverture et 4e intégrées au PDF
+- Bloc intérieur : 128 pages, dont 1re de couverture et 4e intégrées au PDF
   pour consultation. Pour l'impression : retirer ces 2 pages du bloc
   → **126 pages intérieures** (une page blanche est ajoutée pour la
   parité, folio pair en regard de la 4e).

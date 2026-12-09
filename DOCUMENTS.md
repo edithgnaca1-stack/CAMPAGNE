@@ -7,7 +7,7 @@ Chemin direct sur GitHub :
 
 | Document | Chemin dans la branche | Ce que c'est |
 |---|---|---|
-| Livre complet (PDF, rogné 190 × 240 mm) | `guide/output/MON_ASSIETTE_MON_DIABETE_livre.pdf` | 127 pages : liminaires, Parties I à V, 30 fiches en doubles pages, index alphabétique |
+| Livre complet (PDF, rogné 190 × 240 mm) | `guide/output/MON_ASSIETTE_MON_DIABETE_livre.pdf` | 128 pages : liminaires, Parties I à V, 30 fiches en doubles pages, index alphabétique |
 | Livre complet (PDF, fond perdu 5 mm) | `guide/output/MON_ASSIETTE_MON_DIABETE_livre_fond_perdu.pdf` | Version imprimeur : traits de coupe, /TrimBox 190 × 240 mm |
 | Étendue de couverture | `guide/output/MON_ASSIETTE_MON_DIABETE_couverture_dos.pdf` | 4e │ dos (6,2 mm) │ 1re, offset 90 g |
 | Livre complet (Word éditable) | `guide/output/MON_ASSIETTE_MON_DIABETE_livre.docx` | Compagnon éditable du livre, index inclus |
@@ -28,3 +28,16 @@ FOND_PERDU_MM=5 LIVRE_SORTIE=guide/output/MON_ASSIETTE_MON_DIABETE_livre_fond_pe
     python3 guide/08_livre/build_livre.py      # livre fond perdu
 python3 guide/09_impression/prep_impression.py # traits de coupe + dos + spec
 ```
+
+## Révision éditoriale et typographique
+
+Le PDF complet révisé compte 128 pages et présente les 30 recettes en doubles
+pages (début de recette sur un folio pair). Le texte courant des chapitres est
+composé en 12 points, interligne 18 points. Les tableaux, encadrés et fiches
+conservent des corps plus petits : l’exigence de 12 points n’y est pas appliquée
+uniformément. Le PDF incorpore Tinos (substitut métrique libre de Times New Roman).
+Le Word utilise Times New Roman 12 points et un interligne de 1,5 ; il reste
+recomposable, et ne reproduit pas les doubles pages fixes du PDF. Les renvois
+de l’index du Word correspondent aux folios du PDF. Les photos de plats citées
+dans les données sources sont absentes ; les illustrations vectorielles des
+assiettes ont été conservées dans le PDF, sans leur substituer de fausses photos.

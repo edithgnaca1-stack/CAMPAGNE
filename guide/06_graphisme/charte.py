@@ -129,14 +129,15 @@ GROUPE_LABEL = {
 # ------------------------------------------------------------------ typographies
 _VERA = "/usr/local/lib/python3.11/dist-packages/reportlab/fonts"
 _DEJAVU = "/usr/share/fonts/truetype/dejavu"
+_POLICES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "polices")
 
 FONTS = {
-    "sans":       "DejaVuSans",
-    "sans_bd":    "DejaVuSans-Bold",
-    "sans_it":    "Vera-Italic",
-    "sans_bd_it": "Vera-BoldItalic",
-    "serif":      "DejaVuSerif",
-    "serif_bd":   "DejaVuSerif-Bold",
+    "sans":       "Tinos",
+    "sans_bd":    "Tinos-Bold",
+    "sans_it":    "Tinos-Italic",
+    "sans_bd_it": "Tinos-BoldItalic",
+    "serif":      "Tinos",
+    "serif_bd":   "Tinos-Bold",
     "mono":       "DejaVuSansMono",
     "mono_bd":    "DejaVuSansMono-Bold",
 }
@@ -160,6 +161,9 @@ def enregistrer_polices():
         ("DejaVuSansMono", os.path.join(_DEJAVU, "DejaVuSansMono.ttf")),
         ("DejaVuSansMono-Bold", os.path.join(_DEJAVU, "DejaVuSansMono-Bold.ttf")),
     ]
+    specs += [(nom, os.path.join(_POLICES, fichier)) for nom, fichier in [
+        ("Tinos", "Tinos-Regular.ttf"), ("Tinos-Bold", "Tinos-Bold.ttf"),
+        ("Tinos-Italic", "Tinos-Italic.ttf"), ("Tinos-BoldItalic", "Tinos-BoldItalic.ttf")]]
     for nom, chemin in specs:
         if os.path.exists(chemin):
             pdfmetrics.registerFont(TTFont(nom, chemin))
@@ -179,8 +183,8 @@ def enregistrer_polices():
 
 
 # ------------------------------------------------------------------ corps de texte
-CORPS = 9.5            # pt — corps de texte (charte : 9,5 à 10 pt)
-INTERLIGNE = CORPS * 1.35
+CORPS = 12            # pt — corps de texte (charte : 9,5 à 10 pt)
+INTERLIGNE = CORPS * 1.5
 CORPS_PETIT = 8.2
 INTERLIGNE_PETIT = CORPS_PETIT * 1.3
 TITRE_FICHE = 25       # pt — nom du plat

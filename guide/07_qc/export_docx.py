@@ -44,8 +44,10 @@ def main():
         res = {r["recette"]: r for r in json.load(f)["resultats"]}
     doc = Document()
     style = doc.styles["Normal"]
-    style.font.name = "DejaVu Serif"
-    style.font.size = Pt(10)
+    style.font.name = "Times New Roman"
+    style.font.size = Pt(12)
+    style.paragraph_format.line_spacing = 1.5
+    style.paragraph_format.space_after = Pt(6)
 
     titre(doc, "MON ASSIETTE, MON DIABÈTE", 0)
     p = doc.add_paragraph("Partie III — Les fiches · 30 recettes béninoises adaptées au diabète · "
@@ -144,8 +146,10 @@ def main():
         res = {r["recette"]: r for r in json.load(f)["resultats"]}
     doc = Document()
     style = doc.styles["Normal"]
-    style.font.name = "DejaVu Serif"
-    style.font.size = Pt(10)
+    style.font.name = "Times New Roman"
+    style.font.size = Pt(12)
+    style.paragraph_format.line_spacing = 1.5
+    style.paragraph_format.space_after = Pt(6)
 
     titre(doc, "MON ASSIETTE, MON DIABÈTE", 0)
     p = doc.add_paragraph("Partie III — Les fiches · 30 recettes béninoises adaptées au diabète · "

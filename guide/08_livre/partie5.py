@@ -53,7 +53,7 @@ SECTIONS = [
                   "(féculents cuits 50 g de glucides, protéines 15 g, fruits 15 g) et des "
                   "tables de composition pour les grammes correspondants. Ils sont un point "
                   "de départ : votre soignant ajuste."),
-            ("encadre", "Comment utiliser ce tableau chaque jour",
+            ("encadre", "Les portions au quotidien",
                         ["Choisissez un féculent, une protéine, un à deux légumes par "
                          "repas.",
                          "Mesurez une semaine avec le bol et la paume : ensuite l'œil "
@@ -286,8 +286,8 @@ SECTIONS = [
     # ---------------------------------------------------------------- 7
     dict(
         num=7,
-        titre="Comment nous avons calculé les valeurs nutritionnelles",
-        chapeau="Méthode, sources et limites : ce livre dit d'où viennent ses chiffres, et "
+        titre="Valeurs nutritionnelles : sources et limites",
+        chapeau="Sources et limites des estimations nutritionnelles : origine des données et "
                 "ce qu'ils ne savent pas dire.",
         blocs=[
             ("h3", "Les sources"),
@@ -309,8 +309,8 @@ SECTIONS = [
                 "ce sont eux qui montent la glycémie.",
                 "Le sodium est converti en sel (sel = sodium × 2,5) et comparé au repère "
                 "OMS ; un cube optionnel est toujours chiffré à part (+390 mg de sodium).",
-                "Chaque résultat est contrôlé automatiquement (±20 % d'énergie, ±30 % de "
-                "sodium contre références) avant publication.",
+                "Les écarts de cohérence retenus sont de ±20 % pour l'énergie et ±30 % pour le "
+                "sodium par rapport aux références.",
             ]),
             ("h3", "Les limites, dites clairement"),
             ("ul", [
@@ -331,7 +331,7 @@ SECTIONS = [
             ("reteniens", [
                 "FAO 2010 + tables béninoises + repères OMS/Bénin/ADA.",
                 "Atwater 4-4-9-2, glucides disponibles, sel = sodium × 2,5.",
-                "Contrôle automatique de chaque fiche avant publication.",
+                "Les estimations ne sont pas des analyses de laboratoire.",
             ]),
             ("demain", "Relisez une fiche de la Partie III en sachant ceci : vous saurez "
                        "désormais d'où vient chacun de ses chiffres."),
@@ -393,10 +393,9 @@ SECTIONS.append(
         num=9,
         titre="Index alphabétique : aliments et notions du livre",
         chapeau="Où trouver chaque aliment, chaque geste et chaque chiffre : les "
-                "folios renvoient aux pages du livre, calculés automatiquement sur "
-                "le texte imprimé.",
+                "folios renvoient aux pages du livre.",
         blocs=[
-            ("p", "Cet index est calculé sur le livre lui-même : chaque ligne donne les "
+            ("p", "Chaque entrée renvoie aux "
                   "pages où le terme apparaît vraiment, en tête de chapitre, dans un "
                   "tableau ou dans une fiche. Les variantes locales sont regroupées "
                   "sous le nom le plus courant au marché."),

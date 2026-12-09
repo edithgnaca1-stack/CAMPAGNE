@@ -121,11 +121,11 @@ CHAPITRES = [
                   "chaque repas. La quantité : le même plat, en bol plus petit, ne donne pas "
                   "la même glycémie. La préparation : bouillir plutôt que frire, cuire juste "
                   "ce qu'il faut, saler légèrement, écraser moins finement."),
-            ("encadre", "Le contrat de ce livre",
-                        "Chaque page se comprend seule. Aucun mot savant sans définition "
-                        "immédiate. Aucune promesse de guérison. Et toujours un geste "
-                        "pratique : une mesure de bol, une phrase à dire au marché, une "
-                        "façon de cuire. Niveau A : repère officiel.", VERT_OLIVE),
+            ("encadre", "Les repères essentiels",
+                        "L’équilibre alimentaire accompagne le traitement, sans le remplacer. "
+                        "Mesurer les portions, varier les aliments et adapter les cuissons "
+                        "aident à agir au quotidien. Les besoins individuels se précisent "
+                        "avec un professionnel de santé.", VERT_OLIVE),
             ("reteniens", [
                 "L'assiette ne remplace jamais le traitement ; elle travaille avec lui.",
                 "Composition, quantité, préparation : trois leviers, pas un de plus.",

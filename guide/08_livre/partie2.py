@@ -129,7 +129,7 @@ SECTIONS = [
                   "couleur orange) : la bouillir avec la peau puis la peler garde ses "
                   "fibres. Le plantain, fruit féculent, se consomme mûr bouilli (doux) ou "
                   "vert en tajine de sauce : l'alloco frit reste un plat de fête."),
-            ("encadre", "Pourquoi ce livre préfère le bouilli au frit",
+            ("encadre", "Pourquoi préférer le bouilli au frit",
                         "La friture ajoute 10 à 20 g d'huile par portion et dégrade une "
                         "partie des vitamines. Bouillir, cuire à la vapeur ou braiser sans "
                         "matière grasse conserve l'eau, les sels minéraux et le volume qui "
