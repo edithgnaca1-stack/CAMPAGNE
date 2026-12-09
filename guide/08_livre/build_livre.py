@@ -24,7 +24,7 @@ from reportlab.lib.colors import Color, HexColor  # noqa: E402
 from reportlab.lib.units import mm  # noqa: E402
 
 import layout  # noqa: E402
-from layout import F  # noqa: E402
+from layout import F, couper  # noqa: E402
 import assiette  # noqa: E402
 import liminaires  # noqa: E402
 import partie1  # noqa: E402
@@ -240,6 +240,68 @@ def page_sommaire(c, num, folios):
     return num
 
 
+# ------------------------------------------------------------------ quatrième
+def quatrieme(c):
+    W, H = PAGE
+    c.setFillColor(COUV)
+    c.rect(0, 0, W, H, stroke=0, fill=1)
+    motif_natte(c, 0, 22 * mm, W, 16 * mm, Color(1, 1, 1, alpha=0.10))
+    x = MARGE_EXT
+    w = W - 2 * MARGE_EXT
+    y = H - 34 * mm
+    c.setFillColor(OCRE)
+    c.setFont(F["sans_bd"], 9)
+    c.drawString(x, y, "CE QUE CE LIVRE VOUS DONNE")
+    y -= 8 * mm
+    c.setFillColor(BLANC)
+    c.setFont(F["sans_bd"], 16)
+    for l in couper("Manger de chez soi, sans peur et sans balance.",
+                    F["sans_bd"], 16, w):
+        c.drawString(x, y, l)
+        y -= 20
+    y -= 4 * mm
+    c.setFont(F["sans"], 9.2)
+    for l in couper(
+            "Trente plats béninois en doubles pages, leurs valeurs calculées depuis "
+            "les tables publiques, et la méthode de l'assiette pour les servir à toute "
+            "la famille : ce guide tient dans la cuisine, pas dans un laboratoire. Le "
+            "bol de 250 ml, la paume, la poignée et la louche remplacent la balance ; "
+            "les feuilles, les légumineuses et le poisson du marché font le reste.",
+            F["sans"], 9.2, w):
+        c.drawString(x, y, l)
+        y -= 12.5
+    y -= 6 * mm
+    c.setFillColor(OCRE)
+    c.setFont(F["sans_bd"], 9.2)
+    for t in ("Une assiette dessinée pour chaque recette : moitié légumes, quart "
+              "féculent, quart protéine.",
+              "Des repères officiels (Bénin, OMS, ADA) et des niveaux d'affirmation "
+              "déclarés : A, B ou C.",
+              "Zéro cube obligatoire : le goût vient de l'afitin, de l'ail, du "
+              "gingembre et du citron."):
+        c.drawString(x, y, "•")
+        for i, l in enumerate(couper(t, F["sans_bd"], 9.2, w - 12)):
+            c.drawString(x + 12, y, l)
+            y -= 12.5
+        y -= 3
+    y -= 4 * mm
+    c.setFillColor(Color(1, 1, 1, alpha=0.85))
+    c.setFont(F["sans_it"], 7.6)
+    for l in couper(
+            "Outil d'éducation alimentaire : ce livre ne remplace ni un diagnostic, ni "
+            "une prescription, ni le suivi de votre équipe soignante. Valeurs "
+            "estimées ± 20 % (énergie, macronutriments) et ± 30 % (sodium).",
+            F["sans_it"], 7.6, w):
+        c.drawString(x, y, l)
+        y -= 10
+    c.setFillColor(BLANC)
+    c.setFont(F["sans_bd"], 10)
+    c.drawString(x, MARGE_BAS + 10 * mm, "Marie-Edith GNACADJA")
+    c.setFont(F["sans_it"], 8)
+    c.drawString(x, MARGE_BAS + 5 * mm,
+                 "Mon assiette, mon diabète · Le guide alimentaire africain")
+
+
 # ------------------------------------------------------------------ assemblage
 def construire(folios_in):
     charte.enregistrer_polices()
@@ -377,6 +439,11 @@ def construire(folios_in):
         n = layout.flux_apres_chapitre(
             c, sc["blocs"], f'Partie V · Outil {sc["num"]:02d}', n, BRUN_60,
             sc["num"], sc["titre"], sc["chapeau"])
+
+    # ---- quatrième de couverture
+    quatrieme(c)
+    c.showPage()
+    n += 1
 
     c.save()
     return folios_out, n
