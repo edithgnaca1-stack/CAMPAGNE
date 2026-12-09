@@ -36,7 +36,9 @@ MARGE_EXT, MARGE_INT, MARGE_HAUT, MARGE_BAS = (layout.MARGE_EXT, layout.MARGE_IN
                                                layout.MARGE_HAUT, layout.MARGE_BAS)
 COUV = HexColor("#8A2F1D")
 FOLIOS = os.path.join(ICI, "folios.json")
-SORTIE = os.path.join(RACINE, "output", "MON_ASSIETTE_MON_DIABETE_livre.pdf")
+SORTIE = os.environ.get(
+    "LIVRE_SORTIE",
+    os.path.join(RACINE, "output", "MON_ASSIETTE_MON_DIABETE_livre.pdf"))
 SIGNATURE = os.path.join(RACINE, "Marie Edith .png")
 
 PARTIES = [

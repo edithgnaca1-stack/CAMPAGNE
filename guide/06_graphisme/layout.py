@@ -1127,26 +1127,81 @@ def _entete_flux(c, running, couleur):
     return H - MARGE_HAUT - 12
 
 
+def _coupe_tableau(c, b, w, h_dispo):
+    """Coupe un tableau en (partie tenant dans h_dispo, reste) ; None si impossible."""
+    entetes, lignes, rel = b[1], b[2], b[3]
+    k = 0
+    while k < len(lignes) and _mesure_bloc(
+            c, ("tableau", entetes, lignes[:k + 1], rel), w) <= h_dispo:
+        k += 1
+    if k == 0 or k == len(lignes):
+        return None
+    return (("tableau", entetes, lignes[:k], rel),
+            ("tableau", entetes, lignes[k:], rel))
+
+
+def _scinde_blocs(c, blocs, w, h_max):
+    
+    out = []
+    h_cible = h_max * 0.8  # premiers morceaux calables après un chapeau
+    for b in blocs:
+        if b[0] == "tableau" and _mesure_bloc(c, b, w) > h_max:
+            entetes, lignes, rel = b[1], b[2], b[3]
+            morceaux, cur = [], []
+            for lg in lignes:
+                essai = cur + [lg]
+                if cur and _mesure_bloc(c, ("tableau", entetes, essai, rel), w) > h_cible:
+                    morceaux.append(("tableau", entetes, cur, rel))
+                    cur = [lg]
+                else:
+                    cur = essai
+            if cur:
+                morceaux.append(("tableau", entetes, cur, rel))
+            out.extend(morceaux)
+        else:
+            out.append(b)
+    return out
+
+
 def _decoupe_flux(c, blocs, w, y0, y_min, y_suite):
     """Découpe les blocs en pages (listes d'indices) sans dessiner.
 
     Contrôle des veuves : une dernière page presque vide récupère le dernier
     bloc de la page précédente, jusqu'à atteindre un contenu minimal."""
+    blocs = list(blocs)  # copie : la découpe ne doit pas modifier la liste source
     hauteurs = [_mesure_bloc(c, b, w) for b in blocs]
     pages, cur, y = [], [], y0
-    for i, h in enumerate(hauteurs):
-        if cur and y - h < y_min:
-            pages.append(cur)
-            cur, y = [], y_suite
+    file = list(range(len(blocs)))
+    while file:
+        i = file.pop(0)
+        b = blocs[i]
+        h = hauteurs[i]
+        if y - h < y_min:
+            if b[0] == "tableau" and (y - y_min) > 70:
+                coupe = _coupe_tableau(c, b, w, y - y_min)
+                if coupe:
+                    part, reste = coupe
+                    blocs[i], hauteurs[i] = reste, _mesure_bloc(c, reste, w)
+                    blocs.append(part)
+                    hauteurs.append(_mesure_bloc(c, part, w))
+                    file.insert(0, i)
+                    file.insert(0, len(blocs) - 1)
+                    continue
+            if cur:
+                pages.append(cur)
+                cur, y = [], y_suite
+                file.insert(0, i)
+                continue
         cur.append(i)
         y -= h
     pages.append(cur)
     while len(pages) > 1:
         used = sum(hauteurs[i] for i in pages[-1])
-        if used >= 170 or not pages[-2]:
+        if used >= 170 or len(pages[-2]) < 2:
             break
         pages[-1].insert(0, pages[-2].pop())
-    return pages
+    pages = [pg for pg in pages if pg]
+    return pages, blocs
 
 
 def _dessine_pages(c, pages, blocs, running, numero, couleur, y0):
@@ -1175,7 +1230,7 @@ def flux_texte(c, blocs, running, numero, couleur=ROUGE_BRIQUE):
     y_min = MARGE_BAS + 8
     y0 = _entete_flux(c, running, couleur)
     y_suite = H - MARGE_HAUT - 12
-    pages = _decoupe_flux(c, blocs, w, y0, y_min, y_suite)
+    pages, blocs = _decoupe_flux(c, blocs, w, y0, y_min, y_suite)
     return _dessine_pages(c, pages, blocs, running, numero, couleur, y0)
 
 
@@ -1210,5 +1265,5 @@ def flux_apres_chapitre(c, blocs, running, numero, couleur, num_chap, titre, cha
     y0 = page_chapitre(c, num_chap, titre, chapeau, couleur, running)
     y_min = MARGE_BAS + 8
     y_suite = H - MARGE_HAUT - 12
-    pages = _decoupe_flux(c, blocs, w, y0, y_min, y_suite)
+    pages, blocs = _decoupe_flux(c, blocs, w, y0, y_min, y_suite)
     return _dessine_pages(c, pages, blocs, running, numero, couleur, y0)

@@ -13,6 +13,16 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
                                 "06_graphisme"))
 from charte import ALERTE, INDIGO, ROUGE_BRIQUE, VERT_OLIVE  # noqa: E402
 
+import json as _json
+
+_CHEMIN_INDEX = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "index_lignes.json")
+try:
+    with open(_CHEMIN_INDEX, encoding="utf-8") as _f:
+        INDEX_LIGNES = _json.load(_f)
+except OSError:
+    INDEX_LIGNES = []
+
 SECTIONS = [
     # ---------------------------------------------------------------- 1
     dict(
@@ -377,3 +387,30 @@ SECTIONS = [
         ],
     ),
 ]
+
+SECTIONS.append(
+    dict(
+        num=9,
+        titre="Index alphabétique : aliments et notions du livre",
+        chapeau="Où trouver chaque aliment, chaque geste et chaque chiffre : les "
+                "folios renvoient aux pages du livre, calculés automatiquement sur "
+                "le texte imprimé.",
+        blocs=[
+            ("p", "Cet index est calculé sur le livre lui-même : chaque ligne donne les "
+                  "pages où le terme apparaît vraiment, en tête de chapitre, dans un "
+                  "tableau ou dans une fiche. Les variantes locales sont regroupées "
+                  "sous le nom le plus courant au marché."),
+            ("tableau", ["Terme", "Pages"],
+             INDEX_LIGNES or [["(généré par 08_livre/make_index.py)", "—"]],
+             [0.72, 0.28]),
+            ("reteniens", [
+                "Un terme, plusieurs pages : commencez par la première, c'est souvent "
+                "la fiche ou le chapitre qui explique.",
+                "Les noms locaux renvoient au glossaire de la section 06.",
+            ]),
+            ("demain", "Cherchez dans cet index l'aliment que vous cuisinez le plus : "
+                       "ouvrez la première page citée, c'est votre porte d'entrée dans "
+                       "le livre."),
+        ],
+    ),
+)

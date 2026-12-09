@@ -27,12 +27,15 @@ from reportlab.pdfbase.ttfonts import TTFont
 # ------------------------------------------------------------------ format
 LARGEUR_MM = 190
 HAUTEUR_MM = 240
-PAGE = (LARGEUR_MM * mm, HAUTEUR_MM * mm)
+# Fond perdu optionnel (impression) : FOND_PERDU_MM=5 étend la page de 5 mm
+# par bord ; toutes les marges suivent, le contenu reste identique au rogné.
+BLEED_MM = float(os.environ.get("FOND_PERDU_MM", "0"))
+PAGE = ((LARGEUR_MM + 2 * BLEED_MM) * mm, (HAUTEUR_MM + 2 * BLEED_MM) * mm)
 
-MARGE_EXT = 16 * mm      # petit fond
-MARGE_INT = 20 * mm      # gouttière (reliure)
-MARGE_HAUT = 15 * mm
-MARGE_BAS = 18 * mm
+MARGE_EXT = (16 + BLEED_MM) * mm      # petit fond
+MARGE_INT = (20 + BLEED_MM) * mm      # gouttière (reliure)
+MARGE_HAUT = (15 + BLEED_MM) * mm
+MARGE_BAS = (18 + BLEED_MM) * mm
 
 COLONNES = 12
 GOUTTIERE = 4 * mm
