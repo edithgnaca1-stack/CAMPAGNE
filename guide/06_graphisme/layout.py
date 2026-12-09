@@ -1110,7 +1110,8 @@ def _dessine_bloc(c, b, x, y, w, couleur):
         rayon = b[4] if len(b) > 4 else 26 * mm
         assiette.dessiner_assiette(c, x + w / 2, y - rayon, rayon, grp, titre=titre,
                                    bol=bol)
-        return y - 2 * rayon - 40
+        n_leg = len([g for g in grp if grp[g] > 0])
+        return y - (2 * rayon + 2 + 23 + 9.5 * n_leg + 6)
     return y
 
 
@@ -1126,23 +1127,56 @@ def _entete_flux(c, running, couleur):
     return H - MARGE_HAUT - 12
 
 
-def flux_texte(c, blocs, running, numero, couleur=ROUGE_BRIQUE):
-    """Flux de blocs avec pagination automatique. Renvoie le numéro de page suivant."""
+def _decoupe_flux(c, blocs, w, y0, y_min, y_suite):
+    """Découpe les blocs en pages (listes d'indices) sans dessiner.
+
+    Contrôle des veuves : une dernière page presque vide récupère le dernier
+    bloc de la page précédente, jusqu'à atteindre un contenu minimal."""
+    hauteurs = [_mesure_bloc(c, b, w) for b in blocs]
+    pages, cur, y = [], [], y0
+    for i, h in enumerate(hauteurs):
+        if cur and y - h < y_min:
+            pages.append(cur)
+            cur, y = [], y_suite
+        cur.append(i)
+        y -= h
+    pages.append(cur)
+    while len(pages) > 1:
+        used = sum(hauteurs[i] for i in pages[-1])
+        if used >= 170 or not pages[-2]:
+            break
+        pages[-1].insert(0, pages[-2].pop())
+    return pages
+
+
+def _dessine_pages(c, pages, blocs, running, numero, couleur, y0):
+    """Dessine les pages découpées ; renvoie le numéro de page suivant."""
     W, H = PAGE
     w = W - MARGE_EXT - MARGE_INT
-    y = _entete_flux(c, running, couleur)
-    y_min = MARGE_BAS + 8
-    for b in blocs:
-        h = _mesure_bloc(c, b, w)
-        if y - h < y_min:
+    for k, idx in enumerate(pages):
+        if k:
             pied_page(c, True, numero)
             c.showPage()
             numero += 1
             y = _entete_flux(c, running, couleur)
-        y = _dessine_bloc(c, b, MARGE_EXT, y, w, couleur)
+        else:
+            y = y0
+        for i in idx:
+            y = _dessine_bloc(c, blocs[i], MARGE_EXT, y, w, couleur)
     pied_page(c, True, numero)
     c.showPage()
     return numero + 1
+
+
+def flux_texte(c, blocs, running, numero, couleur=ROUGE_BRIQUE):
+    """Flux de blocs avec pagination automatique. Renvoie le numéro de page suivant."""
+    W, H = PAGE
+    w = W - MARGE_EXT - MARGE_INT
+    y_min = MARGE_BAS + 8
+    y0 = _entete_flux(c, running, couleur)
+    y_suite = H - MARGE_HAUT - 12
+    pages = _decoupe_flux(c, blocs, w, y0, y_min, y_suite)
+    return _dessine_pages(c, pages, blocs, running, numero, couleur, y0)
 
 
 def page_chapitre(c, num, titre, chapeau, couleur, running):
@@ -1173,16 +1207,8 @@ def flux_apres_chapitre(c, blocs, running, numero, couleur, num_chap, titre, cha
     """Page d'ouverture de chapitre puis flux ; renvoie le numéro de page suivant."""
     W, H = PAGE
     w = W - MARGE_EXT - MARGE_INT
-    y = page_chapitre(c, num_chap, titre, chapeau, couleur, running)
+    y0 = page_chapitre(c, num_chap, titre, chapeau, couleur, running)
     y_min = MARGE_BAS + 8
-    for b in blocs:
-        h = _mesure_bloc(c, b, w)
-        if y - h < y_min:
-            pied_page(c, True, numero)
-            c.showPage()
-            numero += 1
-            y = _entete_flux(c, running, couleur)
-        y = _dessine_bloc(c, b, MARGE_EXT, y, w, couleur)
-    pied_page(c, True, numero)
-    c.showPage()
-    return numero + 1
+    y_suite = H - MARGE_HAUT - 12
+    pages = _decoupe_flux(c, blocs, w, y0, y_min, y_suite)
+    return _dessine_pages(c, pages, blocs, running, numero, couleur, y0)
