@@ -12,6 +12,7 @@ import sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 sys.path.insert(0, os.path.join(RACINE, "04_recettes"))
+sys.path.insert(0, os.path.join(RACINE, "06_graphisme"))
 
 import recettes_part1 as r1  # noqa: E402
 import recettes_part2 as r2  # noqa: E402
@@ -39,24 +40,6 @@ def puces(doc, items, style="List Bullet"):
         doc.add_paragraph(it, style=style)
 
 
-def main():
-    with open(os.path.join(RACINE, "05_calculs", "resultats.json"), encoding="utf-8") as f:
-        res = {r["recette"]: r for r in json.load(f)["resultats"]}
-    doc = Document()
-    style = doc.styles["Normal"]
-    style.font.name = "Times New Roman"
-    style.font.size = Pt(12)
-    style.paragraph_format.line_spacing = 1.5
-    style.paragraph_format.space_after = Pt(6)
-
-    titre(doc, "MON ASSIETTE, MON DIABÈTE", 0)
-    p = doc.add_paragraph("Partie III — Les fiches · 30 recettes béninoises adaptées au diabète · "
-                          "version éditable (compagnon du PDF)")
-    p.runs[0].italic = True
-    doc.add_paragraph("Toutes les valeurs nutritionnelles sont des estimations calculées à "
-                      "partir de tables publiées ; la méthode est exposée en fin de document. "
-                      "Ce livre ne remplace pas un avis médical.")
-
 def ecrire_fiche(doc, rec, rr, d=0):
     """Corps éditable d'une fiche ; d décale les niveaux de titres."""
     doc.add_page_break()
@@ -76,10 +59,12 @@ def ecrire_fiche(doc, rec, rr, d=0):
     titre(doc, "Ingrédients (poids de la partie comestible crue)", 2 + d)
     for ing in rec["ingredients"]:
         g = f'{ing["g"]:.0f} g' if float(ing["g"]) else "facultatif"
-        doc.add_paragraph(f'{ing["nom"]} — {g} · {ing["mesure"]}', style="List Bullet")
+        from recettes_mise_en_page import ingredient_texte
+        doc.add_paragraph(ingredient_texte(ing), style="List Bullet")
 
     titre(doc, "Comment faire", 2 + d)
-    puces(doc, rec["etapes"], style="List Number")
+    for numero, etape in enumerate(rec["etapes"], 1):
+        doc.add_paragraph(f"{numero}. {etape}")
 
     titre(doc, "La technique qui compte", 2 + d)
     doc.add_paragraph(rec["technique_cuisson"])
@@ -91,15 +76,14 @@ def ecrire_fiche(doc, rec, rr, d=0):
     puces(doc, rec["adaptations"])
 
     titre(doc, "Précautions", 2 + d)
-    puces(doc, rec["precautions"])
+    for precaution in rec["precautions"]:
+        if precaution.startswith("Sel : ≈"):
+            precaution = "Sel : limiter le sel ajouté et éviter les cubes, surtout en cas d'hypertension ou de maladie rénale."
+        doc.add_paragraph(precaution, style="List Bullet")
 
-    titre(doc, "Mon assiette avec ce plat", 2 + d)
+    titre(doc, "Composer le repas", 2 + d)
     a = rec["assiette"]
     doc.add_paragraph(a["intro"])
-    for cle, lib in (("feculent", "Féculent"), ("legumes", "Légumes"),
-                     ("proteine", "Protéine"), ("mg", "Matière grasse")):
-        if a.get(cle):
-            doc.add_paragraph(f"{lib} : {a[cle]}", style="List Bullet")
     if a.get("precautions"):
         p = doc.add_paragraph(a["precautions"])
         p.runs[0].italic = True
@@ -110,74 +94,27 @@ def ecrire_fiche(doc, rec, rr, d=0):
     titre(doc, "À servir avec", 2 + d)
     doc.add_paragraph(", ".join(rec["associations"]) + ".")
 
-    titre(doc, "Ce que m'apporte ma portion (valeurs calculées, estimation)", 2 + d)
-    if rr.get("mode") == "alternatives":
-        for ln in rr["lignes"]:
-            doc.add_paragraph(
-                f'{ln["nom"]} : {ln["portion_g"]:.0f} g · {ln["energie_kcal"]} kcal · '
-                f'{ln["glucides_g"]} g de glucides · {ln["fibres_g"]} g de fibres',
-                style="List Bullet")
-    else:
-        pp = rr["par_portion"]
-        doc.add_paragraph(
-            f'Énergie {pp["energie_kcal"]} kcal · glucides {pp["glucides_g"]:.1f} g '
-            f'(dont disponibles {pp["glucides_disponibles_g"]:.1f} g) · '
-            f'protéines {pp["proteines_g"]:.1f} g · lipides {pp["lipides_g"]:.1f} g · '
-            f'fibres {pp["fibres_g"]:.1f} g · sodium {pp["sodium_mg"]:.0f} mg '
-            f'(équivalent sel {str(pp["equivalent_sel_g"]).replace(".", ",")} g, '
-            f'{pp["sel_pct_repere_oms"]} % du repère OMS de 5 g par jour)')
-        if rr.get("sodium_non_chiffre"):
-            p = doc.add_paragraph("Le sodium de certains ingrédients n'est pas chiffré "
-                                  "dans les tables consultées : la valeur affichée est un "
-                                  "minimum.")
-            p.runs[0].italic = True
-    rep = rec.get("portion_repere") or {}
-    if rep:
-        doc.add_paragraph(f'Repère de portion : {rep["g"]} g, soit {rep["mesure"]}. '
-                          f'{rep["texte"]}')
-
-    titre(doc, "Ce que disent les sources", 2 + d)
-    doc.add_paragraph(rec["origine"])
-
-
 
 def main():
+    from recettes_docx import ecrire_double_page
     with open(os.path.join(RACINE, "05_calculs", "resultats.json"), encoding="utf-8") as f:
         res = {r["recette"]: r for r in json.load(f)["resultats"]}
     doc = Document()
-    style = doc.styles["Normal"]
-    style.font.name = "Times New Roman"
-    style.font.size = Pt(12)
-    style.paragraph_format.line_spacing = 1.5
-    style.paragraph_format.space_after = Pt(6)
-
+    st = doc.styles["Normal"]
+    st.font.name = "Times New Roman"
+    st.font.size = Pt(12)
+    st.paragraph_format.line_spacing = 1.5
     titre(doc, "MON ASSIETTE, MON DIABÈTE", 0)
-    p = doc.add_paragraph("Partie III — Les fiches · 30 recettes béninoises adaptées au diabète · "
-                          "version éditable (compagnon du PDF)")
-    p.runs[0].italic = True
-    doc.add_paragraph("Toutes les valeurs nutritionnelles sont des estimations calculées à "
-                      "partir de tables publiées ; la méthode est exposée en fin de document. "
-                      "Ce livre ne remplace pas un avis médical.")
-
+    doc.add_paragraph("Le grand répertoire des recettes")
+    doc.add_paragraph("Les conseils alimentaires ne remplacent ni le traitement ni le suivi médical.")
     for rec in RECETTES:
-        ecrire_fiche(doc, rec, res[rec["id"]])
-
-    doc.add_page_break()
-    titre(doc, "Comment nous avons calculé ces valeurs", 1)
-    doc.add_paragraph("Tables de composition : FAO/INFOODS 2010 (Afrique de l'Ouest), "
-                      "complétées par des études africaines publiées ; hypothèses déclarées "
-                      "fiche par fiche. Pesée de la partie comestible crue ; énergie par les "
-                      "facteurs d'Atwater (4/4/9) + 2 kcal/g de fibres ; équivalent sel = "
-                      "sodium × 2,54. Ordre de grandeur : ± 20 % sur l'énergie et les "
-                      "macronutriments, ± 30 % sur le sodium. Repères : fibres ≥ 14 g/1 000 kcal "
-                      "(ADA 2025), sel < 5 g/j (OMS), sucres libres < 50 g/j (OMS).")
-
-    sortie = os.path.join(RACINE, "output",
-                          "MON_ASSIETTE_MON_DIABETE_partie3_fiches.docx")
+        ecrire_double_page(doc, rec, res[rec["id"]])
+    sortie = os.path.join(RACINE, "output", "MON_ASSIETTE_MON_DIABETE_partie3_fiches.docx")
     doc.save(sortie)
     print("DOCX écrit :", sortie)
     return sortie
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, os.path.join(RACINE, "08_livre"))
     main()

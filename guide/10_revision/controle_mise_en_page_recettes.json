@@ -1,0 +1,422 @@
+[
+  {
+    "recette": 1,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 579.7,
+    "disponible": 661.8
+  },
+  {
+    "recette": 1,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 486.6,
+    "disponible": 661.8
+  },
+  {
+    "recette": 2,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 512.5,
+    "disponible": 661.8
+  },
+  {
+    "recette": 2,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 459.8,
+    "disponible": 661.8
+  },
+  {
+    "recette": 3,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 593.1,
+    "disponible": 661.8
+  },
+  {
+    "recette": 3,
+    "cote": "droite",
+    "corps": 9.5,
+    "hauteur": 654.2,
+    "disponible": 661.8
+  },
+  {
+    "recette": 4,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 579.7,
+    "disponible": 661.8
+  },
+  {
+    "recette": 4,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 577.3,
+    "disponible": 661.8
+  },
+  {
+    "recette": 5,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 566.2,
+    "disponible": 661.8
+  },
+  {
+    "recette": 5,
+    "cote": "droite",
+    "corps": 9.5,
+    "hauteur": 656.2,
+    "disponible": 661.8
+  },
+  {
+    "recette": 6,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 579.7,
+    "disponible": 661.8
+  },
+  {
+    "recette": 6,
+    "cote": "droite",
+    "corps": 10.25,
+    "hauteur": 636.7,
+    "disponible": 661.8
+  },
+  {
+    "recette": 7,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 525.9,
+    "disponible": 661.8
+  },
+  {
+    "recette": 7,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 508.1,
+    "disponible": 661.8
+  },
+  {
+    "recette": 8,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 509.5,
+    "disponible": 661.8
+  },
+  {
+    "recette": 8,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 515.5,
+    "disponible": 661.8
+  },
+  {
+    "recette": 9,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 525.9,
+    "disponible": 661.8
+  },
+  {
+    "recette": 9,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 588.7,
+    "disponible": 661.8
+  },
+  {
+    "recette": 10,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 552.8,
+    "disponible": 661.8
+  },
+  {
+    "recette": 10,
+    "cote": "droite",
+    "corps": 10.0,
+    "hauteur": 657.4,
+    "disponible": 661.8
+  },
+  {
+    "recette": 11,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 539.4,
+    "disponible": 661.8
+  },
+  {
+    "recette": 11,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 631.0,
+    "disponible": 661.8
+  },
+  {
+    "recette": 12,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 525.9,
+    "disponible": 661.8
+  },
+  {
+    "recette": 12,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 646.5,
+    "disponible": 661.8
+  },
+  {
+    "recette": 13,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 552.8,
+    "disponible": 661.8
+  },
+  {
+    "recette": 13,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 590.7,
+    "disponible": 661.8
+  },
+  {
+    "recette": 14,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 555.8,
+    "disponible": 661.8
+  },
+  {
+    "recette": 14,
+    "cote": "droite",
+    "corps": 10.25,
+    "hauteur": 661.0,
+    "disponible": 661.8
+  },
+  {
+    "recette": 15,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 539.4,
+    "disponible": 661.8
+  },
+  {
+    "recette": 15,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 563.8,
+    "disponible": 661.8
+  },
+  {
+    "recette": 16,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 579.7,
+    "disponible": 661.8
+  },
+  {
+    "recette": 16,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 629.0,
+    "disponible": 661.8
+  },
+  {
+    "recette": 17,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 593.1,
+    "disponible": 661.8
+  },
+  {
+    "recette": 17,
+    "cote": "droite",
+    "corps": 10.0,
+    "hauteur": 655.4,
+    "disponible": 661.8
+  },
+  {
+    "recette": 18,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 574.6,
+    "disponible": 661.8
+  },
+  {
+    "recette": 18,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 588.7,
+    "disponible": 661.8
+  },
+  {
+    "recette": 19,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 512.5,
+    "disponible": 661.8
+  },
+  {
+    "recette": 19,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 633.0,
+    "disponible": 661.8
+  },
+  {
+    "recette": 20,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 542.4,
+    "disponible": 661.8
+  },
+  {
+    "recette": 20,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 657.9,
+    "disponible": 661.8
+  },
+  {
+    "recette": 21,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 294.9,
+    "disponible": 661.8
+  },
+  {
+    "recette": 21,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 590.7,
+    "disponible": 661.8
+  },
+  {
+    "recette": 22,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 338.2,
+    "disponible": 661.8
+  },
+  {
+    "recette": 22,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 648.5,
+    "disponible": 661.8
+  },
+  {
+    "recette": 23,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 321.8,
+    "disponible": 661.8
+  },
+  {
+    "recette": 23,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 619.6,
+    "disponible": 661.8
+  },
+  {
+    "recette": 24,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 365.1,
+    "disponible": 661.8
+  },
+  {
+    "recette": 24,
+    "cote": "droite",
+    "corps": 10.0,
+    "hauteur": 648.6,
+    "disponible": 661.8
+  },
+  {
+    "recette": 25,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 308.4,
+    "disponible": 661.8
+  },
+  {
+    "recette": 25,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 563.8,
+    "disponible": 661.8
+  },
+  {
+    "recette": 26,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 294.9,
+    "disponible": 661.8
+  },
+  {
+    "recette": 26,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 548.4,
+    "disponible": 661.8
+  },
+  {
+    "recette": 27,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 362.1,
+    "disponible": 661.8
+  },
+  {
+    "recette": 27,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 436.9,
+    "disponible": 661.8
+  },
+  {
+    "recette": 28,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 294.9,
+    "disponible": 661.8
+  },
+  {
+    "recette": 28,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 402.0,
+    "disponible": 661.8
+  },
+  {
+    "recette": 29,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 281.5,
+    "disponible": 661.8
+  },
+  {
+    "recette": 29,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 404.0,
+    "disponible": 661.8
+  },
+  {
+    "recette": 30,
+    "cote": "gauche",
+    "corps": 10.5,
+    "hauteur": 335.2,
+    "disponible": 661.8
+  },
+  {
+    "recette": 30,
+    "cote": "droite",
+    "corps": 10.5,
+    "hauteur": 490.6,
+    "disponible": 661.8
+  }
+]

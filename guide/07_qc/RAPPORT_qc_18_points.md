@@ -1,3 +1,5 @@
+> GRILLE HISTORIQUE : ces résultats ne certifient pas la nouvelle mise en page ni la sécurité scientifique. Voir `../10_revision/RAPPORT_REVISION.md`.
+
 # ÉTAPE 7 — Rapport du contrôle qualité des 18 points
 
 Généré automatiquement par `07_qc/qc_18_points.py` sur les 30 fiches de la Partie III.
@@ -5,14 +7,14 @@ Conformément à l'ÉTAPE 2 §7 : « le générateur refuse de produire une fich
 
 | Fiche | Plat | État | Manquements | Avertissements |
 |---|---|---|---|---|
-| 01 | Koko — bouillie de maïs fermenté, peu sucrée | OK | 0 | 0 |
+| 01 | Koko: bouillie de maïs fermenté, peu sucrée | OK | 0 | 0 |
 | 02 | Bouillie de soja non sucrée (soja koko) | OK | 0 | 0 |
 | 03 | Pâte de maïs blanche et sauce gombo frais | OK | 0 | 0 |
-| 04 | Amiwo — pâte rouge de maïs à l'huile de palm | OK | 0 | 0 |
+| 04 | Amiwo: pâte rouge de maïs à l'huile de palme | OK | 0 | 0 |
 | 05 | Akassa et sauce crincrin à l'afitin | OK | 0 | 0 |
 | 06 | Riz au gras béninois enrichi en légumes | OK | 0 | 0 |
-| 07 | Gari soaki amélioré — gari mouillé au poisso | OK | 0 | 0 |
-| 08 | Ablo — gâteau vapeur de riz et de maïs, peu  | OK | 0 | 0 |
+| 07 | Gari soaki amélioré: gari mouillé au poisson | OK | 0 | 0 |
+| 08 | Ablo: gâteau vapeur de riz et de maïs, peu s | OK | 0 | 0 |
 | 09 | Igname bouillie et sauce tomate à l'œuf | OK | 0 | 0 |
 | 10 | Foufou d'igname (télibo) et sauce graine lég | OK | 0 | 0 |
 | 11 | Patate douce à chair jaune et sauce aux feui | OK | 0 | 0 |

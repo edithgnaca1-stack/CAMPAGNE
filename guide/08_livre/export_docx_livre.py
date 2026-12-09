@@ -1,8 +1,4 @@
-"""Livre Word éditable avec photographies de synthèse incorporées et figures.
-
-Les recettes sont composées avec début de section pair et saut vers la page
-recette. La pagination réelle doit être contrôlée dans le logiciel de lecture.
-"""
+"Livre Word éditable avec photographies de synthèse incorporées et figures.\n\nLes recettes sont composées avec début de section pair et saut vers la page\nrecette. La pagination réelle doit être contrôlée dans le logiciel de lecture."
 import os
 import sys
 
@@ -60,6 +56,8 @@ def tableau(doc, b):
     entetes, lignes = b[1], b[2]
     t = doc.add_table(rows=1 + len(lignes), cols=len(entetes))
     t.style = "Light Grid Accent 1"
+    header = OxmlElement("w:tblHeader")
+    t.rows[0]._tr.get_or_add_trPr().append(header)
     for j, h in enumerate(entetes):
         cell = t.rows[0].cells[j]
         cell.text = h
@@ -67,14 +65,22 @@ def tableau(doc, b):
             r.bold = True
     for i, lg in enumerate(lignes, 1):
         for j, v in enumerate(lg):
-            t.rows[i].cells[j].text = str(v)
+            cell = t.rows[i].cells[j]
+            cell.text = str(v)
+            import re
+            align = WD_ALIGN_PARAGRAPH.RIGHT if re.fullmatch(r"[≈<>≤≥ +−0-9.,%/–-]+(?: ?(?:g|mg|kcal|ml|L))?", str(v)) else WD_ALIGN_PARAGRAPH.LEFT
+            for paragraph in cell.paragraphs:
+                paragraph.alignment = align
     doc.add_paragraph("")
 
 
 def blocs(doc, liste):
     for b in liste:
         k = b[0]
-        if k == "image":
+        if k == "schema":
+            from pedagogie import DOSSIER
+            doc.add_picture(str(DOSSIER / f'{b[1]}.png'), width=Mm(160))
+        elif k == "image":
             doc.add_picture(b[1], width=Mm(160))
         elif k == "p":
             doc.add_paragraph(b[1])
@@ -93,7 +99,7 @@ def blocs(doc, liste):
         elif k == "tableau":
             tableau(doc, b)
         elif k == "reteniens":
-            titre(doc, "Ce que je retiens", 4)
+            titre(doc, "À retenir", 4)
             puces(doc, b[1])
         elif k == "demain":
             titre(doc, "Ce que je fais dès demain", 4)
@@ -108,11 +114,11 @@ def blocs(doc, liste):
                 r = p.add_run(f"{val}  ")
                 r.bold = True
                 r.font.color.rgb = BRIQUE
-                p.add_run(f"— {lab}")
+                p.add_run(f": {lab}")
         elif k == "assiette":
             grp, t = b[1], b[2]
             bol = b[3] if len(b) > 3 else False
-            detail = " · ".join(
+            detail = "·".join(
                 f"{lib} {grp[c]:.0f} g" for c, lib in
                 (("feculent", "Féculent"), ("legume", "Légumes"),
                  ("proteine", "Protéine"), ("matiere_grasse", "Matière grasse"),
@@ -120,14 +126,14 @@ def blocs(doc, liste):
             fig = figure_assiette(grp, t, bol, nom=f'pedagogie_{len(doc.inline_shapes):02d}')
             doc.add_picture(str(fig), width=Mm(150))
             para(doc, f"{t} : {detail}"
-                      + (" · présenté en bol." if bol else "."), italique=True)
+                      + ("· présenté en bol." if bol else "."), italique=True)
         elif k == "espace":
             pass
 
 
 def partie(doc, pid, titre_partie, sections, cle_num="num"):
     doc.add_page_break()
-    titre(doc, f"PARTIE {pid} — {titre_partie.upper()}", 1)
+    titre(doc, f"PARTIE {pid} : {titre_partie.upper()}", 1)
     for sc in sections:
         doc.add_page_break()
         titre(doc, f'{sc["num"]:02d} · {sc["titre"]}', 2)
@@ -158,15 +164,14 @@ def main():
     fld.set(qn("w:instr"), "PAGE")
     footer._p.append(fld)
     titre(doc, "MON ASSIETTE, MON DIABÈTE", 0)
-    para(doc, "Le guide alimentaire africain pour vivre avec le diabète sans "
-              "renoncer à sa culture", italique=True)
+    para(doc, "Le guide alimentaire", italique=True)
     para(doc, "Outil d'éducation alimentaire : ce livre ne remplace ni un diagnostic, "
               "ni une prescription, ni le suivi de votre équipe soignante.")
 
     doc.add_page_break()
     titre(doc, "Sommaire", 1)
     for pid, lib in [("I", "Comprendre le diabète et son alimentation"), ("II", "Redécouvrir nos aliments locaux"), ("III", "Le grand répertoire des recettes"), ("IV", "Bien manger au quotidien"), ("V", "Boîte à outils")]:
-        para(doc, f"Partie {pid} — {lib}")
+        para(doc, f"Partie {pid} : {lib}")
     doc.add_page_break()
     titre(doc, "Introduction · On peut rester de chez soi et bien manger", 1)
     blocs(doc, liminaires.INTRO)
@@ -176,7 +181,7 @@ def main():
 
     # ---- Partie III : corps complet des fiches, niveaux décalés d'un cran
     doc.add_page_break()
-    titre(doc, "PARTIE III — LE GRAND RÉPERTOIRE DES RECETTES", 1)
+    titre(doc, "PARTIE III : LE GRAND RÉPERTOIRE DES RECETTES", 1)
     for rec, rr in build_livre.RECETTES_RES:
         ecrire_double_page(doc, rec, rr)
 

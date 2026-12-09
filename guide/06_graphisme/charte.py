@@ -25,8 +25,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
 # ------------------------------------------------------------------ format
-LARGEUR_MM = 190
-HAUTEUR_MM = 240
+LARGEUR_MM = 210
+HAUTEUR_MM = 270
 # Fond perdu optionnel (impression) : FOND_PERDU_MM=5 étend la page de 5 mm
 # par bord ; toutes les marges suivent, le contenu reste identique au rogné.
 BLEED_MM = float(os.environ.get("FOND_PERDU_MM", "0"))

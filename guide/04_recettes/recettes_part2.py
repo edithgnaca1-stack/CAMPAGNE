@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Recettes 11 à 20 — MON ASSIETTE, MON DIABÈTE (contenu validé, ÉTAPE 4)."""
+"Recettes 11 à 20, MON ASSIETTE, MON DIABÈTE (contenu validé, ÉTAPE 4)."
 
 RECETTES_2 = [
 
@@ -18,7 +18,7 @@ dict(
                  "fibres que le riz blanc, une densité énergétique plus faible que le gari ou la farine de maïs, "
                  "et de la provitamine A dans les variétés jaunes. Bouillie ou cuite à la braise avec une sauce "
                  "de feuilles, elle constitue un repas complet pour quelques centaines de francs.",
-    phrase="100 g de patate douce bouillie : 106 kcal. 100 g de gari sec : 337 kcal.",
+    phrase="La patate douce se sert avec des feuilles et une protéine, en quantité adaptée.",
     portions=4, temps_prep=20, temps_cuisson=35, cout=1, difficulte=1, sans_frigo=False,
     ingredients=[
         dict(nom="Patates douces à chair jaune bouillies", g=830,
@@ -118,14 +118,8 @@ dict(
     nom="Plantain mûr bouilli et poisson braisé",
     nom_local="Plantain mûr (« makabo » selon les zones) · Poisson braisé · Sauce piment",
     zone="Sud-Bénin (littoral, Ouémé, Plateau, Mono, Couffo)",
-    origine="Le plantain mûr est consommé bouilli, frit (alloco/dodo) ou braisé dans tout le sud du Bénin. La "
-            "table FAO/INFOODS 2010 distingue le plantain mûr cru (149 kcal/100 g) du plantain mûr bouilli "
-            "(156 kcal/100 g). Le poisson braisé — maquereau, carpe, tilapia, capitaine — est la protéine la "
-            "plus servie avec ce plat.",
-    presentation="Le même aliment, deux destins nutritionnels : bouilli, le plantain mûr reste à environ "
-                 "150 kcal pour 100 g ; frit en alloco, il monte souvent au-delà de 250 kcal pour 100 g, "
-                 "l'huile de friture étant fréquemment réutilisée. Cette fiche propose la version bouillie, "
-                 "avec un poisson braisé sans matière grasse ajoutée et une sauce piment-tomate fraîche.",
+    origine="Le plantain mûr est consommé bouilli, frit (alloco/dodo) ou braisé dans tout le sud du Bénin. La table FAO/INFOODS 2010 distingue le plantain mûr cru (149 kcal/100 g) du plantain mûr bouilli (156 kcal/100 g). Le poisson braisé, maquereau, carpe, tilapia, capitaine, est la protéine la plus servie avec ce plat.",
+    presentation="Le plantain bouilli permet de maîtriser la matière grasse ajoutée. Cette préparation associe le plantain bouilli, le poisson braisé et une sauce piment-tomate fraîche.",
     phrase="Le plantain frit n'est pas interdit : il est à compter autrement.",
     portions=4, temps_prep=25, temps_cuisson=35, cout=2, difficulte=2, sans_frigo=False,
     ingredients=[
@@ -142,7 +136,7 @@ dict(
         dict(nom="Jus de citron", g=30, mesure="2 cuillères à soupe", etat="frais", ref="05_014"),
         dict(nom="Ail", g=10, mesure="2 gousses", etat="cru", ref="AIL"),
         dict(nom="Sel", g=4, mesure="1 cuillère à café rase", etat="—", ref="SEL"),
-        dict(nom="Cube d'assaisonnement (facultatif — la version de référence n'en met pas)", g=0,
+        dict(nom="Cube d'assaisonnement (facultatif: la version de référence n'en met pas)", g=0,
              mesure="0 ; un cube de 10 g ajouterait 1 560 mg de sodium à la marmite", etat="—", ref="CUBE"),
     ],
     poids_total_cuit_g=1550,
@@ -167,9 +161,7 @@ dict(
         "et une pincée de sel. Ne pas cuire : la sauce reste fraîche et croquante.",
         "Servir : 3 à 4 tronçons de plantain, 1/4 de poisson, 2 à 3 cuillères à soupe de sauce piment.",
     ],
-    technique_cuisson="Plantain : cuisson à l'eau bouillante. Poisson : braisage à chaleur sèche, sans matière "
-                      "grasse ajoutée — la graisse du poisson fond et s'écoule. Sauce : crue, non cuite, ce qui "
-                      "préserve la vitamine C de la tomate.",
+    technique_cuisson="Plantain : cuisson à l'eau bouillante. Poisson : braisage à chaleur sèche, sans matière grasse ajoutée, la graisse du poisson fond et s'écoule. Sauce : crue, non cuite, ce qui préserve la vitamine C de la tomate.",
     conseils=[
         "Le plantain bien mûr (peau jaune tachetée de noir) est plus sucré et cuit plus vite ; le plantain vert "
         "est plus ferme et se comporte comme un féculent neutre.",
@@ -179,7 +171,7 @@ dict(
         "Sans braisier, le four ou une poêle très chaude donnent un résultat proche.",
     ],
     adaptations=[
-        "Bouilli plutôt que frit : économie de 10 à 15 g d'huile par portion, soit 90 à 135 kcal.",
+        "Choisir le plantain bouilli plutôt que frit pour limiter l’huile absorbée.",
         "Poisson braisé plutôt que frit : aucune huile absorbée, et la sauce piment apporte le goût.",
         "Sauce piment crue avec seulement 3 g d'huile par personne : c'est la sauce, pas l'huile, qui parfume.",
         "Portion de plantain : 195 g par personne, soit l'équivalent du repère « tubercules » du guide béninois.",
@@ -205,8 +197,7 @@ dict(
     precautions=[
         "Sel : ≈ 480 mg de sodium par portion (1,22 g de sel, 24 % du repère OMS de 5 g par jour) ; 1 "
         "cube (10 g) ajouté = +390 mg.",
-        "Alloco de rue : huile souvent réutilisée — occasionnel, petite portion, jamais avec un autre "
-        "plat frit le même jour.",
+        "Alloco de rue : huile souvent réutilisée, occasionnel, petite portion, jamais avec un autre plat frit le même jour.",
         "Poisson braisé : retirer les parties carbonisées.",
         "Gastrite, brûlures : réduire le piment.",
     ],
@@ -230,7 +221,7 @@ dict(
                  "riche en fibres et en fer végétal, qui rassasie longtemps et fait monter la glycémie "
                  "lentement. Servi avec une petite portion de féculent, c'est l'un des repas les plus "
                  "intéressants pour une personne diabétique à budget serré.",
-    phrase="140 g de niébé cuit = 12 g de protéines + 6 g de fibres, pour moins de 150 F CFA.",
+    phrase="Le niébé associe protéines végétales et fibres à un prix souvent accessible.",
     portions=4, temps_prep=20, temps_cuisson=60, cout=1, difficulte=1, sans_frigo=False,
     ingredients=[
         dict(nom="Niébé sec (haricots à œil noir)", g=300, mesure="1 bol et 2/3 (≈ 420 ml)", etat="cru, sec", ref="03_004"),
@@ -242,7 +233,7 @@ dict(
         dict(nom="Piment", g=8, mesure="1 petit piment", etat="cru", ref="PIMENT"),
         dict(nom="Ail", g=10, mesure="2 gousses", etat="cru", ref="AIL"),
         dict(nom="Afitin", g=10, mesure="1 cuillère à soupe rase", etat="sec", ref="06_014"),
-        dict(nom="Cube d'assaisonnement (facultatif — la version de référence n'en met pas)", g=0,
+        dict(nom="Cube d'assaisonnement (facultatif: la version de référence n'en met pas)", g=0,
              mesure="0 ; un cube de 10 g ajouterait 1 560 mg de sodium à la marmite", etat="—", ref="CUBE"),
         dict(nom="Sel", g=2, mesure="1/2 cuillère à café rase", etat="—", ref="SEL"),
     ],
@@ -280,8 +271,7 @@ dict(
         "Ce plat n'a presque pas besoin d'adaptation : il est déjà riche en fibres et en protéines végétales. "
         "L'essentiel est la portion de féculent qui l'accompagne.",
         "Huile : 6 g par personne.",
-        "Sel : pas de cube, afitin et ail en quantité — la portion reste très basse en sodium, alors même que le "
-        "poisson fumé, lui, n'a pas pu être chiffré (voir « Précautions »).",
+        "Sel : pas de cube, afitin et ail en quantité, la portion reste très basse en sodium, alors même que le poisson fumé, lui, n'a pas pu être chiffré (voir « Précautions »).",
         "Ajouter 150 g de feuilles vertes ou de gombo dans la sauce en fin de cuisson pour augmenter le volume "
         "et la densité en micronutriments.",
     ],
@@ -331,10 +321,7 @@ dict(
             "l'arachide séchée crue : 578 kcal, 24,1 g de protéines, 45 g de lipides et 6,2 g de fibres pour "
             "100 g. La portion d'arachides grillées retenue par le Guide alimentaire du Bénin est de 50 g "
             "(1/3 de bol).",
-    presentation="La sauce arachide est nourrissante, savoureuse et appréciée des enfants. Son seul vrai "
-                 "problème est la quantité : les arachides sont à 45 % de lipides, et une sauce « bien épaisse » "
-                 "peut apporter 400 kcal rien qu'en arachide par personne. Cette version garde le goût et la "
-                 "texture en ramenant l'arachide à 40 g par personne, et en augmentant les légumes.",
+    presentation="La sauce arachide est nourrissante, savoureuse et appréciée des enfants. Les arachides sont riches en matières grasses : cette préparation en prévoit 40 g par personne et augmente la place des légumes, sans perdre le goût ni la texture.",
     phrase="40 g d'arachide par personne suffisent à parfumer toute une marmite.",
     portions=4, temps_prep=30, temps_cuisson=50, cout=2, difficulte=2, sans_frigo=False,
     ingredients=[
@@ -349,7 +336,7 @@ dict(
         dict(nom="Huile d'arachide", g=12, mesure="2 cuillères à café et 1/2", etat="—", ref="11_003"),
         dict(nom="Piment", g=8, mesure="1 petit piment", etat="cru", ref="PIMENT"),
         dict(nom="Ail", g=10, mesure="2 gousses", etat="cru", ref="AIL"),
-        dict(nom="Cube d'assaisonnement (facultatif — la version de référence n'en met pas)", g=0,
+        dict(nom="Cube d'assaisonnement (facultatif: la version de référence n'en met pas)", g=0,
              mesure="0 ; un cube de 10 g ajouterait 1 560 mg de sodium à la marmite", etat="—", ref="CUBE"),
         dict(nom="Sel", g=2, mesure="1/2 cuillère à café rase", etat="—", ref="SEL"),
         dict(nom="Eau", g=1000, mesure="4 bols", etat="—", ref="EAU"),
@@ -384,8 +371,7 @@ dict(
         "Une sauce arachide se conserve 24 h ; la faire bouillir avant de la resservir.",
     ],
     adaptations=[
-        "Quantité d'arachide : 40 g par personne au lieu de 60 à 100 g dans les versions traditionnelles "
-        "épaisses. Économie d'environ 100 à 250 kcal par portion.",
+        "Arachide : mesurer les 40 g par personne prévus dans la recette, plutôt qu’épaissir la sauce à volonté.",
         "Liant : le gombo remplace une partie du pouvoir épaississant de l'arachide.",
         "Légumes : 350 g de légumes pour 4 personnes, contre souvent moins de 100 g.",
         "Poulet sans peau : environ 5 g de lipides en moins par portion.",
@@ -441,7 +427,7 @@ dict(
                  "conserve sans réfrigérateur sous forme de poudre, et apporte du mucilage qui ralentit la "
                  "digestion. Son intérêt pour la glycémie vient de sa viscosité et de son très faible apport en "
                  "glucides.",
-    phrase="Une sauce qui contient moins de 8 g de glucides par portion et qui rassasie.",
+    phrase="Le gombo séché aide à lier la sauce sans farine ajoutée.",
     portions=4, temps_prep=15, temps_cuisson=25, cout=1, difficulte=1, sans_frigo=True,
     ingredients=[
         dict(nom="Poudre de gombo séché", g=40, mesure="4 cuillères à soupe bombées", etat="sèche", ref="04_017"),
@@ -510,9 +496,9 @@ dict(
     precautions=[
         "Sel : ≈ 110 mg de sodium par portion (0,27 g de sel, 5 % du repère OMS), minimum ; 1 cube (10 "
         "g) = +390 mg.",
-        "Poisson fumé : sodium élevé, qualité variable — petite quantité, comme condiment.",
+        "Poisson fumé : sodium élevé, qualité variable, petite quantité, comme condiment.",
         "Hypertension ou néphropathie : poisson frais, sans resaler.",
-        "Poudre de gombo mal conservée : moisissures — vérifier odeur et couleur.",
+        "Poudre de gombo mal conservée : moisissures, vérifier odeur et couleur.",
     ],
     variantes="Sauce gombo frais, sauce gombo séché, sauce gombo au poisson frais, à la viande, au crabe, "
               "sauce gombo-arachide. Version calculée : poudre de gombo + gombo frais, poisson fumé, base "
@@ -539,7 +525,7 @@ dict(
     portions=4, temps_prep=20, temps_cuisson=20, cout=1, difficulte=1, sans_frigo=False,
     ingredients=[
         dict(nom="Feuilles de gboma (amarante) fraîches", g=600,
-             mesure="20 bols de feuilles lavées effeuillées (60 g ≈ 2 bols) — soit 3 grosses bottes",
+             mesure="20 bols de feuilles lavées effeuillées (60 g ≈ 2 bols): soit 3 grosses bottes",
              etat="crues, lavées", ref="T5"),
         dict(nom="Tomates fraîches", g=300, mesure="6 tomates moyennes", etat="crues", ref="04_021"),
         dict(nom="Oignon", g=120, mesure="1 gros oignon", etat="cru", ref="04_018"),
@@ -615,7 +601,7 @@ dict(
         "g) = +390 mg.",
         "Lavage soigneux obligatoire (terre, résidus) : trois eaux minimum.",
         "Richesse en potassium : prudence en cas de néphropathie.",
-        "Oxalates : risque de lithiase rénale — en discuter avec le soignant.",
+        "Oxalates : risque de lithiase rénale, en discuter avec le soignant.",
         "Feuilles flétries, jaunies ou moisies : ne pas consommer.",
     ],
     variantes="Gboma à l'huile rouge, gboma à l'huile d'arachide, gboma au poisson frais, gboma-arachide, "
@@ -643,14 +629,14 @@ dict(
     portions=4, temps_prep=35, temps_cuisson=60, cout=1, difficulte=3, sans_frigo=False,
     ingredients=[
         dict(nom="Feuilles de manioc jeunes et fraîches", g=700,
-             mesure="≈ 23 bols de feuilles (60 g ≈ 2 bols) — 3 à 4 bottes", etat="crues, lavées", ref="04_008"),
+             mesure="≈ 23 bols de feuilles (60 g ≈ 2 bols): 3 à 4 bottes", etat="crues, lavées", ref="04_008"),
         dict(nom="Tomates fraîches", g=250, mesure="5 tomates moyennes", etat="crues", ref="04_021"),
         dict(nom="Oignon", g=120, mesure="1 gros oignon", etat="cru", ref="04_018"),
         dict(nom="Huile de palme rouge", g=28, mesure="2 cuillères à soupe", etat="—", ref="11_004"),
         dict(nom="Poisson fumé ou viande", g=80, mesure="2 petites poignées émiettées", etat="fumé", ref="T4"),
         dict(nom="Afitin", g=12, mesure="1 cuillère à soupe et 1/4", etat="sec", ref="06_014"),
         dict(nom="Piment", g=8, mesure="1 petit piment", etat="cru", ref="PIMENT"),
-        dict(nom="Cube d'assaisonnement (facultatif — la version de référence n'en met pas)", g=0,
+        dict(nom="Cube d'assaisonnement (facultatif: la version de référence n'en met pas)", g=0,
              mesure="0 ; un cube de 10 g ajouterait 1 560 mg de sodium à la marmite", etat="—", ref="CUBE"),
         dict(nom="Sel", g=2, mesure="1/2 cuillère à café rase", etat="—", ref="SEL"),
         dict(nom="Eau", g=900, mesure="3 bols et 3/5", etat="—", ref="EAU"),
@@ -673,12 +659,9 @@ dict(
         "Verser la base dans la marmite de feuilles précuites, ajouter 300 ml d'eau chaude.",
         "Cuire encore 20 à 25 minutes à découvert, en remuant, jusqu'à ce que la sauce épaississe et que l'huile "
         "remonte légèrement.",
-        "Goûter : la sauce doit être douce, sans aucune âcreté. Servir avec un féculent.",
+        "Servir avec un féculent uniquement après une préparation complète et sûre. Le goût ne permet pas de vérifier la sécurité des feuilles.",
     ],
-    technique_cuisson="Pilage puis cuisson longue à découvert (55 à 65 minutes au total). La cuisson à découvert "
-                      "permet l'évaporation des composés volatils issus des glucosides cyanogènes ; le pilage "
-                      "préalable est indispensable pour les libérer. C'est le seul cas du chapitre où la "
-                      "précuisson à grande eau est justifiée — et l'eau n'est pas jetée, elle est réduite.",
+    technique_cuisson="Pilage puis cuisson longue à découvert (55 à 65 minutes au total). La cuisson à découvert permet l'évaporation des composés volatils issus des glucosides cyanogènes ; le pilage préalable est indispensable pour les libérer. C'est le seul cas du chapitre où la précuisson à grande eau est justifiée, et l'eau n'est pas jetée, elle est réduite.",
     conseils=[
         "Ne jamais consommer de feuilles de manioc crues, insuffisamment pilées ou insuffisamment cuites : "
         "risque d'intoxication cyanogène (maux de tête, vomissements, troubles neurologiques).",
@@ -686,7 +669,7 @@ dict(
         "terminée.",
         "La cuisson longue détruit une grande partie de la vitamine C : servir avec un aliment cru riche en "
         "vitamine C (tomate crue, citron, orange, goyave) compense cette perte.",
-        "Cette sauce se prépare en grande quantité : elle se conserve 24 à 48 h et se réchauffe bien.",
+        "Préparer une quantité adaptée au repas. Réfrigérer rapidement les restes dans un récipient propre et fermé, puis réchauffer à cœur avant consommation (OMS, Cinq clefs pour des aliments plus sûrs).",
     ],
     adaptations=[
         "Huile : 7 g par personne, l'huile de palme rouge restant préférée pour la provitamine A.",
@@ -736,10 +719,7 @@ dict(
     nom="Sauce tomate-oignon-piment de base (le fond de la cuisine béninoise)",
     nom_local="Sauce tomate · « la base » · Azi tomáti (fon)",
     zone="Tout le Bénin",
-    origine="Toute la cuisine béninoise part de cette base : tomate, oignon, piment, huile, sel — parfois "
-            "concentré, ail, laurier, afitin ou cube. Elle sert de fond aux sauces au poisson, à la viande, aux "
-            "légumes-feuilles et au riz au gras. Le Guide alimentaire du Bénin retient 100 g de sauce tomate "
-            "comme une portion (1 bol) et 100 g de tomate fraîche (2 tomates moyennes).",
+    origine="Toute la cuisine béninoise part de cette base : tomate, oignon, piment, huile, sel, parfois concentré, ail, laurier, afitin ou cube. Elle sert de fond aux sauces au poisson, à la viande, aux légumes-feuilles et au riz au gras. Le Guide alimentaire du Bénin retient 100 g de sauce tomate comme une portion (1 bol) et 100 g de tomate fraîche (2 tomates moyennes).",
     presentation="Cette fiche n'est pas une recette de plus : c'est l'outil qui permet de reprendre le contrôle "
                  "de tous les autres plats. C'est ici que se décident la quantité d'huile, la quantité de sel et "
                  "la présence ou non du cube. Apprendre à faire une base bonne sans excès, c'est améliorer dix "
@@ -755,7 +735,7 @@ dict(
         dict(nom="Ail", g=10, mesure="2 gousses", etat="cru", ref="AIL"),
         dict(nom="Afitin", g=10, mesure="1 cuillère à soupe rase", etat="sec", ref="06_014"),
         dict(nom="Sel", g=3, mesure="3/4 de cuillère à café rase", etat="—", ref="SEL"),
-        dict(nom="Cube d'assaisonnement (facultatif — la recette de référence s'en passe)", g=0,
+        dict(nom="Cube d'assaisonnement (facultatif: la recette de référence s'en passe)", g=0,
              mesure="0 ou 1/2 cube selon l'habitude familiale", etat="—", ref="CUBE"),
         dict(nom="Eau", g=100, mesure="1/2 bol (facultatif)", etat="—", ref="EAU"),
     ],
@@ -839,9 +819,7 @@ dict(
             "lipides dans toute l'Afrique de l'Ouest. La table FAO/INFOODS 2010 donne pour les graines de melon "
             "crues : 609 kcal, 27,5 g de protéines, 49,7 g de lipides, 11,3 g de glucides, 510 mg de "
             "magnésium et 867 mg de phosphore pour 100 g.",
-    presentation="Une sauce épaisse, onctueuse, très nourrissante — et très dense : comme l'arachide, l'egusi "
-                 "est à moitié composée de lipides. La clé est la même : réduire la quantité de graines par "
-                 "personne et augmenter les feuilles, pour garder la texture sans multiplier l'énergie.",
+    presentation="Une sauce épaisse, onctueuse, très nourrissante, et très dense : comme l'arachide, l'egusi est à moitié composée de lipides. La clé est la même : réduire la quantité de graines par personne et augmenter les feuilles, pour garder la texture sans multiplier l'énergie.",
     phrase="30 g d'egusi par personne : la sauce reste épaisse, l'assiette reste légère.",
     portions=4, temps_prep=25, temps_cuisson=40, cout=2, difficulte=2, sans_frigo=False,
     ingredients=[
@@ -856,7 +834,7 @@ dict(
         dict(nom="Huile de palme rouge", g=20, mesure="1 cuillère à soupe et 1 cuillère à café", etat="—", ref="11_004"),
         dict(nom="Poisson fumé (condiment)", g=30, mesure="1 petite poignée émiettée", etat="fumé", ref="T4"),
         dict(nom="Piment", g=8, mesure="1 petit piment", etat="cru", ref="PIMENT"),
-        dict(nom="Cube d'assaisonnement (facultatif — la version de référence n'en met pas)", g=0,
+        dict(nom="Cube d'assaisonnement (facultatif: la version de référence n'en met pas)", g=0,
              mesure="0 ; un cube de 10 g ajouterait 1 560 mg de sodium à la marmite", etat="—", ref="CUBE"),
         dict(nom="Sel", g=2, mesure="1/2 cuillère à café rase", etat="—", ref="SEL"),
         dict(nom="Eau", g=800, mesure="3 bols et 1/5", etat="—", ref="EAU"),
@@ -886,8 +864,7 @@ dict(
         "Une sauce trop épaisse se détend avec de l'eau chaude ajoutée en fin de cuisson.",
     ],
     adaptations=[
-        "Quantité d'egusi : 30 g par personne au lieu de 50 à 80 g dans les versions très épaisses, soit une "
-        "économie d'environ 100 à 250 kcal par portion.",
+        "Egusi : mesurer les 30 g par personne prévus pour garder une sauce savoureuse sans l’épaissir à volonté.",
         "Feuilles vertes en quantité (75 g par personne) : elles donnent du corps à la sauce sans lipides.",
         "Huile ajoutée : 5 g par personne, l'egusi apportant déjà ses lipides.",
         "Poisson frais plutôt que viande grasse ; poisson fumé limité à un rôle de condiment.",
@@ -982,7 +959,7 @@ dict(
         "Ne pas huiler la grille : elle accroche moins si elle est bien chaude et si le poisson est sec.",
         "Retirer systématiquement les parties noircies ou carbonisées avant de manger.",
         "Sans braisier : four à 200 °C pendant 25 minutes, ou poêle très chaude sans huile.",
-        "La sauce piment se prépare à l'avance et se conserve quelques heures à l'ombre.",
+        "Conserver la sauce préparée au réfrigérateur jusqu'au service ; l'ombre ne remplace pas la chaîne du froid (OMS, Cinq clefs pour des aliments plus sûrs).",
     ],
     adaptations=[
         "Cuisson sans matière grasse ajoutée : c'est l'atout majeur de cette fiche.",
@@ -1015,7 +992,7 @@ dict(
         "Retirer les parties carbonisées (composés indésirables de la cuisson à haute température).",
         "Poisson de rue : fraîcheur, propreté du poste de braisage, absence de réchauffage répété.",
         "Allergie au poisson : contre-indiqué.",
-        "Goutte, hyperuricémie : purines (poissons gras, petits poissons entiers) — voir soignant.",
+        "Goutte, hyperuricémie : purines (poissons gras, petits poissons entiers), voir soignant.",
     ],
     variantes="Poisson braisé au charbon, au four, à la poêle ; poisson frit ; poisson en sauce claire ; sauce "
               "piment crue ou cuite ; accompagnement attiéké, gari, plantain ou pâte. Version calculée : "

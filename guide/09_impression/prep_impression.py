@@ -2,7 +2,7 @@
 
 À partir du livre rogné et de sa version fond perdu (5 mm), produit :
   1. `output/..._livre_fond_perdu.pdf` complété : traits de coupe dans la marge
-     perdue et /TrimBox au format fini 190 × 240 mm ;
+     perdue et /TrimBox au format fini 210 × 270 mm ;
   2. `output/..._couverture_dos.pdf` : étendue extérieure dos compris
      (4e | dos | 1re), dos calculé pour un offset 90 g ;
   3. `09_impression/SPEC_impression.md` : fiche technique pour l'imprimeur.
@@ -21,7 +21,7 @@ COUV_DOS = os.path.join(OUT, "MON_ASSIETTE_MON_DIABETE_couverture_dos.pdf")
 SPEC = os.path.join(ICI, "SPEC_impression.md")
 
 MM = 72 / 25.4
-ROGNE = (190 * MM, 240 * MM)
+ROGNE = (210 * MM, 270 * MM)
 BLEED = 5 * MM
 COUV_RGB = (0x8A / 255, 0x2F / 255, 0x1D / 255)
 OCRE_RGB = (0xD9 / 255, 0xA0 / 255, 0x3C / 255)
@@ -68,17 +68,17 @@ def couverture_dos(n_pages):
     dos = dos_mm * MM
     src = fitz.open(LIVRE)
     doc = fitz.open()
-    W = 190 * MM * 2 + dos + 2 * BLEED
-    H = 240 * MM + 2 * BLEED
+    W = 210 * MM * 2 + dos + 2 * BLEED
+    H = 270 * MM + 2 * BLEED
     pg = doc.new_page(width=W, height=H)
     pg.draw_rect(pg.rect, color=None, fill=COUV_RGB)
     # 4e à gauche, 1re à droite (pages rognées du livre)
-    r4 = fitz.Rect(BLEED, BLEED, BLEED + 190 * MM, BLEED + 240 * MM)
-    r1 = fitz.Rect(W - BLEED - 190 * MM, BLEED, W - BLEED, BLEED + 240 * MM)
+    r4 = fitz.Rect(BLEED, BLEED, BLEED + 210 * MM, BLEED + 270 * MM)
+    r1 = fitz.Rect(W - BLEED - 210 * MM, BLEED, W - BLEED, BLEED + 270 * MM)
     pg.show_pdf_page(r4, src, src.page_count - 1)
     pg.show_pdf_page(r1, src, 0)
     # titre au dos, lu de haut en bas
-    rd = fitz.Rect(BLEED + 190 * MM, BLEED, BLEED + 190 * MM + dos, H - BLEED)
+    rd = fitz.Rect(BLEED + 210 * MM, BLEED, BLEED + 210 * MM + dos, H - BLEED)
     pg.insert_textbox(rd, "MON ASSIETTE, MON DIABÈTE  ·  Marie-Edith GNACADJA",
                       rotate=270, fontsize=8, color=BLANC_RGB,
                       align=fitz.TEXT_ALIGN_CENTER)
@@ -92,13 +92,13 @@ def spec(n_pages, dos_mm, interieurs):
 ## Fichiers livrés
 | Fichier | Usage |
 |---|---|
-| `output/MON_ASSIETTE_MON_DIABETE_livre.pdf` | intérieur rogné, 190 × 240 mm, {n_pages} pages |
+| `output/MON_ASSIETTE_MON_DIABETE_livre.pdf` | intérieur rogné, 210 × 270 mm, {n_pages} pages |
 | `output/MON_ASSIETTE_MON_DIABETE_livre_fond_perdu.pdf` | intérieur avec fond perdu 5 mm, traits de coupe et /TrimBox |
 | `output/MON_ASSIETTE_MON_DIABETE_couverture_dos.pdf` | étendue extérieure : 4e | dos | 1re, dos {dos_mm:.1f} mm (offset 90 g) |
 | `output/MON_ASSIETTE_MON_DIABETE_livre.docx` | version éditable (relecture, corrections) |
 
 ## Format et pagination
-- Format fini : **190 × 240 mm**, portrait ; fond perdu **5 mm** tous bords.
+- Format fini : **210 × 270 mm**, portrait ; fond perdu **5 mm** tous bords.
 - Bloc intérieur : {n_pages} pages, dont 1re de couverture et 4e intégrées au PDF
   pour consultation. Pour l'impression : retirer ces 2 pages du bloc
   → **{interieurs} pages intérieures** (une page blanche est ajoutée pour la
@@ -133,7 +133,7 @@ Le fichier `couverture_dos.pdf` est calculé pour le 90 g ; redemander une
 
 ## Contrôles attendus à réception
 - Traits de coupe visibles aux quatre coins de chaque page du fichier fond
-  perdu ; /TrimBox = 190 × 240 mm centré.
+  perdu ; /TrimBox = 210 × 270 mm centré.
 - Aucune zone de texte à moins de 8 mm du bord rogné (marges 16/20 mm).
 - Folios : pairs à gauche, impairs à droite ; pas de folio sur les
   ouvertures de partie ni sur la couverture.

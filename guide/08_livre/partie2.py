@@ -1,9 +1,4 @@
-"""PARTIE II — REDÉCOUVRIR NOS ALIMENTS LOCAUX.
-
-Neuf sections : familles d'aliments, tableaux comparatifs calculés directement
-depuis `05_calculs/composition_fao2010.csv` (valeurs par 100 g de partie
-comestible) et fiches techniques des légumes locaux.
-"""
+"PARTIE II, REDÉCOUVRIR NOS ALIMENTS LOCAUX.\n\nNeuf sections : familles d'aliments, tableaux comparatifs calculés directement\ndepuis `05_calculs/composition_fao2010.csv` (valeurs par 100 g de partie\ncomestible) et fiches techniques des légumes locaux."
 import csv
 import os
 import sys
@@ -35,13 +30,16 @@ TAB = _charge()
 
 def _f(v, fmt="{:.1f}"):
     try:
-        return fmt.format(float(v))
+        return fmt.format(float(v)).replace(".", ",")
     except (TypeError, ValueError):
         return "—"
 
 
 def ligne_tab(code, nom=None):
     r = TAB[code]
+    if code in ("T3", "T4"):
+        # L'article attribué à cette ligne n'étaye pas les macronutriments saisis.
+        return [nom or r["aliment_fr"], "—", "—", "—", "—"]
     return [nom or r["aliment_fr"],
             _f(r["energie_kcal"], "{:.0f}"),
             _f(r["glucides_dispo_g"]),
@@ -74,25 +72,15 @@ SECTIONS = [
               ligne_tab("01_039", "Sorgho grain entier, cru"),
               ligne_tab("01_034", "Riz complet, cru"),
               ligne_tab("01_038", "Riz blanc, bouilli")], REL),
-            ("p", "Lisez le tableau comme une carte, pas comme un verdict : le riz blanc "
-                  "bouilli n'est pas « mauvais », il est simplement pauvre en fibres et vite "
-                  "digéré — donc à entourer davantage (feuilles, protéine, un peu de gras) et "
-                  "à servir en bol mesuré. Le mil et le sorgho entiers, eux, apportent deux à "
-                  "trois fois plus de fibres : ce sont les meilleurs amis des repas du soir."),
+            ("p", "Lisez le tableau comme une carte, pas comme un verdict : le riz blanc bouilli n'est pas « mauvais », il est simplement pauvre en fibres et vite digéré, donc à entourer davantage (feuilles, protéine, un peu de gras) et à servir en bol mesuré. Le mil et le sorgho entiers, eux, apportent deux à trois fois plus de fibres : ce sont les meilleurs amis des repas du soir."),
             ("h3", "Et le fonio ?"),
-            ("p", "Le fonio, petite céréale ancienne, revient sur les marchés du Nord. Il "
-                  "n'est pas dans la table FAO 2010 consultée : ce livre ne publie donc pas "
-                  "de chiffre pour lui. Par parenté (céréale entière peu raffinée), on le "
-                  "traite comme le mil : portion mesurée, bien entouré. Niveau C : hypothèse "
-                  "déclarée."),
+            ("p", "Le fonio, petite céréale ancienne, revient sur les marchés du Nord. Il n'est pas dans la table FAO 2010 consultée : ce livre ne publie donc pas de chiffre pour lui. Par parenté (céréale entière peu raffinée), on le traite comme le mil : portion mesurée, bien entouré."),
             ("encadre", "Mouture et cuisson : les deux gestes qui changent tout",
                         ["Une farine fine très cuite (bouillie lisse, pâte longue) est "
                          "digérée vite : la glycémie monte plus fort.",
                          "Un grain concassé, une pâte ferme, une cuisson juste : la digestion "
                          "ralentit.",
-                         "Refroidir puis réchauffer une pâte ou un riz forme un peu d'amidon "
-                         "résistant : effet modeste mais réel. Niveau B : ce que disent les "
-                         "études."], VERT_OLIVE),
+                         "Refroidir puis réchauffer une pâte ou un riz forme un peu d'amidon résistant : effet modeste mais réel."], VERT_OLIVE),
             ("reteniens", [
                 "Aucun féculent n'est interdit : on le mesure et on l'entoure.",
                 "Grains entiers et peu raffinés = plus de fibres = montée plus douce.",
@@ -130,11 +118,7 @@ SECTIONS = [
                   "fibres. Le plantain, fruit féculent, se consomme mûr bouilli (doux) ou "
                   "vert en tajine de sauce : l'alloco frit reste un plat de fête."),
             ("encadre", "Pourquoi préférer le bouilli au frit",
-                        "La friture ajoute 10 à 20 g d'huile par portion et dégrade une "
-                        "partie des vitamines. Bouillir, cuire à la vapeur ou braiser sans "
-                        "matière grasse conserve l'eau, les sels minéraux et le volume qui "
-                        "rassasie. Quand la friture fait la fête, la portion rétrécit. "
-                        "Niveau A : repère officiel.", ROUGE_BRIQUE),
+                        "La friture ajoute 10 à 20 g d'huile par portion et dégrade une partie des vitamines. Bouillir, cuire à la vapeur ou braiser sans matière grasse conserve l'eau, les sels minéraux et le volume qui rassasie. Quand la friture fait la fête, la portion rétrécit.", ROUGE_BRIQUE),
             ("reteniens", [
                 "Igname, manioc, patate, plantain : féculents à part entière, à mesurer.",
                 "Bouilli et vapeur d'abord ; frit pour les fêtes, en portion de fête.",
@@ -159,27 +143,17 @@ SECTIONS = [
               ligne_tab("06_010", "Arachide séchée, crue"),
               ligne_tab("06_013", "Graines de melon (egusi), crues"),
               ligne_tab("06_014", "Afitin (néré fermenté)")], REL),
-            ("p", "Les légumineuses sont le double cadeau : protéines et fibres. Un bol de "
-                  "niébé cuit (140 g) apporte environ 140 kcal, 8 à 9 g de protéines et 5 à "
-                  "6 g de fibres : c'est l'assiette végétale la plus complète du marché. Le "
-                  "soja, plus riche encore, se cuisine en bouillie non sucrée ou en tofu "
-                  "local."),
-            ("p", "Les oléagineux (arachide, egusi, afitin) assaisonnent et protègent : "
-                  "l'afitin, graine fermentée du néré, donne le goût umami que l'on cherche "
-                  "dans le cube — sans sodium ajouté. L'arachide et l'egusi apportent des "
-                  "matières grasses : on les compte dans le total du repas, sans peur mais "
-                  "avec mesure."),
+            ("p", "Les légumineuses apportent des protéines et des fibres. Selon la table FAO 2010 reprise ici, 140 g de niébé bouilli apportent environ 192 kcal, 12 g de protéines et 6 g de fibres. Le soja se cuisine notamment en préparation non sucrée ; la filtration retire une partie de ses constituants avec l'okara."),
+            ("p", "Les oléagineux (arachide, egusi, afitin) assaisonnent et protègent : l'afitin, graine fermentée du néré, donne le goût umami que l'on cherche dans le cube, sans sodium ajouté. L'arachide et l'egusi apportent des matières grasses : on les compte dans le total du repas, sans peur mais avec mesure."),
             ("encadre", "Trempage et cuisson des légumineuses",
                         ["Tremper le niébé 6 à 12 h puis jeter l'eau : cuisson plus courte, "
                          "meilleure digestion.",
                          "Cuire complètement : une légumineuse ferme est indigeste.",
-                         "Conserver l'eau de cuisson des légumineuses dans la sauce : les "
-                         "minéraux partis dans l'eau reviennent dans l'assiette. "
-                         "Niveau B : ce que disent les études."], VERT_OLIVE),
+                         "Conserver l'eau de cuisson des légumineuses dans la sauce : les minéraux partis dans l'eau reviennent dans l'assiette."], VERT_OLIVE),
             ("reteniens", [
                 "Légumineuses = protéines + fibres : le duo qui ralentit la glycémie.",
-                "Afitin = umami sans sodium : l'allié des sauces sans cube.",
-                "Oléagineux : précieux mais denses — une à deux cuillères par personne.",
+                "Afitin = umami sans sel ajouté : l'allié des sauces sans cube.",
+                "Oléagineux : précieux mais denses, une à deux cuillères par personne.",
             ]),
             ("demain", "Prévoyez un repas de niébé cette semaine : trempage la veille, "
                        "cuisson complète, sauce tomate-oignon sans cube."),
@@ -199,18 +173,11 @@ SECTIONS = [
                   "montée du sucre. Trop cuit, il tourne en eau ; frit, il se charge "
                   "d'huile."),
             ("h3", "Crincrin (feuilles de corchorus)"),
-            ("p", "Feuilles filantes, lavées à trois eaux, cuites 10 à 15 minutes. Séchées, "
-                  "elles se gardent sans frigo. Leur texture remplace l'okara dans les "
-                  "sauces maigres."),
+            ("p", "Feuilles filantes, lavées à trois eaux, cuites 10 à 15 minutes. Séchées, elles se gardent sans frigo. Leur texture aide à lier les sauces sans farine ajoutée."),
             ("h3", "Gboma / amarante"),
-            ("p", "L'une des feuilles les plus consommées au Bénin. Cuisson courte (5 à 8 "
-                  "minutes) : la vitamine C chute fortement à la cuisson prolongée (43 mg/100 "
-                  "g crue contre 7,9 mg bouillie dans une étude sud-africaine). Feuilles "
-                  "riches en calcium, fer et protéines sur matière sèche (15 à 16 %)."),
+            ("p", "L'une des feuilles les plus consommées au Bénin. Cuisson courte (5 à 8 minutes) : la vitamine C chute fortement à la cuisson prolongée (43 mg/100 g crue contre 7,9 mg bouillie dans une étude menée au sud-ouest du Nigeria (doi:10.1080/16070658.2019.1652963)). Feuilles riches en calcium, fer et protéines sur matière sèche (15 à 16 %)."),
             ("h3", "Feuilles de manioc"),
-            ("p", "Sécurité d'abord : pilage et cuisson longue à découvert obligatoires, "
-                  "jamais crues ni croquantes — les feuilles mal cuites gardent des composés "
-                  "cyanogéniques. Bien cuites, elles sont un légume sûr et nourrissant."),
+            ("p", "Sécurité d'abord : pilage et cuisson longue à découvert obligatoires, jamais crues ni croquantes, les feuilles mal cuites gardent des composés cyanogéniques. Bien cuites, elles sont un légume sûr et nourrissant."),
             ("h3", "Vernonia (ndolé)"),
             ("p", "Feuille amère du Sud, lavée puis blanchie une fois pour adoucir. L'amertume "
                   "vient de composés sans danger ; ne pas la confondre avec une feuille "
@@ -230,9 +197,7 @@ SECTIONS = [
                          "cuisson dans la sauce.",
                          "La cuisson courte garde couleur, croquant et micronutriments ; "
                          "la surcuisson transforme un légume en eau verte.",
-                         "Les feuilles se lavent ENTIÈRES avant découpe : coupées d'abord, "
-                         "elles perdent leurs sucs au lavage. Niveau B : ce que disent les "
-                         "études."], INDIGO),
+                         "Les feuilles se lavent ENTIÈRES avant découpe : coupées d'abord, elles perdent leurs sucs au lavage."], INDIGO),
             ("reteniens", [
                 "Chaque feuille a son temps de cuisson : court pour le gboma, long pour le "
                 "manioc.",
@@ -260,10 +225,7 @@ SECTIONS = [
               ligne_tab("05_018", "Ananas pulpe"),
               ligne_tab("05_022", "Pastèque"),
               ligne_tab("05_002", "Avocat pulpe")], REL),
-            ("p", "Le repère officiel du Guide alimentaire du Bénin : une portion de fruit "
-                  "apporte environ 15 g de glucides — une papaye moyenne (150 g), une orange, "
-                  "une demi-mangue. Une à deux portions par jour, en fruit entier, à la fin "
-                  "du repas ou en collation accompagnée (arachides, niébé), montent peu."),
+            ("p", "Le repère officiel du Guide alimentaire du Bénin : une portion de fruit apporte environ 15 g de glucides, une papaye moyenne (150 g), une orange, une demi-mangue. Une à deux portions par jour, en fruit entier, à la fin du repas ou en collation accompagnée (arachides, niébé), montent peu."),
             ("p", "Ce qui change tout : la forme. Le fruit entier garde ses fibres ; le jus, "
                   "même pressé maison, les perd et concentre le sucre. La mangue très mûre "
                   "est plus sucrée que la mangue ferme ; la banane tachetée plus que la "
@@ -288,9 +250,7 @@ SECTIONS = [
     dict(
         num=6,
         titre="Poissons et protéines : frais, fumé, séché, wagashi",
-        chapeau="La protéine ne monte pas la glycémie : elle rassasie et protège le muscle. "
-                "Encore faut-il choisir la forme — et connaître les précautions du fumé et "
-                "du séché.",
+        chapeau="La protéine ne monte pas la glycémie : elle rassasie et protège le muscle. Encore faut-il choisir la forme, et connaître les précautions du fumé et du séché.",
         blocs=[
             ("tableau", ENTETE,
              [ligne_tab("09_006", "Perche blanche (mérou)"),
@@ -301,23 +261,12 @@ SECTIONS = [
               ligne_tab("07_003", "Poulet (chair)"),
               ligne_tab("T3", "Wagashi (fromage peulh)"),
               ligne_tab("T4", "Poisson fumé")], REL),
-            ("p", "Le poisson frais du littoral et des fleuves reste la protéine la plus "
-                  "maigre et la moins chère du repas : une paume (90 à 100 g) apporte 18 à "
-                  "22 g de protéines. Les petits poissons entiers (sardines, anchois) "
-                  "apportent en plus du calcium — mais aussi des purines pour les personnes "
-                  "souffrant de goutte."),
-            ("p", "Le poisson fumé parfume les sauces avec très peu de quantité : c'est un "
-                  "condiment protéiné, pas une portion principale. Son sodium n'est pas "
-                  "chiffré dans les tables consultées : les fiches qui l'utilisent le "
-                  "signalent et ne resalent pas. Le wagashi, fromage peulh grillé, est la "
-                  "protéine végétale-laitière du Nord : 15 à 20 g de protéines par tranche de "
-                  "100 g, selon les analyses béninoises."),
+            ("p", "Le poisson frais du littoral et des fleuves reste la protéine la plus maigre et la moins chère du repas : une paume (90 à 100 g) apporte 18 à 22 g de protéines. Les petits poissons entiers (sardines, anchois) apportent en plus du calcium, mais aussi des purines pour les personnes souffrant de goutte."),
+            ("p", "Le poisson fumé parfume les sauces avec très peu de quantité : c'est un condiment protéiné, pas une portion principale. Son sodium n'est pas chiffré dans les tables consultées : les fiches qui l'utilisent le signalent et ne resalent pas. Le wagashi est un fromage au lait, et non une protéine végétale. Sa composition varie selon la fabrication ; les valeurs non confirmées sont signalées par un tiret."),
             ("encadre", "Frais, fumé, séché : trois précautions",
-                        ["Frais : œil brillant, branchies rouges, odeur marine — un poisson "
-                         "mal conservé donne des intoxications histaminiques.",
+                        ["Frais : œil brillant, branchies rouges, odeur marine, un poisson mal conservé donne des intoxications histaminiques.",
                          "Fumé : rincer, retirer les parties carbonisées, petite quantité.",
-                         "Séché : vérifier l'absence de moisissure et de parasites avant "
-                         "trempage. Niveau B : ce que disent les études."], ALERTE),
+                         "Séché : vérifier l'absence de moisissure et de parasites avant trempage."], ALERTE),
             ("reteniens", [
                 "Une paume de protéine par repas : poisson, œuf, wagashi, niébé.",
                 "Le fumé assaisonne, le frais nourrit.",
@@ -331,8 +280,7 @@ SECTIONS = [
     dict(
         num=7,
         titre="Matières grasses : mesurer sans supprimer",
-        chapeau="L'huile de palme rouge n'est pas un ennemi : c'est une source de provitamine "
-                "A et de saveur. Le problème n'est jamais l'huile — c'est la louche.",
+        chapeau="L'huile de palme rouge n'est pas un ennemi : c'est une source de provitamine A et de saveur. Le problème n'est jamais l'huile, c'est la louche.",
         blocs=[
             ("tableau", ENTETE,
              [ligne_tab("11_004", "Huile de palme rouge"),
@@ -340,20 +288,13 @@ SECTIONS = [
               ligne_tab("11_002", "Huile de coco"),
               ligne_tab("06_017", "Amandes de palme"),
               ligne_tab("06_003", "Noix de coco, amande")], REL),
-            ("p", "Toutes les huiles apportent environ 900 kcal pour 100 g : c'est l'aliment "
-                  "le plus dense de la cuisine. Une cuillère à soupe = 13 g = 117 kcal. Dans "
-                  "une sauce pour quatre personnes, 80 g d'huile de palme rouge suffisent à "
-                  "porter la couleur, la saveur et la provitamine A : au-delà, le repas "
-                  "double d'énergie sans nourrir davantage."),
+            ("p", "Toutes les huiles apportent environ 900 kcal pour 100 g : c'est l'aliment le plus dense de la cuisine. Une cuillère à soupe = 13 g = 117 kcal. Dans une sauce pour quatre personnes, 80 g d'huile de palme rouge suffisent à porter la couleur, la saveur et la provitamine A : en ajouter davantage augmente l'apport énergétique sans augmenter la portion de légumes ou de protéines."),
             ("p", "L'huile de palme rouge supporte mal la friture prolongée : chauffée "
                   "jusqu'au point de fumée, elle se dégrade. Pour frire, préférez des "
                   "cuissons courtes et comptez-les dans la semaine. L'huile d'arachide, "
                   "neutre, sert aux cuissons vives ; la coco, parfumée, reste occasionnelle."),
             ("encadre", "Le pouce comme mesure",
-                        "La matière grasse ajoutée du repas tient dans un pouce entier par "
-                        "personne : huile de la sauce, pâte d'arachide, amandes pilées. "
-                        "Au-delà de deux pouces par jour, l'énergie déborde sans que la "
-                        "satiété suive. Niveau A : repère officiel adapté.", VERT_OLIVE),
+                        "La matière grasse ajoutée du repas tient dans un pouce entier par personne : huile de la sauce, pâte d'arachide, amandes pilées. Au-delà de deux pouces par jour, l'énergie déborde sans que la satiété suive.", VERT_OLIVE),
             ("reteniens", [
                 "Huile = 900 kcal/100 g : la densité la plus haute de la cuisine.",
                 "Palme rouge = provitamine A : on la garde, on la mesure.",
@@ -376,11 +317,7 @@ SECTIONS = [
                   "conséquence glycémique. Le problème arrive avec le sucre ajouté : un "
                   "verre de bissap de rue peut cacher 20 à 30 g de sucre, soit la moitié du "
                   "repère quotidien de sucres libres."),
-            ("p", "Les sodas et jus industriels apportent 10 à 12 g de sucre par verre de "
-                  "215 ml : deux verres = le maximum de sucres libres d'une journée. Les "
-                  "« jus » reconstitués et boissons lactées sucrées cumulent sucre et "
-                  "gras. L'alcool, lui, fait baisser la glycémie plusieurs heures : jamais à "
-                  "jeun, surtout sous insuline ou sulfamides."),
+            ("p", "Les sodas et jus industriels apportent environ 22 à 26 g de sucre par verre de 215 ml, selon leur étiquette ; deux verres peuvent approcher le repère de sucres libres d'une journée. Les « jus » reconstitués et boissons lactées sucrées cumulent sucre et gras. L'alcool, lui, fait baisser la glycémie plusieurs heures : jamais à jeun, surtout sous insuline ou sulfamides."),
             ("tableau", ["Boisson (verre bamboo, 215 ml)", "Sucres ajoutés typiques"],
              [["Eau, eau de coco fraîche", "0 g"],
               ["Bissap / ginger sans sucre", "0 g"],
@@ -389,17 +326,13 @@ SECTIONS = [
               ["Koko sucré (bol 250 ml)", "15 à 20 g"]],
              [0.60, 0.40]),
             ("encadre", "La règle du verre",
-                        "Une boisson sucrée se compte comme un aliment : elle entre dans les "
-                        "50 g de sucres libres du jour (OMS), et idéalement beaucoup moins. "
-                        "Servie à un repas de fête, elle remplace le sucre du dessert — elle "
-                        "ne s'y ajoute pas. Niveau A : repère officiel.", ROUGE_BRIQUE),
+                        "Une boisson sucrée se compte comme un aliment : elle entre dans les 50 g de sucres libres du jour (OMS), et idéalement beaucoup moins. Servie à un repas de fête, elle remplace le sucre du dessert, elle ne s'y ajoute pas.", ROUGE_BRIQUE),
             ("reteniens", [
                 "Eau, bissap et ginger sans sucre : les boissons du quotidien.",
                 "Un verre de soda = la moitié du repère quotidien de sucres libres.",
                 "Alcool jamais à jeun : hypoglycémie retardée.",
             ]),
-            ("demain", "Préparez un bissap ou un ginger sans sucre pour la maison : "
-                       "infusion, citron, menthe — et le sucre reste dans le placard."),
+            ("demain", "Préparez un bissap ou un ginger sans sucre pour la maison : infusion, citron, menthe, et le sucre reste dans le placard."),
         ],
     ),
     # ---------------------------------------------------------------- 9
@@ -430,11 +363,7 @@ SECTIONS = [
                 "pour 100 g, le produit est très salé.",
             ]),
             ("encadre", "Transformé ne veut pas dire mauvais",
-                        "Le gari, l'attiéké, la farine de maïs sont des transformés "
-                        "traditionnels : fermentés, séchés, ils se conservent sans frigo et "
-                        "nourrissent bien. Ce chapitre vise les transformés industriels "
-                        "ultra-sucreux ou ultra-salés, pas le savoir-faire local. "
-                        "Niveau C : hypothèse déclarée.", VERT_OLIVE),
+                        "Le gari, l'attiéké, la farine de maïs sont des transformés traditionnels : fermentés, séchés, ils se conservent sans frigo et nourrissent bien. Ce chapitre vise les transformés industriels ultra-sucreux ou ultra-salés, pas le savoir-faire local.", VERT_OLIVE),
             ("reteniens", [
                 "Un cube = la moitié du sel du jour : les aromates le remplacent.",
                 "Sucre ou sel en tête de liste = produit plein de sucre ou de sel.",
@@ -445,3 +374,18 @@ SECTIONS = [
         ],
     ),
 ]
+
+from pedagogie import bloc as _schema
+SECTIONS[8]["blocs"].insert(0, _schema("etiquette"))
+SECTIONS[1]["blocs"].insert(0, _schema("cuissons"))
+
+# L'eau utilisée pour détoxifier le manioc ne doit pas être conservée pour la sauce.
+for _i, _b in enumerate(SECTIONS[3]['blocs']):
+    if _b[0] == 'encadre' and isinstance(_b[2], list):
+        _textes = list(_b[2])
+        for _j, _t in enumerate(_textes):
+            if 'réutiliser' in _t:
+                _textes[_j] = _t + ' Cette consigne ne concerne pas les eaux de lavage ou de détoxification des feuilles de manioc, qui doivent être jetées.'
+        SECTIONS[3]['blocs'][_i] = (_b[0], _b[1], _textes, *_b[3:])
+    elif _b[0] == 'reteniens':
+        SECTIONS[3]['blocs'][_i] = ('reteniens', [t + ' Exception : jeter les eaux de détoxification du manioc.' if 'eau de cuisson retourne' in t else t for t in _b[1]])

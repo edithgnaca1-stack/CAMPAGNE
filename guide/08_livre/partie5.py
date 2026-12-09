@@ -1,10 +1,4 @@
-"""PARTIE V — BOÎTE À OUTILS.
-
-Sections de référence : portions, équivalences, douze assiettes composées,
-menus sur sept jours, listes de courses, calendrier du marché, glossaire,
-méthode de calcul, bibliographie, remerciements. Les assiettes sont dessinées
-par le moteur `assiette.dessiner_assiette` via le bloc (« assiette »).
-"""
+"PARTIE V, BOÎTE À OUTILS.\n\nSections de référence : portions, équivalences, douze assiettes composées,\nmenus sur sept jours, listes de courses, calendrier du marché, glossaire,\nméthode de calcul, bibliographie, remerciements. Les assiettes sont dessinées\npar le moteur `assiette.dessiner_assiette` via le bloc (« assiette »)."
 
 import os
 import sys
@@ -60,7 +54,7 @@ SECTIONS = [
                          "suffit.",
                          "En cas de doute entre deux portions, prenez la plus petite et "
                          "complétez en feuilles.",
-                         "Niveau A : repère officiel."], INDIGO),
+                         ""], INDIGO),
             ("reteniens", [
                 "Bol 250 ml, paume, poignée, cuillère : quatre mesures, zéro balance.",
                 "Le féculent se mesure, le légume se remplit.",
@@ -97,11 +91,7 @@ SECTIONS = [
                   "Agueh, 2014). Cet écart explique une grande part des glycémies "
                   "incomprises : ce n'est pas la recette, c'est le bol."),
             ("encadre", "Fabriquez votre bol repère",
-                        "Prenez le bol le plus courant de la maison, remplissez-le d'eau à "
-                        "ras bord et versez cette eau dans une bouteille graduée ou dans "
-                        "des verres bamboo comptés : vous connaîtrez son volume réel. "
-                        "Marquez-le d'un trait de peinture : c'est désormais LE bol repère "
-                        "de la famille. Niveau C : hypothèse déclarée.", VERT_OLIVE),
+                        "Prenez le bol le plus courant de la maison, remplissez-le d'eau à ras bord et versez cette eau dans une bouteille graduée ou dans des verres bamboo comptés : vous connaîtrez son volume réel. Marquez-le d'un trait de peinture : c'est désormais LE bol repère de la famille.", VERT_OLIVE),
             ("reteniens", [
                 "Un bol = 250 ml = 185 g de pâte cuite, pas 500 g.",
                 "Louche = ½ bol ; paume = protéine ; pouce = gras.",
@@ -188,11 +178,7 @@ SECTIONS = [
                   "collation. Les collations (fruit + oléagineux, yaourt nature, bissap "
                   "sans sucre) se placent entre les repas selon la faim et le traitement."),
             ("encadre", "Intervertir sans recompter",
-                        "Dans ce menu, tous les midis sont interchangeables entre eux, et "
-                        "tous les soirs entre eux : ils ont la même forme d'assiette. "
-                        "Changer l'ordre des jours ne change donc rien à l'équilibre de la "
-                        "semaine — c'est le principe qui rend ce menu vivable. Niveau C : "
-                        "hypothèse déclarée.", INDIGO),
+                        "Dans ce menu, tous les midis sont interchangeables entre eux, et tous les soirs entre eux : ils ont la même forme d'assiette. Changer l'ordre des jours ne change donc rien à l'équilibre de la semaine, c'est le principe qui rend ce menu vivable.", INDIGO),
             ("reteniens", [
                 "Sept jours écrits : plus de décision à prendre au réveil.",
                 "Midis interchangeables, soirs interchangeables.",
@@ -206,8 +192,7 @@ SECTIONS = [
     dict(
         num=5,
         titre="Listes de courses et calendrier du marché",
-        chapeau="Deux listes prêtes à l'emploi — semaine ordinaire, semaine de fête — et le "
-                "calendrier mois par mois de ce que le marché donne en abondance.",
+        chapeau="Deux listes prêtes à l'emploi, semaine ordinaire, semaine de fête, et le calendrier mois par mois de ce que le marché donne en abondance.",
         blocs=[
             ("h3", "Liste « semaine ordinaire » (4 personnes)"),
             ("ul", [
@@ -234,12 +219,9 @@ SECTIONS = [
               ["Oct. – déc.", "Papaye, orange précoce, avocat, igname de garde"]],
              [0.28, 0.72]),
             ("encadre", "La règle de l'abondance",
-                        "Un aliment en saison est moins cher, plus goûteux et se conserve "
-                        "mieux. Construire les menus du mois sur deux fruits et deux "
-                        "feuilles de saison couvre tous les besoins sans importation ni "
-                        "surprix. Niveau A : repère officiel.", VERT_OLIVE),
+                        "Un aliment en saison est moins cher, plus goûteux et se conserve mieux. Construire les menus du mois sur deux fruits et deux feuilles de saison couvre tous les besoins sans importation ni surprix.", VERT_OLIVE),
             ("reteniens", [
-                "Deux listes : ordinaire et fête — la fête s'ajoute, elle ne remplace pas.",
+                "Deux listes : ordinaire et fête, la fête s'ajoute, elle ne remplace pas.",
                 "Le calendrier commande les menus du mois.",
                 "Sec d'abord, frais le jour de cuisson.",
             ]),
@@ -315,19 +297,14 @@ SECTIONS = [
             ("h3", "Les limites, dites clairement"),
             ("ul", [
                 "Les tables donnent des moyennes : votre igname n'est pas celle du voisin.",
-                "Aucune étude d'index glycémique de plat béninois n'est publiée : ce livre "
-                "n'invente pas de chiffre d'IG (niveau C déclaré).",
+                "Aucune valeur d'index glycémique propre à ces recettes béninoises n'est retenue ici faute de mesure vérifiable. L'absence de valeur dans le guide ne prouve pas l'absence de toute étude.",
                 "Les pertes de cuisson en vitamines sont estimées, pas mesurées en "
                 "laboratoire.",
                 "Ces valeurs informent ; elles ne remplacent jamais l'avis de votre "
                 "soignant.",
             ]),
             ("encadre", "Pourquoi annoncer des glucides « disponibles »",
-                        "Les fibres traversent l'intestin sans passer dans le sang : les "
-                        "compter dans les glucides qui montent la glycémie surestimerait "
-                        "l'effet du plat. Annoncer les glucides disponibles rapproche le "
-                        "chiffre de ce que votre corps reçoit vraiment. Niveau B : ce que "
-                        "disent les études.", INDIGO),
+                        "Les fibres traversent l'intestin sans passer dans le sang : les compter dans les glucides qui montent la glycémie surestimerait l'effet du plat. Annoncer les glucides disponibles rapproche le chiffre de ce que votre corps reçoit vraiment.", INDIGO),
             ("reteniens", [
                 "FAO 2010 + tables béninoises + repères OMS/Bénin/ADA.",
                 "Atwater 4-4-9-2, glucides disponibles, sel = sodium × 2,5.",
@@ -417,3 +394,36 @@ SECTIONS.append(
 # Figure cotée des capacités ménagères, incorporée aux deux formats.
 from visuels import figure_mesures
 SECTIONS[1]["blocs"].insert(0, ("image", str(figure_mesures()), 190 / 440))
+
+# Références identifiées ; les limites des sources complémentaires figurent au relevé.
+SECTIONS[7]['blocs'][1] = ('ul', [
+    'Stadlmayr B. et al. Composition of Selected Foods from West Africa. FAO/INFOODS, Rome, 2010.',
+    'FAO. Guide alimentaire du Bénin, page pays des recommandations alimentaires, 2015.',
+    'Levesque S., Delisle H., Agueh V. Contribution to the development of a food guide in Benin: linear programming for the optimization of local diets. Public Health Nutrition. 2015;18(4):622-631. Publication en ligne en 2014. doi:10.1017/S1368980014000706.',
+    'Organisation mondiale de la Santé. Alimentation saine. Fiche repère, 26 janvier 2026 ; apport en glucides pour les adultes et les enfants, 2023 ; sucres chez l’adulte et l’enfant, 2015. who.int.',
+    'Organisation mondiale de la Santé. Cinq clefs pour des aliments plus sûrs. WHO/SDE/PHE/FOS/01.1.',
+    'American Diabetes Association Professional Practice Committee. Facilitating Positive Health Behaviors and Well-being to Improve Health Outcomes. Standards of Care in Diabetes, 2025. Diabetes Care. 48(Suppl. 1):S86 et suivantes.',
+    'Centers for Disease Control and Prevention. Treatment of Low Blood Sugar (Hypoglycemia). 5 juin 2024. cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html.',
+    'International Diabetes Federation. IDF Diabetes Atlas, 11e édition, 2025. Région Afrique : estimations de 2024 et projections pour 2050. diabetesatlas.org/data-by-location/region/africa/.',
+    'Kérékou-Hodé A., Dedjan H.-A., Lissanon C. Évaluation du coût du diabète à la Clinique universitaire d’endocrinologie, métabolisme, nutrition du CNHU-HKM de Cotonou, Bénin. Médecine des maladies Métaboliques, 2023. Étude conduite en 2021 ; source secondaire pour STEPS Bénin 2008. PII:S1957255723000834.',
+    'Prévalence du diabète sucré dans la population adulte à Cotonou, Bénin. Enquête 2007, article de 2012. PII:S1957255712703863.',
+    'Prevalence and Risk Factors of Diabetes Mellitus in the Adult Population of Porto-Novo (Benin). Journal of Diabetes Mellitus. 2015;5:135-140. Enquête de 2014. doi:10.4236/jdm.2015.53016.',
+    'Traditional green leafy vegetables as underutilised sources of micronutrients in a rural farming community in south-west Nigeria I: estimation of vitamin C, carotenoids and mineral contents. South African Journal of Clinical Nutrition. 2021;34(2):40-45. Publication en ligne en 2019. doi:10.1080/16070658.2019.1652963.',
+    'Dossou A. W., Seko Orou B. M. T., Komagbe G. et al. Nutritional Composition and Chemical Safety of Wagashi Gassirè Cheese Sold in the Southern Benin Markets. Dairy. 2024;5(2):271-286. doi:10.3390/dairy5020022. Cette référence ne valide pas les anciennes valeurs de macronutriments attribuées au wagashi.',
+    'Dossou-Yovo P., Tossou L. T. C., Sezan A., Yelouassi R. A. C. Évaluation de la qualité nutritionnelle des bouillons « cube » les plus consommés au Sud-Bénin. International Journal of Innovation and Applied Studies. 2016;17(1):94-99. Référence conservée du dossier documentaire ; données à confirmer.',
+    'Adjangba K. M. et al. Cooking Salt Content in Food Cubes Commonly used in Northern Togo. Open Journal of Nutrition and Food Sciences. 2020;2(1):1012. Référence conservée du dossier documentaire ; données à confirmer.',
+])
+
+SECTIONS[6]['titre'] = 'Comprendre les valeurs des tableaux'
+SECTIONS[6]['chapeau'] = 'Une même unité de comparaison, des sources identifiées et des limites à connaître.'
+SECTIONS[6]['blocs'] = [
+    ('h3', 'Comparer sur la même base'),
+    ('p', 'Les tableaux de composition sont exprimés pour 100 g de partie comestible. Vérifier si l’aliment est cru, bouilli ou séché avant de comparer les lignes. La cuisson et l’ajout d’eau changent les valeurs pour 100 g.'),
+    ('h3', 'Glucides, fibres et énergie'),
+    ('p', 'Les glucides disponibles sont ceux qui peuvent être digérés et absorbés. Les fibres sont présentées séparément. Les valeurs viennent principalement de la table FAO/INFOODS 2010 ; certaines données complémentaires restent à confirmer.'),
+    ('p', 'Les facteurs d’Atwater attribuent environ 4 kcal/g aux protéines et aux glucides disponibles, 9 kcal/g aux lipides et 2 kcal/g aux fibres. Ils servent à estimer l’énergie, sans mesurer la réponse glycémique d’un repas.'),
+    ('h3', 'Sel et sodium'),
+    ('p', 'Le sel et le sodium ne sont pas la même mesure. Pour estimer l’équivalent en sel, multiplier la masse de sodium par environ 2,5, en gardant la même unité. Les besoins individuels et les précautions médicales se discutent avec le soignant.'),
+    ('encadre', 'Les limites à garder en tête', 'Les tables donnent des moyennes, non des analyses du plat servi. Une donnée absente ou dont l’attribution n’est pas confirmée est indiquée par un tiret. Aucun chiffre d’index glycémique n’est attribué aux recettes sans mesure vérifiable.', ALERTE),
+    ('reteniens', ['Comparer des aliments dans le même état de préparation.', 'Ne pas confondre capacité du récipient et masse de l’aliment.', 'Un chiffre de composition ne remplace pas un conseil médical individuel.']),
+]

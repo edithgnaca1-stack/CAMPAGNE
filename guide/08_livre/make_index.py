@@ -61,7 +61,6 @@ TERMES = [
     ("Matières grasses (mesurer)", ["matière grasse", "matières grasses"]),
     ("Moringa", ["moringa"]),
     ("Niébé", ["niébé"]),
-    ("Niveaux d'affirmation A/B/C", ["niveau a", "niveau b", "niveau c"]),
     ("Œuf", ["œuf"]),
     ("Oignon, ail, piment", ["oignon"]),
     ("Orange et agrumes", ["orange", "mandarine"]),

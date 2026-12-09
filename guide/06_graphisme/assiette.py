@@ -167,7 +167,7 @@ def dessiner_assiette(c, cx, cy, rayon, grp, titre="Ma portion", legende=True, b
             c.rect(cx - rayon * 0.85, y - 2.4, 6, 6, stroke=0, fill=1)
             c.setFont(F["sans"], 7.0)
             c.setFillColor(BRUN_60)
-            txt = f'{GROUPE_LABEL[g]} — {grp[g]:.0f} g ({grp[g] / total * 100:.0f} %)'
+            txt = f'{GROUPE_LABEL[g]} : {grp[g]:.0f} g ({grp[g] / total * 100:.0f} %)'
             c.drawString(cx - rayon * 0.85 + 10, y - 1, txt)
             y -= 9.5
     return presentes

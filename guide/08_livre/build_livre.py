@@ -1,12 +1,4 @@
-"""Assembleur du livre MON ASSIETTE, MON DIABÈTE.
-
-Construit le PDF complet dans l'ordre du sommaire (ÉTAPE 2 §4) :
-liminaires, Partie I, puis (au fur et à mesure de leur rédaction) Parties II,
-III, IV et V. Le sommaire est composé en deux passes : la passe 1 enregistre
-les folios réels dans `folios.json`, la passe 2 les imprime.
-
-Usage : python3 08_livre/build_livre.py
-"""
+"Assembleur du livre MON ASSIETTE, MON DIABÈTE.\n\nConstruit le PDF complet dans l'ordre du sommaire (ÉTAPE 2 §4) :\nliminaires, Partie I, puis (au fur et à mesure de leur rédaction) Parties II,\nIII, IV et V. Le sommaire est composé en deux passes : la passe 1 enregistre\nles folios réels dans `folios.json`, la passe 2 les imprime.\n\nUsage : python3 08_livre/build_livre.py"
 import json
 import os
 import sys
@@ -39,7 +31,7 @@ FOLIOS = os.path.join(ICI, "folios.json")
 SORTIE = os.environ.get(
     "LIVRE_SORTIE",
     os.path.join(RACINE, "output", "MON_ASSIETTE_MON_DIABETE_livre.pdf"))
-SIGNATURE = os.path.join(RACINE, "Marie Edith .png")
+SIGNATURE = os.path.join(RACINE, "Marie Edith.png")
 
 PARTIES = [
     ("I", "Comprendre le diabète et son alimentation", INDIGO),
@@ -102,8 +94,7 @@ def couverture(c):
     c.setFillColor(OCRE)
     c.setFont(F["sans_it"], 11.5)
     for i, l in enumerate(layout.couper(
-            "Le guide alimentaire africain pour vivre avec le diabète sans "
-            "renoncer à sa culture", F["sans_it"], 11.5, W - 2 * MARGE_EXT)):
+            "Le guide alimentaire", F["sans_it"], 11.5, W - 2 * MARGE_EXT)):
         c.drawString(MARGE_EXT, H - 116 * mm - i * 14, l)
     # assiette-signal
     assiette.dessiner_assiette(c, W / 2, 78 * mm, 34 * mm,
@@ -112,7 +103,7 @@ def couverture(c):
                                titre="", bol=False, legende=False)
     c.setFillColor(Color(1, 1, 1, alpha=0.85))
     c.setFont(F["sans"], 8.4)
-    c.drawString(MARGE_EXT, 32 * mm, "Parties I à V · 30 recettes calculées · "
+    c.drawString(MARGE_EXT, 32 * mm, "Parties I à V · 30 recettes locales · "
                                      "repères du Guide alimentaire du Bénin")
     c.setFont(F["sans_bd"], 8.4)
     c.drawString(MARGE_EXT, 27 * mm, "Marie-Edith GNACADJA")
@@ -128,8 +119,7 @@ def page_titre(c, num):
     c.setFillColor(ROUGE_BRIQUE)
     c.setFont(F["sans_it"], 11)
     c.drawString(MARGE_EXT, H - 90 * mm,
-                 "Le guide alimentaire africain pour vivre avec le diabète")
-    c.drawString(MARGE_EXT, H - 95 * mm, "sans renoncer à sa culture")
+                 "Le guide alimentaire")
     c.setFillColor(BRUN_60)
     c.setFont(F["sans"], 8.6)
     y = 60 * mm
@@ -178,7 +168,7 @@ def page_sommaire(c, num, folios):
     groupes.append([("Introduction · On peut rester de chez soi et bien manger",
                      folios.get("intro"), False, BRUN_60, 0)])
     for cle, (pid, titre, coul) in zip(("p1", "p2", "p3", "p4", "p5"), PARTIES):
-        lignes = [(f"PARTIE {pid} — {titre.upper()}", folios.get(cle), True, coul, 0)]
+        lignes = [(f"PARTIE {pid} : {titre.upper()}", folios.get(cle), True, coul, 0)]
         if cle == "p1":
             lignes += [(f'{ch["num"]:02d}  {ch["titre"]}',
                         folios.get(f"p1_c{ch['num']}"), False, BRUN_60, 8)
@@ -333,9 +323,7 @@ def construire(folios_in):
     layout.page_section(c, 1, "Partie I", "Comprendre",
                         "Le diabète et son alimentation, sans peur et sans jargon",
                         INDIGO,
-                        "Dix chapitres pour savoir ce qui se joue dans le corps, ce que "
-                        "l'assiette change vraiment, et comment composer, mesurer et "
-                        "protéger — avec les aliments de chez nous.")
+                        "Dix chapitres pour savoir ce qui se joue dans le corps, ce que l'assiette change vraiment, et comment composer, mesurer et protéger, avec les aliments de chez nous.")
     c.showPage()
     n += 1
     for ch in partie1.CHAPITRES:
@@ -362,17 +350,20 @@ def construire(folios_in):
             sc["num"], sc["titre"], sc["chapeau"])
 
     # ---- Partie III : les fiches recettes en doubles pages
+    # Ouverture de partie au recto, première recette au verso en regard de sa suite.
+    if n % 2 == 0:
+        layout.fond_page(c)
+        layout.pied_page(c, True, n)
+        c.showPage()
+        n += 1
     folios_out["p3"] = n
     layout.page_section(
         c, 3, "Partie III", "Les fiches",
         "Trente plats béninois, tels qu'on les mange, avec ce qu'ils apportent vraiment.",
         ROUGE_BRIQUE,
-        "Chaque fiche tient en une double page. À gauche, le plat : ce qu'il est, d'où il "
-        "vient, ce que les sources en disent, et votre assiette dessinée à l'échelle. À "
-        "droite, la recette : les ingrédients en mesures ménagères, les gestes, la "
-        "technique qui change tout, et la zone « ce que m'apporte ma portion » avec les "
-        "valeurs calculées. Dîners rapides, "
-        "collations, dessert et boisson complètent les plats familiaux.")
+        "Les plats restent ceux du quotidien : bouillies, pâtes, sauces, poissons, "
+        "légumes et fruits. Les quantités sont mesurées, les gestes expliqués et les "
+        "précautions précisées pour cuisiner avec les aliments du marché.")
     c.showPage()
     n += 1
     for rec, res in RECETTES_RES:
@@ -437,7 +428,7 @@ def main():
     if layout.TRONCATURES:
         print("Troncatures signalées :")
         for t in layout.TRONCATURES:
-            print("   ", t)
+            print("", t)
     else:
         print("Aucune troncature.")
     return SORTIE

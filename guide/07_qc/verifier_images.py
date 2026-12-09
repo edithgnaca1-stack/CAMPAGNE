@@ -57,8 +57,8 @@ def main():
 - Recettes restant à illustrer : {', '.join(map(str, manquantes)) or 'aucune'}.
 - Word : **{len(media)} fichiers médias incorporés**, aucune image liée à une source externe.
 - PDF : {len(pdf)} pages ; présence et rendu des images contrôlés sur chaque recette illustrée.
-- Tous les paragraphes des 30 fiches de l'ancien export Word sont conservés.
-- Figures de composition des portions et mesures ménagères incorporées au Word.
+- Les paragraphes de la version révisée des 30 fiches sont présents dans le Word.
+- Schémas pédagogiques et mesures ménagères incorporés au Word ; les anciens bilans de portion ont été retirés.
 - Les recettes PDF commencent sur un folio pair ; leurs pages détaillées restent en regard.
 - Les sections Word imposent un début pair et une coupure vers la recette détaillée.
   Leur pagination physique doit encore être vérifiée dans Word ; elle peut varier
@@ -66,7 +66,7 @@ def main():
 
 ## Limite de cette livraison intermédiaire
 
-La création est limitée à dix images par tour. Les vingt autres images ne sont
+La création est limitée à dix images par tour. Les images encore manquantes ne sont
 pas remplacées par des doublons ou des photos sans rapport. Cette version n'est
 pas encore le livre entièrement illustré demandé.
 '''

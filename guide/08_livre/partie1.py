@@ -1,10 +1,4 @@
-"""PARTIE I — COMPRENDRE LE DIABÈTE ET SON ALIMENTATION.
-
-Contenu éditorial structuré en blocs pour le moteur `layout.flux_apres_chapitre`.
-Ton : phrases courtes, voix active, « vous », aucun vocabulaire de la faute
-(ÉTAPE 2 §8). Chaque chapitre se termine par « Ce que je retiens » et
-« Ce que je fais dès demain ».
-"""
+"PARTIE I, COMPRENDRE LE DIABÈTE ET SON ALIMENTATION.\n\nContenu éditorial structuré en blocs pour le moteur `layout.flux_apres_chapitre`.\nTon : phrases courtes, voix active, « vous », aucun vocabulaire de la faute\n(ÉTAPE 2 §8). Chaque chapitre se termine par « À retenir » et\n« Ce que je fais dès demain »."
 
 import os
 import sys
@@ -47,24 +41,15 @@ CHAPITRES = [
             ]),
             ("h3", "Le diabète chez nous, en chiffres"),
             ("chiffres", [
-                ("24,6 M", "adultes vivant avec le diabète en Afrique (5,0 %)", ROUGE_BRIQUE),
-                ("72,6 %", "ne savent pas qu'ils sont diabétiques", ALERTE),
+                ("24,6 M", "adultes de 20 à 79 ans, région Afrique de la FID, 2024", ROUGE_BRIQUE),
+                ("72,6 %", "des adultes diabétiques non diagnostiqués, région Afrique de la FID", ALERTE),
                 ("2,6 %", "prévalence mesurée au Bénin (enquête STEPS, 2008)", INDIGO),
-                ("95,5 %", "des cas suivis au CNHU de Cotonou sont de type 2", VERT_OLIVE),
+                ("95,5 %", "des 157 patients de la série CNHU-HKM, 2021, ont un type 2", VERT_OLIVE),
             ]),
-            ("p", "Ces chiffres disent une chose simple : la majorité des personnes "
-                  "diabétiques d'Afrique l'ignorent. Le diabète de type 2 ne fait pas mal au "
-                  "début. Il fatigue, il donne soif, il fait uriner la nuit, ou rien du tout. "
-                  "C'est pour cela que les campagnes de dépistage comptent autant : un diabète "
-                  "découvert tôt se manage beaucoup mieux qu'un diabète découvert par une "
-                  "complication."),
+            ("p", "Ces chiffres disent une chose simple : la majorité des personnes diabétiques d'Afrique l'ignorent. Le diabète de type 2 ne fait pas mal au début. Il fatigue, il donne soif, il fait uriner la nuit, ou rien du tout. C'est pour cela que les campagnes de dépistage comptent autant : un diabète découvert tôt se prend en charge beaucoup mieux qu'un diabète découvert par une complication."),
             ("encadre", "Les chiffres de nos villes",
-                        ["Enquête STEPS Bénin 2008 : 2,6 % de la population adulte. "
-                         "À Cotonou, des dépistages ont mesuré 4,6 % ; à Porto-Novo, 6,7 %. "
-                         "Au CNHU-HKM de Cotonou, en 2021, le type 2 représente 95,5 % des "
-                         "cas suivis. L'Afrique compterait 60 millions de personnes "
-                         "diabétiques en 2050 si rien ne change.",
-                         "Niveau B : ce que disent les études publiées."], INDIGO),
+                        ["L'enquête STEPS Bénin 2008 rapporte 2,6 % de diabète dans la population étudiée, selon Kérékou-Hodé et al. (2023). Les enquêtes urbaines citées ont mesuré 4,6 % à Cotonou en 2007 et 6,7 % à Porto-Novo en 2014. Au CNHU-HKM, 150 des 157 patients de la série suivie en 2021 avaient un type 2, soit 95,5 % (Kérékou-Hodé et al., 2023). Ces populations et périodes ne sont pas directement comparables.",
+                         ""], INDIGO),
             ("p", "Retenez ceci : le diabète n'est pas une punition, ni une fatalité, ni une "
                   "maladie de riche. C'est un mécanisme que l'on comprend, que l'on mesure, et "
                   "sur lequel l'alimentation agit chaque jour. C'est exactement le sujet de ce "
@@ -72,20 +57,16 @@ CHAPITRES = [
             ("reteniens", [
                 "L'insuline est la clé qui fait entrer le sucre dans les cellules ; le "
                 "diabète, c'est la clé ou la serrure qui se grippe.",
-                "Au Bénin, 9 cas de diabète sur 10 sont de type 2, et la plupart des personnes "
-                "touchées l'ignorent.",
-                "Un dépistage précoce change tout : le diabète découvert tôt se manage bien "
-                "mieux.",
+                "Le type 2 domine dans la série hospitalière de Cotonou citée ; cette observation ne mesure pas sa proportion dans toute la population béninoise.",
+                "Un dépistage précoce change tout : le diabète découvert tôt se prend en charge bien mieux.",
             ]),
-            ("demain", "Si vous avez plus de 40 ans, ou un parent diabétique, notez sur votre "
-                       "carnet la date de votre prochain contrôle de glycémie à jeun — et "
-                       "prenez rendez-vous."),
+            ("demain", "Si vous avez plus de 40 ans, ou un parent diabétique, notez sur votre carnet la date de votre prochain contrôle de glycémie à jeun, et prenez rendez-vous."),
         ],
     ),
     # ---------------------------------------------------------------- 2
     dict(
         num=2,
-        titre="Ce que l'alimentation peut — et ne peut pas — faire",
+        titre="Ce que l'alimentation peut, et ne peut pas, faire",
         chapeau="Beaucoup de promesses circulent. Voici exactement ce que votre assiette "
                 "change, et ce qu'elle ne change pas. Sans exagération, sans fausse pudeur.",
         blocs=[
@@ -106,16 +87,12 @@ CHAPITRES = [
                 "Elle protège à long terme. Un sucre sanguin trop souvent haut abîme les "
                 "petits vaisseaux des yeux, des reins, des nerfs et des pieds. Manger "
                 "autrement, c'est ralentir cette usure.",
-                "Elle peut alléger le travail du traitement. Chez beaucoup de personnes de "
-                "type 2, une assiette mieux composée permet, avec le soignant, de stabiliser "
-                "les doses — jamais de les arrêter seule.",
+                "Elle peut alléger le travail du traitement. Chez beaucoup de personnes de type 2, une assiette mieux composée permet, avec le soignant, de stabiliser les doses, jamais de les arrêter seule.",
                 "Elle tient toute la famille. Les plats de ce livre sont des plats familiaux : "
                 "on ne cuisine pas deux fois. Seule la portion change d'une assiette à "
                 "l'autre.",
             ]),
-            ("citation", "Vivre avec le diabète ne signifie pas renoncer à sa culture "
-                         "alimentaire. Il faut apprendre à mieux manger avec les aliments de "
-                         "son environnement."),
+            ("citation", "Vivre avec le diabète ne signifie pas renoncer à sa cuisine. Les aliments disponibles dans nos marchés permettent de composer des repas variés, adaptés aux habitudes familiales et aux ressources du foyer."),
             ("p", "Trois leviers résument tout ce livre. La composition de l'assiette : plus "
                   "de feuilles et de légumes, une portion mesurée de féculent, une protéine à "
                   "chaque repas. La quantité : le même plat, en bol plus petit, ne donne pas "
@@ -157,9 +134,7 @@ CHAPITRES = [
                   "sauce aux feuilles et d'une protéine, monte moins vite qu'un bol de pâte "
                   "seul. On retire rarement un aliment ; on rééquilibre l'assiette."),
             ("h3", "3. « L'œuf donne le diabète »"),
-            ("p", "Aucune donnée ne le montre. L'œuf est une protéine complète, disponible et "
-                  "bon marché. Ce qui alourdit un plat, c'est l'huile de friture et le "
-                  "féculent qui l'accompagne, pas l'œuf lui-même."),
+            ("p", "On ne peut pas attribuer le diabète à la consommation d'un seul aliment. L'œuf est une protéine complète, disponible et bon marché. Ce qui alourdit un plat, c'est l'huile de friture et le féculent qui l'accompagne, pas l'œuf lui-même."),
             ("h3", "4. « Le citron, l'amertume ou telle plante guérissent le diabète »"),
             ("p", "Aucune plante testée sérieusement ne remplace un traitement. Pire : "
                   "certaines tisanes interagissent avec les comprimés ou fatiguent le foie. "
@@ -253,10 +228,7 @@ CHAPITRES = [
                "Ralentissent l'absorption, ne montent pas"]],
              [0.18, 0.40, 0.42]),
             ("encadre", "Le repère officiel des sucres libres",
-                        "Moins de 50 g de sucres libres par jour, et idéalement moins "
-                        "(OMS). Un seul verre de soda sucré du commerce approche 35 g. Un bol "
-                        "de koko sucré à quatre cuillères à café en apporte déjà 15 à 20 g. "
-                        "Niveau A : repère officiel.", ROUGE_BRIQUE),
+                        "Moins de 50 g de sucres libres par jour, et idéalement moins (OMS). Un seul verre de soda sucré du commerce approche 35 g. Un bol de koko sucré à quatre cuillères à café en apporte déjà 15 à 20 g.", ROUGE_BRIQUE),
             ("p", "En pratique, vous n'avez pas besoin de compter les grammes à chaque "
                   "repas. Regardez plutôt la forme du repas : un féculent en portion mesurée, "
                   "entouré de sauce aux feuilles et d'une protéine, donne une courbe douce. "
@@ -304,9 +276,7 @@ CHAPITRES = [
                          "glycémique d'un plat béninois complet. Les rares données "
                          "ouest-africaines portent sur des aliments isolés d'autres pays "
                          "(attiéké autour de 63, placali autour de 106, tô de maïs élevé).",
-                         "Ce livre ne publie donc aucun chiffre d'IG de plat local. Il "
-                         "raisonne en profil glycémique attendu : structure du repas, "
-                         "fibres, lipides, protéines. Niveau C : hypothèse déclarée."],
+                         "Ce livre ne publie donc aucun chiffre d'IG de plat local. Il raisonne en profil glycémique attendu : structure du repas, fibres, lipides, protéines."],
                         ALERTE),
             ("h3", "Ce qui ralentit vraiment la montée, dans votre cuisine"),
             ("ul", [
@@ -318,11 +288,7 @@ CHAPITRES = [
                 "La cuisson juste : trop cuire éclate l'amidon et accélère la montée ; "
                 "écraser trop fin fait pareil.",
             ]),
-            ("p", "Retenez l'idée forte : mélanger change tout. Un féculent moyen, bien "
-                  "entouré, vaut mieux qu'un féculent « bas » mangé seul. C'est précisément "
-                  "la méthode de l'assiette du chapitre 7 — et c'est pour cela que chaque "
-                  "fiche de recette de ce livre montre une assiette composée, pas un "
-                  "aliment."),
+            ("p", "Retenez l'idée forte : mélanger change tout. Un féculent moyen, bien entouré, vaut mieux qu'un féculent « bas » mangé seul. C'est précisément la méthode de l'assiette du chapitre 7, et c'est pour cela que chaque fiche de recette de ce livre montre une assiette composée, pas un aliment."),
             ("reteniens", [
                 "L'IG mesure un aliment isolé ; votre repas, lui, est un mélange.",
                 "Fibres, protéines, un peu de gras, acidité, cuisson juste : cinq freins "
@@ -360,11 +326,7 @@ CHAPITRES = [
                   "sources locales : poisson frais ou fumé, niébé, soja, afitin, wagashi, "
                   "œuf, poulet."),
             ("h3", "Les matières grasses, le frein à double tranchant"),
-            ("p", "Un peu de gras retarde la vidange de l'estomac et adoucit la courbe. "
-                  "Trop de gras alourdit le repas en calories sans rassasier autant. "
-                  "L'huile de palme rouge, elle, apporte de la provitamine A : on la "
-                  "garde, en quantité mesurée — une à deux cuillères à soupe par personne "
-                  "et par jour suffisent dans la plupart des sauces."),
+            ("p", "Un peu de gras retarde la vidange de l'estomac et adoucit la courbe. Trop de gras alourdit le repas en calories sans rassasier autant. L'huile de palme rouge, elle, apporte de la provitamine A : on la garde, en quantité mesurée, une à deux cuillères à soupe par personne et par jour suffisent dans la plupart des sauces."),
             ("tableau",
              ["Allié", "Repère par repas", "Sources du marché"],
              [["Fibres", "1 bonne portion de feuilles ou légumes",
@@ -418,15 +380,10 @@ CHAPITRES = [
                 "un fruit (fibres). Le bol de bouillie seul est un repas incomplet.",
                 "Midi : pâte ou riz en portion mesurée (féculent) + sauce feuilles ou "
                 "gombo (légumes) + poisson ou niébé (protéine).",
-                "Soir : plat léger — légumes vapeur ou soupe + petite portion de féculent + "
-                "protéine maigre. Le soir, la portion de féculent peut descendre d'un "
-                "cran.",
+                "Soir : plat léger, légumes vapeur ou soupe + petite portion de féculent + protéine maigre. Le soir, la portion de féculent peut descendre d'un cran.",
             ]),
             ("encadre", "L'ordre des bouchées, un geste simple",
-                        "Commencer par les feuilles ou les crudités, puis la protéine, puis "
-                        "le féculent, adoucit légèrement la montée du sucre chez certaines "
-                        "personnes. L'effet est modeste et variable, mais le geste est "
-                        "gratuit et sans risque. Niveau B : ce que disent les études.",
+                        "Commencer par les feuilles ou les crudités, puis la protéine, puis le féculent, adoucit légèrement la montée du sucre chez certaines personnes. L'effet est modeste et variable, mais le geste est gratuit et sans risque.",
                         INDIGO),
             ("reteniens", [
                 "Moitié légumes, quart féculent, quart protéine : la règle tient dans "
@@ -447,10 +404,7 @@ CHAPITRES = [
                 "repères béninois qui remplacent la balance : bol de 250 ml, verre bamboo, "
                 "paume, poignée.",
         blocs=[
-            ("p", "Au Bénin, l'unité de repas est le bol : environ 250 ml, soit le bol "
-                  "émaillé courant. Le verre « bamboo » tient environ 215 ml. La louche de "
-                  "service remplit deux bols moyens. Ces objets sont vos instruments de "
-                  "mesure : ce livre exprime toutes ses portions avec eux."),
+            ("p", "Au Bénin, l'unité de repas est le bol : environ 250 ml, soit le bol émaillé courant. Le verre « bamboo » tient environ 215 ml. La capacité de la louche varie : la mesurer avec le bol repère avant de l'utiliser pour servir. Ces objets sont vos instruments de mesure : ce livre exprime toutes ses portions avec eux."),
             ("h3", "Les repères officiels, et ce que les gens mangent vraiment"),
             ("p", "L'étude du Guide alimentaire du Bénin (Levesque, Delisle et Agueh, 2014, "
                   "541 adultes du sud-Bénin) donne des portions repères : une portion de "
@@ -486,11 +440,7 @@ CHAPITRES = [
                   "bol. Votre soignant et votre faim réelle ajustent ; le repère donne "
                   "l'échelle."),
             ("encadre", "On ne cuisine pas deux fois",
-                        "La marmite est familiale. Ce qui change d'une assiette à l'autre, "
-                        "c'est le bol de service : bol plein pour qui travaille, bol moyen "
-                        "pour qui est sédentaire, plus de sauce aux feuilles pour la "
-                        "personne diabétique, plus de pâte pour les enfants qui grandissent. "
-                        "Niveau A : repère officiel adapté.", VERT_OLIVE),
+                        "La marmite est familiale. Ce qui change d'une assiette à l'autre, c'est le bol de service : bol plein pour qui travaille, bol moyen pour qui est sédentaire, plus de sauce aux feuilles pour la personne diabétique, plus de pâte pour les enfants qui grandissent.", VERT_OLIVE),
             ("reteniens", [
                 "Bol 250 ml, verre 215 ml, paume, poignée, pouce : votre balance.",
                 "Le repère n'est pas une ordonnance : il donne l'échelle, vous ajustez.",
@@ -522,16 +472,13 @@ CHAPITRES = [
                 "pas toujours qu'elle est en hypoglycémie.",
             ]),
             ("encadre", "La règle du 15-15",
-                        ["1. Donner 15 g de sucre rapide : la moitié d'un verre bamboo de "
-                         "jus sucré, ou 3 morceaux de sucre, ou une cuillère à soupe de "
-                         "miel.",
+                        ["1. Si la personne est consciente et peut avaler sans risque, donner 15 g de glucides rapidement absorbés. Vérifier la quantité sur l'étiquette du jus ou des comprimés de glucose ; le poids des morceaux de sucre varie (CDC, 2024).",
                          "2. Attendre 15 minutes, assis, sans reprendre de sucre entre-temps.",
                          "3. Contrôler si possible ; sinon, resservir 15 g si les signes "
                          "persistent.",
                          "4. Puis faire manger un repas ou une collation lente (féculent + "
                          "protéine) pour tenir.",
-                         "Jamais de sucre si la personne est inconsciente : alerter les "
-                         "secours, position latérale."], ALERTE),
+                         "Ne rien donner par la bouche à une personne inconsciente, convulsant ou incapable d'avaler. Alerter les secours ; si elle respire normalement, la placer sur le côté. Administrer le glucagon prescrit si disponible et si une personne sait l'utiliser (CDC, 2024)."], ALERTE),
             ("h3", "Prévenir à table"),
             ("ul", [
                 "Ne pas sauter de repas quand on prend insuline ou sulfamides ; décaler le "
@@ -597,11 +544,7 @@ CHAPITRES = [
                   "condition d'anticiper : collation avant l'effort long, sucre sur soi, et "
                   "attention aux séances inhabituelles chez les personnes sous insuline."),
             ("encadre", "Le réflexe unique de ce chapitre",
-                        "Dans chacune de ces situations, le premier geste n'est pas "
-                        "alimentaire : c'est un rendez-vous. Grossesse, reins, jeûne, "
-                        "maladie, sport intense — on ajuste l'assiette ET le traitement "
-                        "avec le soignant, jamais l'un sans l'autre. Niveau A : repère "
-                        "officiel.", ALERTE),
+                        "Dans chacune de ces situations, le premier geste n'est pas alimentaire : c'est un rendez-vous. Grossesse, reins, jeûne, maladie, sport intense, on ajuste l'assiette ET le traitement avec le soignant, jamais l'un sans l'autre.", ALERTE),
             ("reteniens", [
                 "Grossesse : repas fractionnés et dépistage ; reins : protéines, sel et "
                 "potassium se discutent avec l'équipe.",
@@ -616,3 +559,30 @@ CHAPITRES = [
         ],
     ),
 ]
+
+from pedagogie import bloc as _schema
+CHAPITRES[8]["blocs"].insert(0, _schema("hypoglycemie"))
+CHAPITRES[7]["blocs"].insert(0, _schema("portions_main"))
+CHAPITRES[6]["blocs"].insert(0, _schema("assiette_equilibree"))
+CHAPITRES[0]["blocs"].insert(0, _schema("types_diabete"))
+CHAPITRES[0]["blocs"].insert(0, _schema("insuline"))
+
+# Présentation des trois leviers conforme à l'extrait de référence.
+for _i, _b in enumerate(CHAPITRES[1]['blocs']):
+    if _b[0] == 'p' and _b[1].startswith('Trois leviers résument'):
+        CHAPITRES[1]['blocs'][_i:_i+1] = [
+            ('citation', 'Vivre avec le diabète ne signifie pas renoncer à sa culture alimentaire. Il faut apprendre à mieux manger avec les aliments de son environnement.'),
+            ('p', 'Trois leviers aident à composer les repas.'),
+            ('h3', 'La composition de l’assiette'),
+            ('ul', ['Plus de feuilles et de légumes.', 'Une portion mesurée de féculent et un aliment riche en protéines à chaque repas.']),
+            ('h3', 'La quantité'),
+            ('p', 'Le même plat, servi en quantité différente, ne donne pas la même réponse glycémique.'),
+            ('h3', 'La préparation'),
+            ('ul', ['Bouillir plutôt que frire.', 'Cuire juste ce qu’il faut.', 'Saler légèrement.', 'Éviter de réduire systématiquement les aliments en purée très fine.']),
+        ]
+        break
+for _i, _b in enumerate(CHAPITRES[6]['blocs']):
+    if _b[0] == 'p' and _b[1].startswith('Dans chaque fiche de recette'):
+        CHAPITRES[6]['blocs'][_i] = ('p', 'Les proportions de l’assiette sont un repère visuel. Elles s’adaptent aux plats composés, à la faim et aux besoins définis avec le soignant.')
+    elif _b[0] == 'reteniens':
+        CHAPITRES[6]['blocs'][_i] = ('reteniens', [t for t in _b[1] if 'Chaque fiche recette montre' not in t])

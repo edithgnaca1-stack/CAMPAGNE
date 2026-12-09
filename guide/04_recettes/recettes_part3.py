@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Recettes 21 à 30 — MON ASSIETTE, MON DIABÈTE (contenu validé, ÉTAPE 4).
-Les fiches 27 à 30 sont des « petites fiches » (collations, dessert, boisson) :
-mêmes 18 champs obligatoires, format plus court."""
+"Recettes 21 à 30, MON ASSIETTE, MON DIABÈTE (contenu validé, ÉTAPE 4).\nLes fiches 27 à 30 sont des « petites fiches » (collations, dessert, boisson) :\nmêmes 18 champs obligatoires, format plus court."
 
 RECETTES_3 = [
 
@@ -16,10 +14,7 @@ dict(
             "servie avec la pâte, l'akassa, le riz ou l'igname. La table FAO/INFOODS 2010 donne pour la perche "
             "blanche crue : 87 kcal et 19,4 g de protéines pour 100 g ; pour le barracuda : 81 kcal et 18,3 g "
             "de protéines.",
-    presentation="C'est la sauce à connaître par cœur : elle se fait en 25 minutes, avec ce qu'il y a au "
-                 "marché, pour presque rien, et elle est naturellement adaptée au diabète — peu de lipides, "
-                 "peu de glucides, beaucoup de goût. Elle sert aussi de solution de repli les jours où un autre "
-                 "plat du repas était trop riche.",
+    presentation="C'est la sauce à connaître par cœur : elle se fait en 25 minutes, avec ce qu'il y a au marché, pour presque rien, et elle est naturellement adaptée au diabète, peu de lipides, peu de glucides, beaucoup de goût. Elle sert aussi de solution de repli les jours où un autre plat du repas était trop riche.",
     phrase="La sauce claire est le plat de secours intelligent : toujours possible, jamais lourd.",
     portions=4, temps_prep=20, temps_cuisson=30, cout=2, difficulte=1, sans_frigo=False,
     ingredients=[
@@ -127,7 +122,7 @@ dict(
         dict(nom="Huile d'arachide", g=24, mesure="1 cuillère à soupe et 2 cuillères à café", etat="—", ref="11_003"),
         dict(nom="Ail", g=12, mesure="3 gousses", etat="cru", ref="AIL"),
         dict(nom="Gingembre frais", g=8, mesure="1 cuillère à café râpée", etat="frais", ref="GINGEMBRE"),
-        dict(nom="Cube d'assaisonnement (facultatif — la version de référence n'en met pas)", g=0,
+        dict(nom="Cube d'assaisonnement (facultatif: la version de référence n'en met pas)", g=0,
              mesure="0 ; un cube de 10 g ajouterait 1 560 mg de sodium à la marmite", etat="—", ref="CUBE"),
         dict(nom="Sel", g=3, mesure="3/4 de cuillère à café rase", etat="—", ref="SEL"),
         dict(nom="Eau", g=600, mesure="2 bols et 2/5", etat="—", ref="EAU"),
@@ -204,17 +199,9 @@ dict(
     nom="Wagashi grillé aux légumes (fromage peulh)",
     nom_local="Wagashi / wagasi / wagara (fromage peulh du Nord-Bénin)",
     zone="Nord-Bénin (Borgou, Alibori, Atacora, Donga) ; diffusé dans tout le pays via les marchés urbains",
-    origine="Le wagashi est un fromage frais obtenu par coagulation à chaud (65-70 °C) du lait de vache entier "
-            "avec un extrait de Calotropis procera. Il est produit principalement par les éleveurs peulhs du "
-            "nord du Bénin. Une analyse de 15 échantillons vendus dans les marchés du sud-Bénin (Abomey-Calavi) "
-            "a mesuré : humidité 59,1 ± 2,9 %, protéines 13,5 ± 1,2 %, lipides 21,0 ± 2,3 % (Dairy 2024;5:22). "
-            "D'autres études béninoises rapportent des teneurs nettement plus faibles en lipides (6 à 7 g/100 g) "
-            "et en protéines (8 à 9 g/100 g) : la variabilité est grande selon le lait et le procédé.",
-    presentation="Le wagashi est la protéine laitière locale du Bénin : pas besoin de lait importé ni de "
-                 "réfrigérateur pour le trouver sur les marchés. Grillé ou poêlé, il devient croustillant à "
-                 "l'extérieur et fondant à l'intérieur, et remplace avantageusement la viande dans un repas. "
-                 "Son point de vigilance : sa teneur en lipides, très variable selon les producteurs.",
-    phrase="50 g de wagashi = une portion de protéine laitière locale, à compter comme telle.",
+    origine="Le wagashi est un fromage traditionnel au lait de vache, notamment produit par les éleveurs peulhs du nord du Bénin. Dossou et ses collègues (Dairy, 2024, 5, 271–286) ont étudié quinze fromages vendus dans le sud du Bénin. Cette référence ne confirme pas les valeurs de protéines et de lipides précédemment attribuées au produit ; elles ne sont donc pas reprises ici.",
+    presentation="Le wagashi est la protéine laitière locale du Bénin : il est produit et vendu localement, mais reste un aliment périssable. Grillé ou poêlé, il devient croustillant à l'extérieur et fondant à l'intérieur, et remplace avantageusement la viande dans un repas. Son point de vigilance : sa teneur en lipides, très variable selon les producteurs.",
+    phrase="Le wagashi est une protéine laitière locale, à choisir et à préparer avec soin.",
     portions=4, temps_prep=20, temps_cuisson=20, cout=2, difficulte=1, sans_frigo=False,
     ingredients=[
         dict(nom="Wagashi frais", g=300, mesure="6 tranches épaisses de 50 g (repère : longueur de 2 pouces)",
@@ -252,8 +239,7 @@ dict(
     conseils=[
         "Choisir un wagashi frais, blanc ou rouge (la couleur rouge vient d'une teinture végétale de feuilles de "
         "sorgho, sans intérêt nutritionnel), à l'odeur lactique propre.",
-        "Le wagashi frais se conserve peu de temps sans froid : l'acheter le jour même, ou choisir une version "
-        "séchée/fumée qui se garde plusieurs jours.",
+        "Le wagashi frais doit être conservé au froid ; l’achat le jour même ne garantit pas sa sécurité si la chaîne du froid est rompue (OMS, Cinq clefs pour des aliments plus sûrs).",
         "Vérifier la provenance et l'hygiène du point de vente : produit laitier cru, sensible à la "
         "contamination.",
         "Une tranche de 50 g suffit : le wagashi est nourrissant et rassasiant.",
@@ -290,10 +276,10 @@ dict(
     precautions=[
         "Sel : ≈ 220 mg de sodium par portion (0,56 g de sel, 11 % du repère OMS), minimum ; 1 cube (10 "
         "g) = +390 mg.",
-        "Lait cru : risque microbiologique — femmes enceintes, immunodéprimés : avis professionnel.",
-        "Lipides 6 à 21 g/100 g selon les études : valeurs indicatives (marchés du sud-Bénin).",
+        "Lait cru : risque microbiologique, femmes enceintes, immunodéprimés : avis professionnel.",
+        "La teneur en lipides varie selon la fabrication ; aucune valeur chiffrée non confirmée n’est retenue ici.",
         "Sodium non mesuré : ne pas resaler.",
-        "Intolérance au lactose ou allergie au lait : contre-indiqué.",
+        "En cas d’allergie au lait, éviter le wagashi. En cas d’intolérance au lactose, demander un conseil adapté à la tolérance individuelle.",
     ],
     variantes="Wagashi blanc ou rouge, frais, séché ou fumé ; grillé, frit, en sauce tomate, émietté dans une "
               "sauce de feuilles ou dans une bouillie. Version calculée : wagashi frais grillé à sec, légumes "
@@ -422,7 +408,7 @@ dict(
                  "un féculent à index glycémique modéré, plus intéressant que le riz blanc poli ; encore "
                  "faut-il compter la portion, car il est servi en grande quantité dans la rue. Cette fiche "
                  "propose 150 g d'attiéké, du poisson braisé non frit et une sauce oignon-tomate généreuse.",
-    phrase="Le garba n'est pas l'ennemi : le thon frit et le double d'attiéké le sont.",
+    phrase="L’attiéké peut garder sa place à table : adapter sa quantité et la cuisson du poisson.",
     portions=4, temps_prep=20, temps_cuisson=25, cout=2, difficulte=1, sans_frigo=False,
     ingredients=[
         dict(nom="Attiéké frais", g=600, mesure="4 fois 150 g (≈ 3/4 de bol par personne)", etat="cuit, frais", ref="T2"),
@@ -481,9 +467,7 @@ dict(
                 "pour atteindre 250 g de légumes.",
         proteine="85 g de chair de poisson ≈ 18 g de protéines : suffisant.",
         mg="4 g d'huile par personne. Aucune matière grasse de friture.",
-        precautions="Dîner : si vous êtes sous insuline, ne supprimez pas l'attiéké pour « compenser » un repas "
-                    "précédent — le risque est l'hypoglycémie nocturne. Ajustez plutôt la portion avec votre "
-                    "soignant.",
+        precautions="Dîner : si vous êtes sous insuline, ne supprimez pas l'attiéké pour « compenser » un repas précédent, le risque est l'hypoglycémie nocturne. Ajustez plutôt la portion avec votre soignant.",
         options=["Option dîner léger : 120 g d'attiéké + poisson braisé + 200 g de légumes.",
                  "Option déjeuner : 200 g d'attiéké + poisson + sauce + crudité.",
                  "Option économique : attiéké + œuf dur + sauce oignon-tomate + piment."]),
@@ -493,7 +477,7 @@ dict(
         "Sel : ≈ 370 mg de sodium par portion (0,94 g de sel, 19 % du repère OMS), minimum ; 1 cube (10 "
         "g) = +390 mg.",
         "Attiéké mal conservé (moisi, odeur anormale) : ne pas consommer.",
-        "Version « garba » au thon frit : huile de friture souvent réutilisée — à limiter.",
+        "Version « garba » au thon frit : huile de friture souvent réutilisée, à limiter.",
         "Manioc fermenté : transformateur fiable (fermentation, cyanure résiduel).",
     ],
     variantes="Garba (attiéké + thon frit + oignon + piment), attiéké au poisson braisé, attiéké au poulet, "
@@ -601,10 +585,7 @@ dict(
             "(toute l'année, pic en saison sèche), papaye et banane (toute l'année), orange (novembre-février), "
             "goyave, pastèque. Le Guide alimentaire du Bénin recommande 2 à 3 portions de fruits par jour pour "
             "un adulte, et retient 15 g de glucides comme critère d'une portion de fruit.",
-    presentation="Le fruit n'est pas interdit aux personnes diabétiques : c'est l'un des messages les plus "
-                 "importants à faire passer. Ce qui compte, c'est la quantité, le moment et la forme — un fruit "
-                 "entier, pas un jus. Cette fiche donne les portions concrètes, fruit par fruit, pour manger "
-                 "sans compter en grammes.",
+    presentation="Le fruit n'est pas interdit aux personnes diabétiques : c'est l'un des messages les plus importants à faire passer. Ce qui compte, c'est la quantité, le moment et la forme, un fruit entier, pas un jus. Cette fiche donne les portions concrètes, fruit par fruit, pour manger sans compter en grammes.",
     phrase="Un fruit entier se mange. Un jus de fruit se boit trop vite.",
     portions=4, temps_prep=5, temps_cuisson=0, cout=1, difficulte=1, sans_frigo=True,
     alternatives=True,
@@ -633,9 +614,7 @@ dict(
     technique_cuisson="Aucune cuisson : consommation crue, ce qui préserve intégralement la vitamine C et les "
                       "fibres.",
     conseils=[
-        "Portions repères par fruit (critère officiel béninois : 15 g de glucides par portion) : "
-        "1 banane moyenne (75 g) · 1 orange (100 g) · 100 g de mangue (1 petite ou 1/2 grosse) · 150 g de "
-        "papaye (1 bol) · 150 g d'ananas (1 bol) · 200 g de pastèque (1 grande tranche) · 1 goyave moyenne.",
+        "Exemples de quantités de fruits à adapter au repas : 1 banane moyenne (75 g) · 1 orange (100 g) · 100 g de mangue (1 petite ou 1/2 grosse) · 150 g de papaye (1 bol) · 150 g d'ananas (1 bol) · 200 g de pastèque (1 grande tranche) · 1 goyave moyenne.",
         "Manger le fruit à la fin du repas plutôt qu'isolément : les fibres, protéines et lipides du repas "
         "ralentissent l'absorption des sucres du fruit.",
         "Ne pas peler trop épais : beaucoup de fibres et de vitamines sont juste sous la peau.",
@@ -694,7 +673,7 @@ dict(
     presentation="Une collation à moins de 100 F CFA, riche en protéines, en fibres et en bons lipides, qui "
                  "rassasie durablement et ne fait pas monter la glycémie rapidement. Son seul défaut : on en "
                  "mange trop facilement, car elle est délicieuse. D'où la portion mesurée au tiers de bol.",
-    phrase="50 g d'arachides = 1/3 de bol = 290 kcal. Le cornet entier, c'est trois portions.",
+    phrase="Servir les arachides dans une petite coupelle plutôt que manger directement au cornet.",
     portions=4, temps_prep=5, temps_cuisson=12, cout=1, difficulte=1, sans_frigo=True,
     ingredients=[
         dict(nom="Arachides décortiquées (avec ou sans peau rouge)", g=200,
@@ -724,8 +703,7 @@ dict(
         "Ne jamais consommer d'arachides moisies, amères ou à l'odeur de rance.",
     ],
     adaptations=[
-        "Portion mesurée à 50 g (1/3 de bol) : c'est l'adaptation principale — l'arachide n'est pas à éviter, "
-        "elle est à compter.",
+        "Portion mesurée à 50 g (1/3 de bol) : c'est l'adaptation principale, l'arachide n'est pas à éviter, elle est à compter.",
         "Grillage maison sans sel ni huile : contrairement aux arachides de rue souvent très salées.",
         "Associer à un fruit pour une collation complète (protéines + lipides + fibres + vitamine C).",
     ],
@@ -740,8 +718,7 @@ dict(
         proteine="50 g d'arachides ≈ 12 g de protéines végétales.",
         mg="50 g d'arachides ≈ 22 g de lipides : c'est déjà l'apport en matière grasse d'un repas. Ne pas "
            "ajouter d'huile dans le repas qui suit immédiatement.",
-        precautions="Densité énergétique très élevée : 290 kcal pour 50 g. En cas de surpoids, prendre 25 à "
-                    "30 g plutôt que 50 g.",
+        precautions="Les arachides sont concentrées en énergie : servir une petite quantité dans une coupelle et adapter la collation avec le soignant.",
         options=["Collation complète : 30 g d'arachides + 1 banane.",
                  "Collation salée : 50 g d'arachides + 1 tomate crue + piment.",
                  "Collation sans arachide : 30 g de noix de cajou ou 50 g de voandzou bouilli."]),
@@ -780,7 +757,7 @@ dict(
         dict(nom="Cannelle en poudre (ou vanille locale, ou muscade)", g=2, mesure="1 cuillère à café", etat="sèche",
              ref="MENTHE"),
         dict(nom="Jus de citron", g=10, mesure="2 cuillères à café", etat="frais", ref="05_014"),
-        dict(nom="Sucre (facultatif — la recette de référence n'en met pas)", g=0,
+        dict(nom="Sucre (facultatif: la recette de référence n'en met pas)", g=0,
              mesure="0 g ; au maximum 1 cuillère à café par personne si vraiment nécessaire", etat="—", ref="13_002"),
     ],
     poids_total_cuit_g=440,
@@ -847,11 +824,7 @@ dict(
     nom="Bissap peu sucré (infusion d'oseille de Guinée)",
     nom_local="Bissap · Tsobo (haoussa) · Jus d'oseille de Guinée (Hibiscus sabdariffa)",
     zone="Tout le Bénin et toute l'Afrique de l'Ouest",
-    origine="Le bissap est l'infusion des calyces séchés d'Hibiscus sabdariffa, bue froide ou tiède dans toute "
-            "l'Afrique de l'Ouest, souvent vendue en sachet dans la rue. Sa version traditionnelle est très "
-            "sucrée : il n'est pas rare qu'un litre de bissap de rue contienne 100 à 150 g de sucre, soit 25 à "
-            "37 g par verre de 250 ml — l'équivalent de la moitié à la totalité du repère quotidien de sucres "
-            "libres de l'OMS en un seul verre.",
+    origine="Le bissap est l'infusion des calyces séchés d'Hibiscus sabdariffa, bue froide ou tiède dans toute l'Afrique de l'Ouest, souvent vendue en sachet dans la rue. Sa version traditionnelle est très sucrée : il n'est pas rare qu'un litre de bissap de rue contienne 100 à 150 g de sucre, soit 25 à 37 g par verre de 250 ml, l'équivalent de la moitié à la totalité du repère quotidien de sucres libres de l'OMS en un seul verre.",
     presentation="Le bissap est une excellente boisson : sans caféine, colorée, acidulée, très bon marché, et "
                  "plus intéressante qu'un soda. Son problème est unique et facile à corriger : le sucre. Cette "
                  "version divise par cinq le sucre habituel sans perdre le goût, grâce à la menthe, au gingembre "
@@ -891,8 +864,7 @@ dict(
         "menthe et le gingembre équilibrent la boisson.",
         "Réduire progressivement : passer de 10 g à 5 g puis à 2 g de sucre par verre en quelques semaines "
         "réhabitue le goût.",
-        "Le bissap se conserve 48 h au frais. Sans réfrigérateur, préparer la quantité du jour et la garder "
-        "dans un récipient fermé, à l'ombre, dans l'eau fraîche.",
+        "Après préparation, refroidir rapidement le bissap et le conserver au réfrigérateur dans un récipient propre et fermé. Sans réfrigérateur, préparer une petite quantité pour consommation immédiate.",
         "Version non sucrée : elle existe et se vend ; c'est la meilleure option au quotidien.",
     ],
     adaptations=[

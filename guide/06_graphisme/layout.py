@@ -19,6 +19,7 @@ Convention interne : `paragraphe()` renvoie la ligne de base de la ligne SUIVANT
 (c'est-à-dire le bas du bloc plus l'interligne), ce qui rend l'empilement sûr.
 """
 import math
+import re
 import os
 import sys
 
@@ -248,7 +249,7 @@ def pied_page(c, gauche, numero, couleur=BRUN_35):
         c.drawRightString(W - MARGE_INT, y, f"{numero}")
     else:
         c.drawString(MARGE_INT, y, f"{numero}")
-        c.drawRightString(W - MARGE_EXT, y, "Partie III — Les fiches")
+        c.drawRightString(W - MARGE_EXT, y, "Partie III : Les recettes")
 
 
 def pictos_ligne(c, x, y, recette):
@@ -958,7 +959,7 @@ def double_page_method(c, numero, blocs):
 def _mesure_bloc(c, b, w):
     """Hauteur d'un bloc de texte, pour la pagination (aucun dessin)."""
     k = b[0]
-    if k == "image":
+    if k in ("image", "schema"):
         return w * b[2] + 10
     if k == "p":
         return hauteur_texte(b[1], F["serif"], CORPS, w, INTERLIGNE) + 4
@@ -1007,6 +1008,10 @@ def _mesure_bloc(c, b, w):
 def _dessine_bloc(c, b, x, y, w, couleur):
     """Dessine un bloc dont le haut est à la ligne y ; renvoie la nouvelle ligne."""
     k = b[0]
+    if k == "schema":
+        from pedagogie import dessiner_bloc
+        dessiner_bloc(c,b[1],x,y,w)
+        return y-w*b[2]-10
     if k == "image":
         h = w * b[2]
         c.drawImage(b[1], x, y - h, width=w, height=h, mask='auto')
@@ -1074,7 +1079,10 @@ def _dessine_bloc(c, b, x, y, w, couleur):
                 c.setFont(F["sans_bd"] if j == 0 else F["sans"], 7.4)
                 c.setFillColor(BRUN if j == 0 else BRUN_60)
                 for i, l in enumerate(couper(str(cell), F["sans"], 7.4, cols[j] - 4)):
-                    c.drawString(xx + 2, yy - i * 9.6, l)
+                    if re.fullmatch(r"[≈<>≤≥ +−0-9.,%/–-]+(?: ?(?:g|mg|kcal|ml|L))?", str(cell)):
+                        c.drawRightString(xx+cols[j]-4, yy-i*9.6, l)
+                    else:
+                        c.drawString(xx+2, yy-i*9.6, l)
                 xx += cols[j]
             yy -= nl * 9.6 + 4
         c.line(x, yy + 6, x + w, yy + 6)
@@ -1087,7 +1095,7 @@ def _dessine_bloc(c, b, x, y, w, couleur):
         c.roundRect(x, y - h, w, h, 2.5, stroke=1, fill=1)
         c.setFont(F["sans_bd"], 8.6)
         c.setFillColor(VERT_OLIVE)
-        c.drawString(x + 6, y - 10, "CE QUE JE RETIENS")
+        c.drawString(x + 6, y - 10, "À RETENIR")
         liste_puces(c, b[1], x + 6, y - 22, w - 12, taille=8.8, retrait_puce=10,
                     couleur=BRUN, couleur_puce=VERT_OLIVE)
         return y - h - 8
@@ -1291,3 +1299,14 @@ def flux_apres_chapitre(c, blocs, running, numero, couleur, num_chap, titre, cha
     y_suite = H - MARGE_HAUT - 12
     pages, blocs = _decoupe_flux(c, blocs, w, y0, y_min, y_suite)
     return _dessine_pages(c, pages, blocs, running, numero, couleur, y0)
+
+# Rendu courant des recettes : la version précédente reste seulement comme historique
+# technique. Les bilans nutritionnels de portion ne sont plus composés.
+def page_gauche(c, rec, res, numero):
+    from recettes_mise_en_page import page
+    return page(c, rec, res, numero, 'gauche')
+
+
+def page_droite(c, rec, res, numero):
+    from recettes_mise_en_page import page
+    return page(c, rec, res, numero, 'droite')

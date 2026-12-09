@@ -68,13 +68,6 @@ def ecrire_double_page(doc, rec, resultat):
         p.paragraph_format.line_spacing = 1
         for r in p.runs:
             r.font.size = Pt(8); r.italic = True
-    grp, portion = assiette.groupes(rec, resultat)
-    if grp:
-        fig = figure_assiette(grp, f'Composition de la portion : {portion:.0f} g', nom=f'portion_{rec["num"]:02d}')
-        p = doc.add_paragraph()
-        p.paragraph_format.space_after = Pt(2)
-        p.paragraph_format.line_spacing = 1
-        p.add_run().add_picture(str(fig), width=Mm(125))
     left = ('Présentation', 'Conseils', 'Version adaptée au diabète', 'À servir avec', 'Ce que disent les sources')
     for key in left:
         for p in groups.get(key, []):

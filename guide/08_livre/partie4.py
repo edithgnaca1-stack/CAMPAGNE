@@ -1,9 +1,4 @@
-"""PARTIE IV — BIEN MANGER AU QUOTIDIEN.
-
-Six chapitres pratiques : menus de la semaine, marché, petit budget, rue et
-gargotes, repas familial unique, fêtes et cérémonies. Même ton et mêmes blocs
-que les parties précédentes (ÉTAPE 2 §8).
-"""
+"PARTIE IV, BIEN MANGER AU QUOTIDIEN.\n\nSix chapitres pratiques : menus de la semaine, marché, petit budget, rue et\ngargotes, repas familial unique, fêtes et cérémonies. Même ton et mêmes blocs\nque les parties précédentes (ÉTAPE 2 §8)."
 
 import os
 import sys
@@ -17,30 +12,28 @@ CHAPITRES = [
     dict(
         num=1,
         titre="Composer ses menus de la semaine",
-        chapeau="Trois modèles prêts à l'emploi — 1 800, 2 000 et 2 200 kcal — bâtis avec "
-                "les recettes de ce livre. Choisissez celui qui ressemble à votre journée, "
-                "puis ajustez avec votre soignant.",
+        chapeau="Trois modèles prêts à l'emploi, 1 800, 2 000 et 2 200 kcal, bâtis avec les recettes de ce livre. Choisissez celui qui ressemble à votre journée, puis ajustez avec votre soignant.",
         blocs=[
             ("p", "Un menu de semaine réussi n'est pas un régime : c'est une trame. Chaque "
                   "jour apporte un féculent mesuré, une portion de protéine, deux à trois "
                   "portions de légumes ou feuilles, une à deux portions de fruit, et de "
                   "l'eau. Les modèles ci-dessous respectent cette trame avec les aliments du "
                   "marché."),
-            ("h3", "Modèle 1 800 kcal — journée sédentaire"),
+            ("h3", "Modèle 1 800 kcal: journée sédentaire"),
             ("tableau", ["Repas", "Composition"],
              [["Matin", "Koko non sucré (1 bol) + beignet niébé (1) + papaye (1 part)"],
               ["Midi", "Pâte rouge (1 bol) + sauce gboma au poisson fumé + crudités"],
               ["Collation", "Orange (1) + arachides grillées (1 poignée)"],
               ["Soir", "Riz complet (½ bol) + niébé sauce tomate + feuilles sautées"]],
              [0.22, 0.78]),
-            ("h3", "Modèle 2 000 kcal — journée active"),
+            ("h3", "Modèle 2 000 kcal: journée active"),
             ("tableau", ["Repas", "Composition"],
              [["Matin", "Bouillie koko (1 bol) + œuf mollet (1) + mangue (½)"],
               ["Midi", "Akassa (1 part) + sauce crincrin au maquereau + salade"],
               ["Collation", "Yaourt nature (1 pot) + pomme de cajou (3)"],
               ["Soir", "Igname bouillie (1 bol) + poulet sauce légère + gombo"]],
              [0.22, 0.78]),
-            ("h3", "Modèle 2 200 kcal — travail physique"),
+            ("h3", "Modèle 2 200 kcal: travail physique"),
             ("tableau", ["Repas", "Composition"],
              [["Matin", "Pâte rouge légère (1 bol) + sauce tomate-œuf + ananas (1 part)"],
               ["Midi", "Riz blanc (1 bol) + sauce arachide poulet + feuilles"],
@@ -58,7 +51,7 @@ CHAPITRES = [
                          "protéine.",
                          "Faim entre les repas : complétez la collation (fruit + oléagineux) "
                          "plutôt que d'agrandir les repas.",
-                         "Niveau A : repère officiel adapté au contexte."], VERT_OLIVE),
+                         ""], VERT_OLIVE),
             ("reteniens", [
                 "Une trame quotidienne : féculent mesuré, protéine, légumes, fruit, eau.",
                 "Trois modèles chiffrés : 1 800, 2 000, 2 200 kcal.",
@@ -106,10 +99,7 @@ CHAPITRES = [
               ["Papaye, mangue", "Mûrir à l'ombre ; une fois mûres, 2 à 3 jours"]],
              [0.32, 0.68]),
             ("encadre", "Le marché a son calendrier",
-                        "Acheter un fruit hors saison, c'est payer trois fois son prix pour "
-                        "moitié moins de goût. Le calendrier de la Partie V liste mois par "
-                        "mois ce que le marché donne en abondance : c'est là que se "
-                        "construisent les menus économiques. Niveau A : repère officiel.",
+                        "Acheter un fruit hors saison, c'est payer trois fois son prix pour moitié moins de goût. Le calendrier de la Partie V liste mois par mois ce que le marché donne en abondance : c'est là que se construisent les menus économiques.",
                         VERT_OLIVE),
             ("reteniens", [
                 "Une liste écrite évite l'achat impulsif sucré du bord d'étal.",
@@ -138,7 +128,7 @@ CHAPITRES = [
               ["Sauce feuilles (gboma/crincrin, 150 g) à l'huile mesurée", "≈ 120 kcal"],
               ["Niébé bouilli assaisonné (80 g)", "≈ 90 kcal, 7 g protéines"],
               ["Tomate-oignon-piment crus en accompagnement", "≈ 25 kcal"],
-              ["Total du repas", "≈ 445 kcal, complet et rassasiant"]],
+              ["Total du repas", "≈ 445 kcal"]],
              [0.68, 0.32]),
             ("p", "Ce repas apporte des protéines végétales complémentaires (céréale + "
                   "légumineuse), des fibres, du calcium et du fer des feuilles, et très peu "
@@ -155,11 +145,7 @@ CHAPITRES = [
                 "Cuisiner en marmite unique pour deux repas : le feu aussi se compte.",
             ]),
             ("encadre", "Pas cher ne veut pas dire pauvre",
-                        "Le repas économique ci-dessus est plus riche en fibres, folates et "
-                        "fer que bien des plats uniques de rue. La contrainte budgétaire "
-                        "n'oblige à aucun compromis sanitaire : elle oblige seulement à "
-                        "revenir aux aliments de base, exactement ceux que ce livre "
-                        "recommande. Niveau B : ce que disent les études.", INDIGO),
+                        "Le repas économique ci-dessus est plus riche en fibres, folates et fer que bien des plats uniques de rue. La contrainte budgétaire n'oblige à aucun compromis sanitaire : elle oblige seulement à revenir aux aliments de base, exactement ceux que ce livre recommande.", INDIGO),
             ("reteniens", [
                 "Céréale + légumineuse + feuilles = protéines complètes à petit prix.",
                 "Le sec acheté en gros baisse la note de 20 à 30 %.",
@@ -183,9 +169,8 @@ CHAPITRES = [
                 "Y a-t-il des feuilles ou des légumes visibles, ou seulement une sauce "
                 "colorée ?",
                 "Quelle protéine accompagne : poisson frais, fumé, œuf, viande frite ?",
-                "Comment cuit : bouilli, vapeur, braisé — ou frit dans un bain d'huile "
-                "noircie ?",
-                "Qu'est-ce que je bois avec : eau, bissap sans sucre — ou soda ?",
+                "Comment cuit : bouilli, vapeur, braisé: ou frit dans un bain d'huile noircie ?",
+                "Qu'est-ce que je bois avec : eau, bissap sans sucre: ou soda ?",
             ]),
             ("p", "Cinq questions, dix secondes, et le choix devient clair. Un plat de riz "
                   "au poisson braisé avec un peu de salade passe ; un monticule de riz frit "
@@ -199,21 +184,14 @@ CHAPITRES = [
               ["Soda ou jus sucré en accompagnement", "À remplacer par eau ou bissap"]],
              [0.45, 0.55]),
             ("encadre", "Le piège de la sauce unique",
-                        "Certaines gargotes lient leurs sauces à la farine et au cube : "
-                        "goût uniforme, sodium élevé, glucides ajoutés. Préférez les sauces "
-                        "où l'on voit les feuilles et les morceaux, et demandez « sans cube "
-                        "supplémentaire » quand c'est possible : beaucoup de cuisinières "
-                        "savent déjà le faire pour leurs clients habitués. Niveau C : "
-                        "hypothèse déclarée.", ALERTE),
+                        "Certaines gargotes lient leurs sauces à la farine et au cube : goût uniforme, sodium élevé, glucides ajoutés. Préférez les sauces où l'on voit les feuilles et les morceaux, et demandez « sans cube supplémentaire » quand c'est possible : beaucoup de cuisinières savent déjà le faire pour leurs clients habitués.", ALERTE),
             ("reteniens", [
                 "Cinq questions avant de commander : féculent, feuilles, protéine, cuisson, "
                 "boisson.",
                 "Pâte ou riz + sauce feuilles + poisson : le choix roi de la gargote.",
                 "Le frit reste un plat de fête, même dehors.",
             ]),
-            ("demain", "Au prochain repas dehors, posez les cinq questions à voix basse "
-                       "avant de choisir — et notez mentalement celle qui a fait basculer "
-                       "votre choix."),
+            ("demain", "Au prochain repas dehors, posez les cinq questions à voix basse avant de choisir, et notez mentalement celle qui a fait basculer votre choix."),
         ],
     ),
     # ---------------------------------------------------------------- 5
@@ -246,8 +224,7 @@ CHAPITRES = [
                          "comme un régime pour un seul.",
                          "Impliquez les enfants au marché et au service : ils repèrent vite "
                          "le bol repère.",
-                         "Gardez un plat de fête frit ou sucré par semaine : l'interdit "
-                         "total casse la table familiale. Niveau C : hypothèse déclarée."],
+                         "Gardez un plat de fête frit ou sucré par semaine : l'interdit total casse la table familiale."],
                         INDIGO),
             ("reteniens", [
                 "Une marmite, des assiettes différentes : personne n'est mis à part.",
@@ -263,9 +240,7 @@ CHAPITRES = [
     dict(
         num=6,
         titre="Fêtes, cérémonies, deuils : manger avec les autres",
-        chapeau="Mariages, baptêmes, funérailles : au Bénin, on ne refuse pas un plat "
-                "offert. On peut honorer l'hospitalité sans perdre l'équilibre — avec trois "
-                "gestes simples.",
+        chapeau="Mariages, baptêmes, funérailles : au Bénin, on ne refuse pas un plat offert. On peut honorer l'hospitalité sans perdre l'équilibre, avec trois gestes simples.",
         blocs=[
             ("p", "Les cérémonies durent, et la nourriture y circule toute la journée : "
                   "ignames pilées, riz gras, viandes frites, boissons sucrées. Refuser "
@@ -277,8 +252,7 @@ CHAPITRES = [
                 "face au buffet.",
                 "Choisir un seul plat d'honneur et l'accompagner d'eau : la part d'igname "
                 "ou de riz offerte se mange lentement, en parlant.",
-                "Bouger pendant la fête : saluer, danser, accompagner — la marche après le "
-                "plat fait baisser la montée.",
+                "Bouger pendant la fête : saluer, danser, accompagner, la marche après le plat fait baisser la montée.",
             ]),
             ("p", "L'alcool des cérémonies mérite une mention : il provoque des "
                   "hypoglycémies retardées, parfois la nuit suivante. Sous insuline ou "
@@ -286,10 +260,7 @@ CHAPITRES = [
                   "un proche de confiance. Le chapitre 9 de la Partie I rappelle la règle "
                   "des 15-15."),
             ("encadre", "Ce que l'on peut dire, simplement",
-                        "« Je mange un peu aujourd'hui, le docteur veille » suffit : dans la "
-                        "plupart des familles, cette phrase protège sans expliquer. Personne "
-                        "n'a à justifier son assiette devant l'assemblée. Niveau C : "
-                        "hypothèse déclarée.", VERT_OLIVE),
+                        "« Je mange un peu aujourd'hui, le docteur veille » suffit : dans la plupart des familles, cette phrase protège sans expliquer. Personne n'a à justifier son assiette devant l'assemblée.", VERT_OLIVE),
             ("reteniens", [
                 "Manger avant la fête, choisir un plat d'honneur, boire de l'eau.",
                 "Bouger pendant la cérémonie : la marche fait partie du traitement.",
@@ -301,3 +272,17 @@ CHAPITRES = [
         ],
     ),
 ]
+
+from pedagogie import bloc as _schema
+CHAPITRES[1]["blocs"].insert(0, _schema("securite"))
+CHAPITRES[0]["blocs"].insert(0, _schema("quotidien"))
+
+# Les menus n'ont pas été calculés comme des journées énergétiques complètes.
+CHAPITRES[0]['chapeau'] = "Trois exemples de journées pour organiser les repas avec les aliments du marché. Ils ne constituent pas des prescriptions énergétiques ; les quantités s’adaptent avec le soignant."
+_noms = ['Exemple de journée sédentaire', 'Exemple de journée active', 'Exemple de journée de travail physique']
+_compte = 0
+for _i, _b in enumerate(CHAPITRES[0]['blocs']):
+    if _b[0] == 'h3' and _b[1].startswith('Modèle '):
+        CHAPITRES[0]['blocs'][_i] = ('h3', _noms[_compte]); _compte += 1
+    elif _b[0] == 'reteniens':
+        CHAPITRES[0]['blocs'][_i] = ('reteniens', ['Trois exemples de journées à adapter, sans objectif énergétique validé.'] + [x for x in _b[1] if 'modèles chiffrés' not in x.lower()])
