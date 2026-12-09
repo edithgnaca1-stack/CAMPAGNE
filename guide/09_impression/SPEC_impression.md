@@ -3,28 +3,28 @@
 ## Fichiers livrés
 | Fichier | Usage |
 |---|---|
-| `output/MON_ASSIETTE_MON_DIABETE_livre.pdf` | intérieur rogné, 190 × 240 mm, 128 pages |
+| `output/MON_ASSIETTE_MON_DIABETE_livre.pdf` | intérieur rogné, 190 × 240 mm, 129 pages |
 | `output/MON_ASSIETTE_MON_DIABETE_livre_fond_perdu.pdf` | intérieur avec fond perdu 5 mm, traits de coupe et /TrimBox |
-| `output/MON_ASSIETTE_MON_DIABETE_couverture_dos.pdf` | étendue extérieure : 4e | dos | 1re, dos 6.2 mm (offset 90 g) |
+| `output/MON_ASSIETTE_MON_DIABETE_couverture_dos.pdf` | étendue extérieure : 4e | dos | 1re, dos 6.3 mm (offset 90 g) |
 | `output/MON_ASSIETTE_MON_DIABETE_livre.docx` | version éditable (relecture, corrections) |
 
 ## Format et pagination
 - Format fini : **190 × 240 mm**, portrait ; fond perdu **5 mm** tous bords.
-- Bloc intérieur : 128 pages, dont 1re de couverture et 4e intégrées au PDF
+- Bloc intérieur : 129 pages, dont 1re de couverture et 4e intégrées au PDF
   pour consultation. Pour l'impression : retirer ces 2 pages du bloc
-  → **126 pages intérieures** (une page blanche est ajoutée pour la
+  → **128 pages intérieures** (une page blanche est ajoutée pour la
   parité, folio pair en regard de la 4e).
 - Paginaire : cahiers assemblés ou dos carré collé au choix de l'imprimeur ;
   le PDF est paginé en pages simples, sans imposition (l'imposition est laissée
   à l'imprimeur, qui connaît sa presse).
 
 ## Dos (dos carré collé)
-Feuillets = pages intérieures / 2 = 63. Épaisseur du bloc :
+Feuillets = pages intérieures / 2 = 64. Épaisseur du bloc :
 | Papier intérieur | Épaisseur (bulk) | Dos |
 |---|---|---|
-| offset 90 g | 1,1 cm³/g | 6.2 mm |
-| offset 115 g | 1,1 cm³/g | 8.0 mm |
-| offset 135 g | 1,3 cm³/g | 11.1 mm |
+| offset 90 g | 1,1 cm³/g | 6.3 mm |
+| offset 115 g | 1,1 cm³/g | 8.1 mm |
+| offset 135 g | 1,3 cm³/g | 11.2 mm |
 
 Le fichier `couverture_dos.pdf` est calculé pour le 90 g ; redemander une
 étendue si un autre papier est retenu.

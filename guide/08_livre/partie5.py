@@ -413,3 +413,7 @@ SECTIONS.append(
         ],
     ),
 )
+
+# Figure cotée des capacités ménagères, incorporée aux deux formats.
+from visuels import figure_mesures
+SECTIONS[1]["blocs"].insert(0, ("image", str(figure_mesures()), 190 / 440))

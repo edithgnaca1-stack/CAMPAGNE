@@ -1,11 +1,7 @@
-"""ÉTAPE 8 — Export DOCX éditable du livre complet.
+"""Livre Word éditable avec photographies de synthèse incorporées et figures.
 
-Compagnon éditable de `output/MON_ASSIETTE_MON_DIABETE_livre.pdf` : liminaires,
-Parties I, II, IV et V en flux linéaire, Partie III avec le corps complet des
-30 fiches (fonction partagée avec `07_qc/export_docx.py`). Les figures
-vectorielles du PDF (assiettes dessinées, doubles pages) sont remplacées par
-leur équivalent textuel, signalé comme tel.
-Usage : python3 08_livre/export_docx_livre.py
+Les recettes sont composées avec début de section pair et saut vers la page
+recette. La pagination réelle doit être contrôlée dans le logiciel de lecture.
 """
 import os
 import sys
@@ -21,6 +17,8 @@ import partie2  # noqa: E402
 import partie4  # noqa: E402
 import partie5  # noqa: E402
 import build_livre  # noqa: E402  (RECETTES_RES)
+from visuels import figure_assiette
+from recettes_docx import ecrire_double_page
 from export_docx import BRIQUE, BRUN, OLIVE, ecrire_fiche, puces, titre  # noqa: E402
 
 from docx import Document  # noqa: E402
@@ -76,7 +74,9 @@ def tableau(doc, b):
 def blocs(doc, liste):
     for b in liste:
         k = b[0]
-        if k == "p":
+        if k == "image":
+            doc.add_picture(b[1], width=Mm(160))
+        elif k == "p":
             doc.add_paragraph(b[1])
         elif k == "p_it":
             para(doc, b[1], italique=True)
@@ -117,6 +117,8 @@ def blocs(doc, liste):
                 (("feculent", "Féculent"), ("legume", "Légumes"),
                  ("proteine", "Protéine"), ("matiere_grasse", "Matière grasse"),
                  ("fruit", "Fruit")) if grp.get(c))
+            fig = figure_assiette(grp, t, bol, nom=f'pedagogie_{len(doc.inline_shapes):02d}')
+            doc.add_picture(str(fig), width=Mm(150))
             para(doc, f"{t} : {detail}"
                       + (" · présenté en bol." if bol else "."), italique=True)
         elif k == "espace":
@@ -176,8 +178,10 @@ def main():
     doc.add_page_break()
     titre(doc, "PARTIE III — LE GRAND RÉPERTOIRE DES RECETTES", 1)
     for rec, rr in build_livre.RECETTES_RES:
-        ecrire_fiche(doc, rec, rr, d=1)
+        ecrire_double_page(doc, rec, rr)
 
+    from docx.enum.section import WD_SECTION_START
+    doc.add_section(WD_SECTION_START.CONTINUOUS)
     partie(doc, "IV", "Bien manger au quotidien", partie4.CHAPITRES)
     partie(doc, "V", "Boîte à outils", partie5.SECTIONS)
 

@@ -1,0 +1,553 @@
+[
+  {
+    "numero": 1,
+    "recette": "Koko — bouillie de maïs fermenté, peu sucrée",
+    "fichier": "01.jpg",
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "incorporée Word et PDF",
+    "ingredients_reference": [
+      "Farine de maïs fermenté (mawè) ou maïs moulu fermenté",
+      "Eau",
+      "Sucre",
+      "Lait de vache entier (facultatif)",
+      "Arôme : zeste de citron ou vanille locale ou gingembre"
+    ]
+  },
+  {
+    "numero": 2,
+    "recette": "Bouillie de soja non sucrée (soja koko)",
+    "fichier": "02.jpg",
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "incorporée Word et PDF",
+    "ingredients_reference": [
+      "Graines de soja sèches",
+      "Eau",
+      "Sucre (facultatif — la recette de référence n'en met pas)",
+      "Sel",
+      "Vanille locale ou gingembre frais"
+    ]
+  },
+  {
+    "numero": 3,
+    "recette": "Pâte de maïs blanche et sauce gombo frais",
+    "fichier": "03.jpg",
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "incorporée Word et PDF",
+    "ingredients_reference": [
+      "Farine de maïs complète (blanche)",
+      "Eau pour la pâte",
+      "Gombo frais",
+      "Tomates fraîches",
+      "Oignon",
+      "Piment frais",
+      "Huile de palme rouge (ou huile d'arachide)",
+      "Poisson frais (maquereau/chinchard) ou poisson fumé",
+      "Afitin (graines de néré fermentées)",
+      "Cube d'assaisonnement (facultatif — la version de référence n'en met pas)",
+      "Sel",
+      "Eau pour la sauce"
+    ]
+  },
+  {
+    "numero": 4,
+    "recette": "Amiwo — pâte rouge de maïs à l'huile de palme, version allégée",
+    "fichier": "04.jpg",
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "incorporée Word et PDF",
+    "ingredients_reference": [
+      "Farine de maïs complète",
+      "Eau",
+      "Huile de palme rouge",
+      "Tomates fraîches",
+      "Oignon",
+      "Piment frais",
+      "Poisson fumé (ou crevettes séchées)",
+      "Cube d'assaisonnement (facultatif — la version de référence n'en met pas)",
+      "Sel",
+      "Afitin"
+    ]
+  },
+  {
+    "numero": 5,
+    "recette": "Akassa et sauce crincrin à l'afitin",
+    "fichier": "05.jpg",
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "incorporée Word et PDF",
+    "ingredients_reference": [
+      "Farine de maïs fermentée (pour akassa) ou akassa prête",
+      "Eau pour l'akassa",
+      "Feuilles de crincrin fraîches (Corchorus olitorius)",
+      "Tomates fraîches",
+      "Oignon",
+      "Huile de palme rouge",
+      "Afitin (néré fermenté)",
+      "Poisson fumé",
+      "Cube d'assaisonnement (facultatif — la version de référence n'en met pas)",
+      "Sel",
+      "Piment",
+      "Eau pour la sauce",
+      "Potasse (kanwa) — facultatif, 1 pincée"
+    ]
+  },
+  {
+    "numero": 6,
+    "recette": "Riz au gras béninois enrichi en légumes",
+    "fichier": "06.jpg",
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "incorporée Word et PDF",
+    "ingredients_reference": [
+      "Riz blanc (étuvé de préférence)",
+      "Eau",
+      "Huile d'arachide ou de palme",
+      "Poulet (chair sans os) ou bœuf maigre",
+      "Tomates fraîches",
+      "Oignon",
+      "Carottes",
+      "Chou",
+      "Haricots verts ou gombo (selon saison)",
+      "Poivron/piment doux",
+      "Cube d'assaisonnement (facultatif — la version de référence n'en met pas)",
+      "Sel",
+      "Ail"
+    ]
+  },
+  {
+    "numero": 7,
+    "recette": "Gari soaki amélioré — gari mouillé au poisson et aux légumes",
+    "fichier": "07.jpg",
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "incorporée Word et PDF",
+    "ingredients_reference": [
+      "Gari (semoule de manioc fermentée grillée)",
+      "Eau froide ou tiède",
+      "Poisson fumé émietté ou thon au naturel",
+      "Tomates fraîches",
+      "Oignon",
+      "Huile de palme rouge ou d'arachide",
+      "Jus de citron",
+      "Piment frais (facultatif)",
+      "Sel"
+    ]
+  },
+  {
+    "numero": 8,
+    "recette": "Ablo — gâteau vapeur de riz et de maïs, peu sucré",
+    "fichier": "08.jpg",
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "incorporée Word et PDF",
+    "ingredients_reference": [
+      "Riz blanc",
+      "Farine de maïs complète",
+      "Sucre",
+      "Levure de boulanger ou reste de pâte fermentée",
+      "Eau",
+      "Sel"
+    ]
+  },
+  {
+    "numero": 9,
+    "recette": "Igname bouillie et sauce tomate à l'œuf",
+    "fichier": "09.jpg",
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "incorporée Word et PDF",
+    "ingredients_reference": [
+      "Igname (tubercule)",
+      "Eau de cuisson",
+      "Tomates fraîches",
+      "Oignon",
+      "Œufs",
+      "Huile de palme rouge ou d'arachide",
+      "Piment frais",
+      "Cube d'assaisonnement (facultatif — la version de référence n'en met pas)",
+      "Sel"
+    ]
+  },
+  {
+    "numero": 10,
+    "recette": "Foufou d'igname (télibo) et sauce graine légère",
+    "fichier": "10.jpg",
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "incorporée Word et PDF",
+    "ingredients_reference": [
+      "Igname (tubercule)",
+      "Amandes de palme (noix de palme) ou crème de noix de palme",
+      "Poisson frais ou viande maigre",
+      "Tomates fraîches",
+      "Oignon",
+      "Gombo (pour lier sans épaissir par la graisse)",
+      "Feuilles vertes (gboma ou crincrin)",
+      "Piment",
+      "Cube d'assaisonnement (facultatif — la version de référence n'en met pas)",
+      "Sel",
+      "Eau"
+    ]
+  },
+  {
+    "numero": 11,
+    "recette": "Patate douce à chair jaune et sauce aux feuilles vertes",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Patates douces à chair jaune bouillies",
+      "Eau de cuisson",
+      "Feuilles vertes (gboma/amarante ou crincrin)",
+      "Tomates fraîches",
+      "Oignon",
+      "Huile de palme rouge",
+      "Afitin",
+      "Poisson fumé émietté",
+      "Piment",
+      "Sel"
+    ]
+  },
+  {
+    "numero": 12,
+    "recette": "Plantain mûr bouilli et poisson braisé",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Plantains mûrs bouillis (jaune tacheté)",
+      "Eau de cuisson",
+      "Poisson frais entier (maquereau/chinchard ou carpe)",
+      "Tomates fraîches (sauce piment)",
+      "Oignon",
+      "Piment frais",
+      "Huile (pour la sauce piment)",
+      "Jus de citron",
+      "Ail",
+      "Sel",
+      "Cube d'assaisonnement (facultatif — la version de référence n'en met pas)"
+    ]
+  },
+  {
+    "numero": 13,
+    "recette": "Niébé en sauce tomate (haricots à la béninoise)",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Niébé sec (haricots à œil noir)",
+      "Eau de cuisson",
+      "Tomates fraîches",
+      "Oignon",
+      "Huile de palme rouge ou d'arachide",
+      "Piment",
+      "Ail",
+      "Afitin",
+      "Cube d'assaisonnement (facultatif — la version de référence n'en met pas)",
+      "Sel"
+    ]
+  },
+  {
+    "numero": 14,
+    "recette": "Sauce arachide au poulet, version maîtrisée",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Arachides décortiquées",
+      "Poulet (chair sans peau)",
+      "Tomates fraîches",
+      "Oignon",
+      "Gombo (liant naturel)",
+      "Chou ou feuilles vertes",
+      "Huile d'arachide",
+      "Piment",
+      "Ail",
+      "Cube d'assaisonnement (facultatif — la version de référence n'en met pas)",
+      "Sel",
+      "Eau"
+    ]
+  },
+  {
+    "numero": 15,
+    "recette": "Sauce gombo séché au poisson fumé (févi kpla)",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Poudre de gombo séché",
+      "Gombo frais (si disponible)",
+      "Poisson fumé",
+      "Tomates fraîches",
+      "Oignon",
+      "Huile de palme rouge",
+      "Afitin",
+      "Piment",
+      "Sel",
+      "Eau"
+    ]
+  },
+  {
+    "numero": 16,
+    "recette": "Sauce gboma (amarante) à l'huile rouge",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Feuilles de gboma (amarante) fraîches",
+      "Tomates fraîches",
+      "Oignon",
+      "Huile de palme rouge",
+      "Afitin",
+      "Poisson fumé ou crevettes séchées",
+      "Piment",
+      "Sel",
+      "Eau"
+    ]
+  },
+  {
+    "numero": 17,
+    "recette": "Sauce de feuilles de manioc (précuisson obligatoire)",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Feuilles de manioc jeunes et fraîches",
+      "Tomates fraîches",
+      "Oignon",
+      "Huile de palme rouge",
+      "Poisson fumé ou viande",
+      "Afitin",
+      "Piment",
+      "Cube d'assaisonnement (facultatif — la version de référence n'en met pas)",
+      "Sel",
+      "Eau"
+    ]
+  },
+  {
+    "numero": 18,
+    "recette": "Sauce tomate-oignon-piment de base (le fond de la cuisine béninoise)",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Tomates fraîches",
+      "Oignon",
+      "Huile (palme rouge ou arachide)",
+      "Piment frais",
+      "Ail",
+      "Afitin",
+      "Sel",
+      "Cube d'assaisonnement (facultatif — la recette de référence s'en passe)",
+      "Eau"
+    ]
+  },
+  {
+    "numero": 19,
+    "recette": "Sauce egusi aux feuilles vertes (graine de melon)",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Graines de melon (egusi) décortiquées et moulues",
+      "Feuilles vertes (gboma, crincrin ou feuilles de citrouille)",
+      "Poisson frais (chair) ou poulet",
+      "Tomates fraîches",
+      "Oignon",
+      "Huile de palme rouge",
+      "Poisson fumé (condiment)",
+      "Piment",
+      "Cube d'assaisonnement (facultatif — la version de référence n'en met pas)",
+      "Sel",
+      "Eau"
+    ]
+  },
+  {
+    "numero": 20,
+    "recette": "Poisson braisé, sauce piment-tomate et crudités",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Poisson frais entier (maquereau, carpe ou tilapia)",
+      "Tomates fraîches (sauce piment)",
+      "Oignon",
+      "Piment frais",
+      "Jus de citron",
+      "Ail",
+      "Huile (sauce piment)",
+      "Concombre ou chou pour crudité",
+      "Carotte (crudité)",
+      "Sel"
+    ]
+  },
+  {
+    "numero": 21,
+    "recette": "Sauce claire au poisson frais",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Poisson frais à chair ferme (perche, capitaine, barracuda, tilapia)",
+      "Tomates fraîches",
+      "Oignon",
+      "Piment frais",
+      "Ail",
+      "Huile de palme rouge ou d'arachide",
+      "Afitin",
+      "Jus de citron",
+      "Sel",
+      "Eau"
+    ]
+  },
+  {
+    "numero": 22,
+    "recette": "Poulet en sauce tomate (version allégée du « poulet DG »)",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Poulet (chair sans peau)",
+      "Tomates fraîches",
+      "Oignon",
+      "Poivron ou piment doux",
+      "Carottes",
+      "Chou ou haricots verts",
+      "Huile d'arachide",
+      "Ail",
+      "Gingembre frais",
+      "Cube d'assaisonnement (facultatif — la version de référence n'en met pas)",
+      "Sel",
+      "Eau"
+    ]
+  },
+  {
+    "numero": 23,
+    "recette": "Wagashi grillé aux légumes (fromage peulh)",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Wagashi frais",
+      "Tomates fraîches",
+      "Oignon",
+      "Poivron/piment doux",
+      "Chou émincé",
+      "Carotte",
+      "Huile d'arachide ou de palme",
+      "Jus de citron",
+      "Piment",
+      "Sel",
+      "Eau"
+    ]
+  },
+  {
+    "numero": 24,
+    "recette": "Assiette de légumes locaux vapeur à l'afitin et à l'huile rouge",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Gombo frais",
+      "Carottes",
+      "Chou",
+      "Aubergines locales",
+      "Feuilles vertes (gboma ou crincrin)",
+      "Afitin",
+      "Huile de palme rouge",
+      "Tomate fraîche (crue, en dés)",
+      "Oignon",
+      "Jus de citron",
+      "Piment",
+      "Sel",
+      "Eau (vapeur)"
+    ]
+  },
+  {
+    "numero": 25,
+    "recette": "Attiéké, poisson braisé et sauce oignon-tomate",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Attiéké frais",
+      "Poisson frais (maquereau ou tilapia)",
+      "Tomates fraîches",
+      "Oignon",
+      "Huile d'arachide",
+      "Jus de citron",
+      "Ail",
+      "Piment",
+      "Sel",
+      "Cube d'assaisonnement (facultatif)"
+    ]
+  },
+  {
+    "numero": 26,
+    "recette": "Omelette aux légumes et petite portion de pâte",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Œufs",
+      "Tomate fraîche",
+      "Oignon",
+      "Feuilles vertes (gboma) ou chou émincé",
+      "Huile d'arachide ou de palme",
+      "Piment",
+      "Sel",
+      "Pâte de maïs cuite (reste) ou pain",
+      "Eau"
+    ]
+  },
+  {
+    "numero": 27,
+    "recette": "Fruits de saison en portions repères",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Mangue mûre (pulpe)",
+      "Papaye mûre",
+      "Ananas",
+      "Orange",
+      "Banane",
+      "Goyave",
+      "Pastèque"
+    ]
+  },
+  {
+    "numero": 28,
+    "recette": "Arachides grillées (collation protéinée)",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Arachides décortiquées (avec ou sans peau rouge)",
+      "Sel (facultatif)",
+      "Piment en poudre (facultatif)"
+    ]
+  },
+  {
+    "numero": 29,
+    "recette": "Banane rôtie à la cannelle (dessert sans sucre ajouté)",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Bananes mûres mais fermes",
+      "Cannelle en poudre (ou vanille locale, ou muscade)",
+      "Jus de citron",
+      "Sucre (facultatif — la recette de référence n'en met pas)"
+    ]
+  },
+  {
+    "numero": 30,
+    "recette": "Bissap peu sucré (infusion d'oseille de Guinée)",
+    "fichier": null,
+    "nature": "image culinaire de synthèse autorisée par l’utilisateur",
+    "statut": "à créer",
+    "ingredients_reference": [
+      "Calyces séchés d'oseille de Guinée (bissap)",
+      "Eau",
+      "Sucre",
+      "Menthe fraîche ou séchée",
+      "Gingembre frais",
+      "Jus de citron (facultatif)",
+      "Vanille locale ou fleur d'oranger (facultatif)"
+    ]
+  }
+]

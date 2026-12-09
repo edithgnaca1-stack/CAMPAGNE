@@ -7,9 +7,9 @@ Chemin direct sur GitHub :
 
 | Document | Chemin dans la branche | Ce que c'est |
 |---|---|---|
-| Livre complet (PDF, rogné 190 × 240 mm) | `guide/output/MON_ASSIETTE_MON_DIABETE_livre.pdf` | 128 pages : liminaires, Parties I à V, 30 fiches en doubles pages, index alphabétique |
+| Livre complet (PDF, rogné 190 × 240 mm) | `guide/output/MON_ASSIETTE_MON_DIABETE_livre.pdf` | 129 pages : liminaires, Parties I à V, 30 fiches en doubles pages, index alphabétique |
 | Livre complet (PDF, fond perdu 5 mm) | `guide/output/MON_ASSIETTE_MON_DIABETE_livre_fond_perdu.pdf` | Version imprimeur : traits de coupe, /TrimBox 190 × 240 mm |
-| Étendue de couverture | `guide/output/MON_ASSIETTE_MON_DIABETE_couverture_dos.pdf` | 4e │ dos (6,2 mm) │ 1re, offset 90 g |
+| Étendue de couverture | `guide/output/MON_ASSIETTE_MON_DIABETE_couverture_dos.pdf` | 4e │ dos (6,3 mm) │ 1re, offset 90 g |
 | Livre complet (Word éditable) | `guide/output/MON_ASSIETTE_MON_DIABETE_livre.docx` | Compagnon éditable du livre, index inclus |
 | Fiches recettes (PDF) | `guide/output/MON_ASSIETTE_MON_DIABETE_partie3_fiches.pdf` | 58 pages : les 30 fiches seules + méthode de calcul |
 | Fiches recettes (Word éditable) | `guide/output/MON_ASSIETTE_MON_DIABETE_partie3_fiches.docx` | Compagnon éditable des fiches |
@@ -29,15 +29,27 @@ FOND_PERDU_MM=5 LIVRE_SORTIE=guide/output/MON_ASSIETTE_MON_DIABETE_livre_fond_pe
 python3 guide/09_impression/prep_impression.py # traits de coupe + dos + spec
 ```
 
-## Révision éditoriale et typographique
+## Illustration en cours — lot 1 sur 3
 
-Le PDF complet révisé compte 128 pages et présente les 30 recettes en doubles
-pages (début de recette sur un folio pair). Le texte courant des chapitres est
-composé en 12 points, interligne 18 points. Les tableaux, encadrés et fiches
-conservent des corps plus petits : l’exigence de 12 points n’y est pas appliquée
-uniformément. Le PDF incorpore Tinos (substitut métrique libre de Times New Roman).
-Le Word utilise Times New Roman 12 points et un interligne de 1,5 ; il reste
-recomposable, et ne reproduit pas les doubles pages fixes du PDF. Les renvois
-de l’index du Word correspondent aux folios du PDF. Les photos de plats citées
-dans les données sources sont absentes ; les illustrations vectorielles des
-assiettes ont été conservées dans le PDF, sans leur substituer de fausses photos.
+**Il s’agit d’une version intermédiaire : 10 images culinaires sur 30 sont intégrées.**
+Les recettes 1 à 10 possèdent leur propre image de synthèse photoréaliste dans
+le PDF et le Word, sans lien externe. Les recettes 11 à 30 restent à illustrer.
+Aucun emplacement vide ni faux nom de photographie n'a été ajouté à leur texte.
+
+Le PDF compte 129 pages. Les 30 recettes sont présentées en doubles pages,
+avec début sur un folio pair. Les schémas de composition restent présents à
+côté des images culinaires. Une figure des capacités ménagères est ajoutée.
+Le Word incorpore 48 médias : dix images culinaires, trente figures de portions,
+sept figures pédagogiques de repas et une figure des mesures ménagères.
+Ses sections recettes commencent sur une page paire, avec coupure vers les
+détails de préparation. La pagination réelle dans Word doit encore être vérifiée.
+Tous les paragraphes des fiches de l'ancien export sont conservés.
+
+Le PDF utilise Tinos (substitut métrique de Times New Roman). Les chapitres
+restent en 12/18 points ; les fiches ont des corps plus petits. Les images
+culinaires portent la mention « Illustration culinaire de synthèse » et ne
+sont pas des photographies documentaires de recettes effectivement réalisées.
+
+Contrôle : `python3 guide/07_qc/verifier_images.py`.
+État détaillé : `guide/07_qc/RAPPORT_images.md`.
+Les exports de fiches seules ne constituent pas la livraison illustrée complète.

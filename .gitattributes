@@ -1,0 +1,6 @@
+# Documents et illustrations livrés : ne pas les traiter comme du texte.
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.jpeg binary

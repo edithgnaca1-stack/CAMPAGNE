@@ -37,6 +37,7 @@ from charte import (ALERTE, BLANC, BRUN, BRUN_35, BRUN_60, COULEURS_SECTION, COR
                     VERT_OLIVE, dessiner_casserole, dessiner_francs, dessiner_frigo_barre,
                     dessiner_horloge, enregistrer_polices)
 import assiette
+from visuels import photo_recette, CREDIT
 
 F = enregistrer_polices()
 
@@ -406,7 +407,24 @@ def page_gauche(c, rec, res, numero):
     g2 = min(extra - g1, 24)
 
     y -= g1
-    if grp:
+    photo = photo_recette(rec)
+    if photo:
+        # Même emprise verticale que l'ancienne figure : aucun texte sacrifié.
+        hp = _h_plate()
+        pw = w * 0.64
+        ph = hp - 15
+        c.drawImage(str(photo), x, y - ph, width=pw, height=ph,
+                    preserveAspectRatio=True, anchor='c', mask='auto')
+        c.setFont(F["sans_it"], 6.2)
+        c.setFillColor(BRUN_60)
+        c.drawString(x, y - ph - 9, CREDIT)
+        if grp:
+            rr = min(rayon, 17 * mm)
+            cc = x + w * 0.825
+            assiette.dessiner_assiette(c, cc, y - rr - 3, rr, grp,
+                titre=f"Portion de {portion:.0f} g", bol=bol)
+        y -= hp
+    elif grp:
         cy = y - rayon - 2          # le cercle commence sous la ligne de base courante
         assiette.dessiner_assiette(c, cx, cy, rayon, grp,
                                    titre=f"Assiette de {portion:.0f} g" if not rec.get("alternatives")
@@ -940,6 +958,8 @@ def double_page_method(c, numero, blocs):
 def _mesure_bloc(c, b, w):
     """Hauteur d'un bloc de texte, pour la pagination (aucun dessin)."""
     k = b[0]
+    if k == "image":
+        return w * b[2] + 10
     if k == "p":
         return hauteur_texte(b[1], F["serif"], CORPS, w, INTERLIGNE) + 4
     if k == "p_it":
@@ -987,6 +1007,10 @@ def _mesure_bloc(c, b, w):
 def _dessine_bloc(c, b, x, y, w, couleur):
     """Dessine un bloc dont le haut est à la ligne y ; renvoie la nouvelle ligne."""
     k = b[0]
+    if k == "image":
+        h = w * b[2]
+        c.drawImage(b[1], x, y - h, width=w, height=h, mask='auto')
+        return y - h - 10
     if k == "p":
         return paragraphe(c, b[1], x, y, w, fonte=F["serif"], taille=CORPS,
                           inter=INTERLIGNE, couleur=BRUN) - 4
